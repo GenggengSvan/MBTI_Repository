@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local experiment outputs (e.g., T7 before/after runs; see SKILL.md)
+runs/
+scores/
+my_answers.json
+*.log

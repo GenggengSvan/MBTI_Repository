@@ -1,0 +1,878 @@
+{
+  "meta": {
+    "title_zh": "16 型人格倾向自评题库（原创双语 72 题版）",
+    "title_en": "Original Bilingual 72-Item MBTI-Style Self-Report Bank",
+    "version": "1.0.0",
+    "license": "MIT",
+    "language": [
+      "zh-CN",
+      "en"
+    ],
+    "response_scale": [
+      {
+        "value": 1,
+        "zh": "非常不同意",
+        "en": "Strongly disagree"
+      },
+      {
+        "value": 2,
+        "zh": "不同意",
+        "en": "Disagree"
+      },
+      {
+        "value": 3,
+        "zh": "有些不同意",
+        "en": "Slightly disagree"
+      },
+      {
+        "value": 4,
+        "zh": "中立",
+        "en": "Neither agree nor disagree"
+      },
+      {
+        "value": 5,
+        "zh": "有些同意",
+        "en": "Slightly agree"
+      },
+      {
+        "value": 6,
+        "zh": "同意",
+        "en": "Agree"
+      },
+      {
+        "value": 7,
+        "zh": "非常同意",
+        "en": "Strongly agree"
+      }
+    ],
+    "scoring": {
+      "transform": "v = response - 4, in [-3, 3]",
+      "dimension_raw": "sum(v * direction) over answered items in the dimension",
+      "percent": "50 + 50 * raw / (3 * n_items)",
+      "positive_letter_if": "raw > 0",
+      "negative_letter_if": "raw < 0",
+      "tie_if": "raw == 0",
+      "clarity": "abs(raw) / (3 * n_items), in [0, 1]",
+      "core_items": 60,
+      "identity_items": 12
+    },
+    "dimensions": {
+      "EI": {
+        "name_zh": "精力来源（外向 E / 内向 I）",
+        "name_en": "Energy (Extraversion E / Introversion I)",
+        "positive_pole": "E",
+        "negative_pole": "I",
+        "positive_letter": "E",
+        "negative_letter": "I",
+        "positive_label_zh": "外向 E",
+        "negative_label_zh": "内向 I",
+        "positive_label_en": "Extraversion E",
+        "negative_label_en": "Introversion I"
+      },
+      "SN": {
+        "name_zh": "信息获取（直觉 N / 实感 S）",
+        "name_en": "Information (Intuition N / Sensing S)",
+        "positive_pole": "N",
+        "negative_pole": "S",
+        "positive_letter": "N",
+        "negative_letter": "S",
+        "positive_label_zh": "直觉 N",
+        "negative_label_zh": "实感 S",
+        "positive_label_en": "Intuition N",
+        "negative_label_en": "Sensing S"
+      },
+      "TF": {
+        "name_zh": "决策方式（思考 T / 情感 F）",
+        "name_en": "Decisions (Thinking T / Feeling F)",
+        "positive_pole": "T",
+        "negative_pole": "F",
+        "positive_letter": "T",
+        "negative_letter": "F",
+        "positive_label_zh": "思考 T",
+        "negative_label_zh": "情感 F",
+        "positive_label_en": "Thinking T",
+        "negative_label_en": "Feeling F"
+      },
+      "JP": {
+        "name_zh": "生活与行动（判断 J / 感知 P）",
+        "name_en": "Lifestyle (Judging J / Perceiving P)",
+        "positive_pole": "J",
+        "negative_pole": "P",
+        "positive_letter": "J",
+        "negative_letter": "P",
+        "positive_label_zh": "判断 J",
+        "negative_label_zh": "感知 P",
+        "positive_label_en": "Judging J",
+        "negative_label_en": "Perceiving P"
+      },
+      "AT": {
+        "name_zh": "身份认同（坚决 A / 动荡 T）",
+        "name_en": "Identity (Assertive A / Turbulent T)",
+        "positive_pole": "A",
+        "negative_pole": "T",
+        "positive_letter": "A",
+        "negative_letter": "T",
+        "positive_label_zh": "坚决 A",
+        "negative_label_zh": "动荡 T",
+        "positive_label_en": "Assertive A",
+        "negative_label_en": "Turbulent T"
+      }
+    },
+    "item_counts": {
+      "total": 72,
+      "core": 60,
+      "identity": 12,
+      "by_dimension": {
+        "EI": {
+          "core": 15,
+          "positive": 8,
+          "negative": 7
+        },
+        "SN": {
+          "core": 15,
+          "positive": 8,
+          "negative": 7
+        },
+        "TF": {
+          "core": 15,
+          "positive": 8,
+          "negative": 7
+        },
+        "JP": {
+          "core": 15,
+          "positive": 8,
+          "negative": 7
+        },
+        "AT": {
+          "identity": 12,
+          "positive": 6,
+          "negative": 6
+        }
+      }
+    },
+    "source": "Original items authored for this repository (2026); not copied from 16Personalities, NERIS, or any proprietary MBTI instrument.",
+    "note": "MBTI-style self-report for education, role-play prompting, and engineering experiments only. Not a clinical or diagnostic instrument; not affiliated with The Myers-Briggs Company, Myers & Briggs Foundation, or 16Personalities."
+  },
+  "items": [
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "social_energy",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "参加热闹的聚会后，我通常会觉得自己更有精神。",
+      "text_en": "I leave lively group gatherings feeling more energized.",
+      "id": 0
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "abstract",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "即使没有明显的实际用途，我也喜欢讨论抽象的想法。",
+      "text_en": "I enjoy discussing abstract ideas even when they have no obvious practical use.",
+      "id": 1
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "logic",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "做重要决定时，我主要依靠逻辑和客观证据来衡量。",
+      "text_en": "I make important decisions mainly by weighing logic and objective evidence.",
+      "id": 2
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "planning",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "开始一个项目前，我喜欢先制定清晰的计划。",
+      "text_en": "I like to have a clear plan before I start a project.",
+      "id": 3
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "solitude",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "忙碌一周后，我需要大量独处时间来恢复精力。",
+      "text_en": "I need plenty of time alone to recharge after a busy week.",
+      "id": 4
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "concrete",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "相比抽象理论，我更相信亲身实践得来的经验。",
+      "text_en": "I trust hands-on experience more than abstract theories.",
+      "id": 5
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "impact_on_people",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "面对艰难选择时，我很在意它会对相关的人造成什么影响。",
+      "text_en": "When making a difficult choice, I pay close attention to how it will affect the people involved.",
+      "id": 6
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "spontaneity",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "我更喜欢边做边决定，而不是提前把一切安排妥当。",
+      "text_en": "I prefer to decide what to do as I go rather than plan everything in advance.",
+      "id": 7
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "initiative",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "我常常主动和刚认识的人攀谈。",
+      "text_en": "I often initiate conversations with people I have just met.",
+      "id": 8
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "patterns",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "我常能发现那些乍看无关的想法之间的联系。",
+      "text_en": "I often notice connections between ideas that seem unrelated at first.",
+      "id": 9
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "direct_feedback",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "我希望别人直接指出问题，而不是为了照顾我的感受而说得委婉。",
+      "text_en": "I prefer people to point out problems directly rather than soften their words to spare my feelings.",
+      "id": 10
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "organization_tools",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "我会用清单、日历或其他工具来管理任务。",
+      "text_en": "I keep track of my tasks with lists, calendars, or other organizing tools.",
+      "id": 11
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "initiative",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "进入一个新群体时，我通常等别人先来找我说话。",
+      "text_en": "When I join a new group, I usually wait for others to approach me before speaking up.",
+      "id": 12
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "details",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "我很留意具体情况中的事实和细节。",
+      "text_en": "I pay close attention to specific facts and details in a situation.",
+      "id": 13
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "tact",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "即使需要表示反对，我也会斟酌措辞，避免伤害对方的感受。",
+      "text_en": "I choose my words carefully to avoid hurting someone's feelings, even when I need to disagree.",
+      "id": 14
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "adaptability",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "当我能根据新机会随时调整做法时，我状态最好。",
+      "text_en": "I work best when I can change my approach as new opportunities appear.",
+      "id": 15
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "expressiveness",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "我乐于向身边的人表达自己的想法和感受。",
+      "text_en": "I readily share my thoughts and feelings with the people around me.",
+      "id": 16
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "imagination",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "我常花很多时间设想未来事物可能发生的改变。",
+      "text_en": "I spend a lot of time imagining how things could be different in the future.",
+      "id": 17
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "objectivity",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "判断一个观点是否站得住脚时，我能把个人感情放在一边。",
+      "text_en": "I can set aside my personal feelings when judging whether an argument is sound.",
+      "id": 18
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "early_deadlines",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "我通常会在截止日期之前很早就完成任务。",
+      "text_en": "I usually finish tasks well before their deadlines.",
+      "id": 19
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "reserve",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "在真正了解一个人之前，我更愿意把个人想法留在心里。",
+      "text_en": "I prefer to keep my personal thoughts to myself until I know someone well.",
+      "id": 20
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "practicality",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "我更青睐经过验证、切实可行的办法。",
+      "text_en": "I prefer practical solutions that have been proven to work.",
+      "id": 21
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "empathy",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "即使身边的人没有明说，我通常也能察觉他们情绪低落。",
+      "text_en": "I can usually sense when someone around me is upset, even if they do not say so.",
+      "id": 22
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "pressure_deadlines",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "截止日期临近时，我往往能发挥出最佳状态。",
+      "text_en": "I often do my best work when a deadline is close.",
+      "id": 23
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "stimulation",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "我喜欢周围事务繁多、节奏热闹的环境。",
+      "text_en": "I enjoy busy environments with a lot going on around me.",
+      "id": 24
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "big_picture",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "解决问题时，我先看整体规律，而不是逐个步骤。",
+      "text_en": "When solving a problem, I first look at the overall pattern rather than the individual steps.",
+      "id": 25
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "reasonableness",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "在集体决策中，我更关注哪个方案最合理，而不是大家最喜欢哪个。",
+      "text_en": "In a group decision, I focus on which option is most reasonable rather than which one everyone prefers.",
+      "id": 26
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "tidy",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "当我的工作空间和物品整洁有序时，我会更自在。",
+      "text_en": "I feel more comfortable when my workspace and belongings are tidy.",
+      "id": 27
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "quiet",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "在人少安静的环境里，我更容易集中注意力。",
+      "text_en": "I concentrate best in quiet settings with few people around.",
+      "id": 28
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "stepwise",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "相比开放式的目标，我更喜欢清晰、分步骤的指引。",
+      "text_en": "I prefer clear, step-by-step instructions over open-ended goals.",
+      "id": 29
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "harmony",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "为了维护团队和睦，我愿意调整自己的立场。",
+      "text_en": "I am willing to adjust my position to preserve harmony in a group.",
+      "id": 30
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "tolerate_mess",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "即使日程或环境有些凌乱，我也能保持放松。",
+      "text_en": "I can stay relaxed even when my schedule or surroundings are a bit messy.",
+      "id": 31
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "breadth",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "我喜欢认识很多新朋友，而不是只局限于一个小圈子。",
+      "text_en": "I like meeting many new people rather than limiting myself to a small circle.",
+      "id": 32
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "novelty",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "新奇的想法和非常规的做法会让我兴奋。",
+      "text_en": "I get excited by unfamiliar ideas and unconventional approaches.",
+      "id": 33
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "debate",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "我喜欢和别人辩论观点，不会因为意见不同而往心里去。",
+      "text_en": "I enjoy debating ideas with others without taking disagreement personally.",
+      "id": 34
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "closure",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "一旦掌握足够信息，我就不喜欢让决定悬而未决。",
+      "text_en": "Once I have enough information, I dislike leaving a decision unresolved.",
+      "id": 35
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "depth",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "相比广泛交友，我更看重有几个知心好友。",
+      "text_en": "I prefer having a few close friends over a wide network of acquaintances.",
+      "id": 36
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "routine",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "我更愿意沿用自己熟悉且行之有效的方法。",
+      "text_en": "I prefer routines and methods I already know to work well.",
+      "id": 37
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "compassion",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "别人犯错时，我倾向于体谅对方，而不是立刻苛责。",
+      "text_en": "When someone makes a mistake, I tend to give them the benefit of the doubt rather than judge them harshly.",
+      "id": 38
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "open_options",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "在做最终决定前，我希望能尽可能久地保留选择空间。",
+      "text_en": "I prefer to keep my options open as long as possible before committing.",
+      "id": 39
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "think_aloud",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "和别人一起解决问题时，我常常边说边理清思路。",
+      "text_en": "I often think out loud when working through a problem with others.",
+      "id": 40
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "possibility",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "比起只有一个明确答案的问题，我更容易被有多种可能性的问题吸引。",
+      "text_en": "I am drawn to questions that have many possible answers rather than one clear solution.",
+      "id": 41
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "analysis",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "计划失败时，我首先会检查流程中的逻辑漏洞。",
+      "text_en": "When a plan fails, I first look for the logical flaw in the process.",
+      "id": 42
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "routine",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "当日常安排稳定可预期时，我会感到安心。",
+      "text_en": "I feel at ease when my days follow a predictable routine.",
+      "id": 43
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "reflect",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "在讨论中，我通常先在心里仔细想好再开口。",
+      "text_en": "I usually think through my response carefully before speaking in a discussion.",
+      "id": 44
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "literal",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "我通常按字面理解信息，而不是琢磨背后的含义。",
+      "text_en": "I usually take information at face value rather than looking for hidden meanings.",
+      "id": 45
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "emotional_resonance",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "听到别人艰难经历的故事，我很容易被触动。",
+      "text_en": "I am deeply moved by stories about other people's struggles.",
+      "id": 46
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "surprise",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "计划出现意外变动时，我常觉得兴奋而非有压力。",
+      "text_en": "Unexpected changes to my plans often feel exciting rather than stressful.",
+      "id": 47
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "leadership",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "在团体活动中，我乐于主动牵头。",
+      "text_en": "I am comfortable taking the lead in a group activity.",
+      "id": 48
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "theoretical",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "我享受探索理论和概念本身带来的乐趣。",
+      "text_en": "I enjoy exploring theories and concepts just for the sake of understanding them.",
+      "id": 49
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "honest_answer",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "我宁愿给出诚实、有用的回答，而不是只说让人宽心的话。",
+      "text_en": "I would rather give an honest, useful answer than a merely comforting one.",
+      "id": 50
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "completion",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "我喜欢先把一件事认真做完，再开始下一件。",
+      "text_en": "I like to complete one task properly before moving on to the next.",
+      "id": 51
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "behind_scenes",
+      "keyed_pole": "I",
+      "direction": -1,
+      "text_zh": "比起成为关注焦点，我更愿意在幕后出力。",
+      "text_en": "I prefer to contribute from behind the scenes rather than be the center of attention.",
+      "id": 52
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "present",
+      "keyed_pole": "S",
+      "direction": -1,
+      "text_zh": "比起将来可能发生什么，我更关注眼前正在发生的事。",
+      "text_en": "I focus more on what is happening right now than on what might happen someday.",
+      "id": 53
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "kindness",
+      "keyed_pole": "F",
+      "direction": -1,
+      "text_zh": "比起被视为严格讲逻辑的人，我更希望被认为待人友善。",
+      "text_en": "I would rather be seen as kind than as strictly logical.",
+      "id": 54
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "improvise",
+      "keyed_pole": "P",
+      "direction": -1,
+      "text_zh": "我常常临场发挥找到解决办法，而不是遵循固定流程。",
+      "text_en": "I often improvise solutions instead of following a fixed procedure.",
+      "id": 55
+    },
+    {
+      "module": "core",
+      "dimension": "EI",
+      "facet": "conversation_flow",
+      "keyed_pole": "E",
+      "direction": 1,
+      "text_zh": "和刚认识的人交谈时，我很容易让话题继续下去。",
+      "text_en": "I find it easy to keep a conversation going with people I have just met.",
+      "id": 56
+    },
+    {
+      "module": "core",
+      "dimension": "SN",
+      "facet": "change",
+      "keyed_pole": "N",
+      "direction": 1,
+      "text_zh": "如果一切长时间一成不变，我会感到厌倦。",
+      "text_en": "I feel restless when everything stays the same for too long.",
+      "id": 57
+    },
+    {
+      "module": "core",
+      "dimension": "TF",
+      "facet": "principle",
+      "keyed_pole": "T",
+      "direction": 1,
+      "text_zh": "我判断一个行为是否得当，主要看它是否符合公正的原则，而不是看涉及谁。",
+      "text_en": "I judge whether an action is right mainly by whether it follows a fair principle, not by who is involved.",
+      "id": 58
+    },
+    {
+      "module": "core",
+      "dimension": "JP",
+      "facet": "itinerary",
+      "keyed_pole": "J",
+      "direction": 1,
+      "text_zh": "旅行前，我喜欢把行程细节提前安排妥当。",
+      "text_en": "When I travel, I like to arrange the itinerary in detail beforehand.",
+      "id": 59
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "confidence",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "我相信自己能够应对遇到的大多数挑战。",
+      "text_en": "I feel confident that I can handle most challenges that come my way.",
+      "id": 60
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "self_doubt",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "即使表现不错，我也常担心自己还不够好。",
+      "text_en": "I often worry that I am not good enough, even after doing well.",
+      "id": 61
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "calm_under_pressure",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "任务压力增大时，我仍能保持冷静和专注。",
+      "text_en": "I stay calm and focused when a task becomes stressful.",
+      "id": 62
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "stress_reactivity",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "事情不如预期时，我很容易紧张。",
+      "text_en": "I get tense easily when things do not go as planned.",
+      "id": 63
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "decisiveness",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "一旦做出决定，我很少反复怀疑自己。",
+      "text_en": "Once I make a decision, I rarely second-guess myself.",
+      "id": 64
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "rumination",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "我会反复回想自己过去犯过的错误。",
+      "text_en": "I keep thinking about mistakes I made in the past.",
+      "id": 65
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "optimism",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "我通常相信事情最终会朝好的方向发展。",
+      "text_en": "I generally expect things to work out well for me.",
+      "id": 66
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "worry",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "在重要事情发生前，我常会设想最坏的结果。",
+      "text_en": "I often imagine worst-case scenarios before a big event.",
+      "id": 67
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "inner_security",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "别人负面的评价很少动摇我对自己的信心。",
+      "text_en": "Other people's negative opinions rarely shake my confidence in myself.",
+      "id": 68
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "criticism_sensitivity",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "批评性的反馈会在我心里萦绕很久。",
+      "text_en": "Critical feedback can stay on my mind for a long time.",
+      "id": 69
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "recovery",
+      "keyed_pole": "A",
+      "direction": 1,
+      "text_zh": "事情出了差错后，我通常能很快恢复状态。",
+      "text_en": "When something goes wrong, I usually bounce back quickly.",
+      "id": 70
+    },
+    {
+      "module": "identity",
+      "dimension": "AT",
+      "facet": "overwhelm",
+      "keyed_pole": "T",
+      "direction": -1,
+      "text_zh": "我常常被需要处理的事情压得喘不过气。",
+      "text_en": "I often feel overwhelmed by the number of things I need to do.",
+      "id": 71
+    }
+  ]
+}

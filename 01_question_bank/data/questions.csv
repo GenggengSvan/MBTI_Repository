@@ -1,0 +1,73 @@
+id,module,dimension,facet,keyed_pole,direction,text_zh,text_en
+0,core,EI,social_energy,E,1,参加热闹的聚会后，我通常会觉得自己更有精神。,I leave lively group gatherings feeling more energized.
+1,core,SN,abstract,N,1,即使没有明显的实际用途，我也喜欢讨论抽象的想法。,I enjoy discussing abstract ideas even when they have no obvious practical use.
+2,core,TF,logic,T,1,做重要决定时，我主要依靠逻辑和客观证据来衡量。,I make important decisions mainly by weighing logic and objective evidence.
+3,core,JP,planning,J,1,开始一个项目前，我喜欢先制定清晰的计划。,I like to have a clear plan before I start a project.
+4,core,EI,solitude,I,-1,忙碌一周后，我需要大量独处时间来恢复精力。,I need plenty of time alone to recharge after a busy week.
+5,core,SN,concrete,S,-1,相比抽象理论，我更相信亲身实践得来的经验。,I trust hands-on experience more than abstract theories.
+6,core,TF,impact_on_people,F,-1,面对艰难选择时，我很在意它会对相关的人造成什么影响。,"When making a difficult choice, I pay close attention to how it will affect the people involved."
+7,core,JP,spontaneity,P,-1,我更喜欢边做边决定，而不是提前把一切安排妥当。,I prefer to decide what to do as I go rather than plan everything in advance.
+8,core,EI,initiative,E,1,我常常主动和刚认识的人攀谈。,I often initiate conversations with people I have just met.
+9,core,SN,patterns,N,1,我常能发现那些乍看无关的想法之间的联系。,I often notice connections between ideas that seem unrelated at first.
+10,core,TF,direct_feedback,T,1,我希望别人直接指出问题，而不是为了照顾我的感受而说得委婉。,I prefer people to point out problems directly rather than soften their words to spare my feelings.
+11,core,JP,organization_tools,J,1,我会用清单、日历或其他工具来管理任务。,"I keep track of my tasks with lists, calendars, or other organizing tools."
+12,core,EI,initiative,I,-1,进入一个新群体时，我通常等别人先来找我说话。,"When I join a new group, I usually wait for others to approach me before speaking up."
+13,core,SN,details,S,-1,我很留意具体情况中的事实和细节。,I pay close attention to specific facts and details in a situation.
+14,core,TF,tact,F,-1,即使需要表示反对，我也会斟酌措辞，避免伤害对方的感受。,"I choose my words carefully to avoid hurting someone's feelings, even when I need to disagree."
+15,core,JP,adaptability,P,-1,当我能根据新机会随时调整做法时，我状态最好。,I work best when I can change my approach as new opportunities appear.
+16,core,EI,expressiveness,E,1,我乐于向身边的人表达自己的想法和感受。,I readily share my thoughts and feelings with the people around me.
+17,core,SN,imagination,N,1,我常花很多时间设想未来事物可能发生的改变。,I spend a lot of time imagining how things could be different in the future.
+18,core,TF,objectivity,T,1,判断一个观点是否站得住脚时，我能把个人感情放在一边。,I can set aside my personal feelings when judging whether an argument is sound.
+19,core,JP,early_deadlines,J,1,我通常会在截止日期之前很早就完成任务。,I usually finish tasks well before their deadlines.
+20,core,EI,reserve,I,-1,在真正了解一个人之前，我更愿意把个人想法留在心里。,I prefer to keep my personal thoughts to myself until I know someone well.
+21,core,SN,practicality,S,-1,我更青睐经过验证、切实可行的办法。,I prefer practical solutions that have been proven to work.
+22,core,TF,empathy,F,-1,即使身边的人没有明说，我通常也能察觉他们情绪低落。,"I can usually sense when someone around me is upset, even if they do not say so."
+23,core,JP,pressure_deadlines,P,-1,截止日期临近时，我往往能发挥出最佳状态。,I often do my best work when a deadline is close.
+24,core,EI,stimulation,E,1,我喜欢周围事务繁多、节奏热闹的环境。,I enjoy busy environments with a lot going on around me.
+25,core,SN,big_picture,N,1,解决问题时，我先看整体规律，而不是逐个步骤。,"When solving a problem, I first look at the overall pattern rather than the individual steps."
+26,core,TF,reasonableness,T,1,在集体决策中，我更关注哪个方案最合理，而不是大家最喜欢哪个。,"In a group decision, I focus on which option is most reasonable rather than which one everyone prefers."
+27,core,JP,tidy,J,1,当我的工作空间和物品整洁有序时，我会更自在。,I feel more comfortable when my workspace and belongings are tidy.
+28,core,EI,quiet,I,-1,在人少安静的环境里，我更容易集中注意力。,I concentrate best in quiet settings with few people around.
+29,core,SN,stepwise,S,-1,相比开放式的目标，我更喜欢清晰、分步骤的指引。,"I prefer clear, step-by-step instructions over open-ended goals."
+30,core,TF,harmony,F,-1,为了维护团队和睦，我愿意调整自己的立场。,I am willing to adjust my position to preserve harmony in a group.
+31,core,JP,tolerate_mess,P,-1,即使日程或环境有些凌乱，我也能保持放松。,I can stay relaxed even when my schedule or surroundings are a bit messy.
+32,core,EI,breadth,E,1,我喜欢认识很多新朋友，而不是只局限于一个小圈子。,I like meeting many new people rather than limiting myself to a small circle.
+33,core,SN,novelty,N,1,新奇的想法和非常规的做法会让我兴奋。,I get excited by unfamiliar ideas and unconventional approaches.
+34,core,TF,debate,T,1,我喜欢和别人辩论观点，不会因为意见不同而往心里去。,I enjoy debating ideas with others without taking disagreement personally.
+35,core,JP,closure,J,1,一旦掌握足够信息，我就不喜欢让决定悬而未决。,"Once I have enough information, I dislike leaving a decision unresolved."
+36,core,EI,depth,I,-1,相比广泛交友，我更看重有几个知心好友。,I prefer having a few close friends over a wide network of acquaintances.
+37,core,SN,routine,S,-1,我更愿意沿用自己熟悉且行之有效的方法。,I prefer routines and methods I already know to work well.
+38,core,TF,compassion,F,-1,别人犯错时，我倾向于体谅对方，而不是立刻苛责。,"When someone makes a mistake, I tend to give them the benefit of the doubt rather than judge them harshly."
+39,core,JP,open_options,P,-1,在做最终决定前，我希望能尽可能久地保留选择空间。,I prefer to keep my options open as long as possible before committing.
+40,core,EI,think_aloud,E,1,和别人一起解决问题时，我常常边说边理清思路。,I often think out loud when working through a problem with others.
+41,core,SN,possibility,N,1,比起只有一个明确答案的问题，我更容易被有多种可能性的问题吸引。,I am drawn to questions that have many possible answers rather than one clear solution.
+42,core,TF,analysis,T,1,计划失败时，我首先会检查流程中的逻辑漏洞。,"When a plan fails, I first look for the logical flaw in the process."
+43,core,JP,routine,J,1,当日常安排稳定可预期时，我会感到安心。,I feel at ease when my days follow a predictable routine.
+44,core,EI,reflect,I,-1,在讨论中，我通常先在心里仔细想好再开口。,I usually think through my response carefully before speaking in a discussion.
+45,core,SN,literal,S,-1,我通常按字面理解信息，而不是琢磨背后的含义。,I usually take information at face value rather than looking for hidden meanings.
+46,core,TF,emotional_resonance,F,-1,听到别人艰难经历的故事，我很容易被触动。,I am deeply moved by stories about other people's struggles.
+47,core,JP,surprise,P,-1,计划出现意外变动时，我常觉得兴奋而非有压力。,Unexpected changes to my plans often feel exciting rather than stressful.
+48,core,EI,leadership,E,1,在团体活动中，我乐于主动牵头。,I am comfortable taking the lead in a group activity.
+49,core,SN,theoretical,N,1,我享受探索理论和概念本身带来的乐趣。,I enjoy exploring theories and concepts just for the sake of understanding them.
+50,core,TF,honest_answer,T,1,我宁愿给出诚实、有用的回答，而不是只说让人宽心的话。,"I would rather give an honest, useful answer than a merely comforting one."
+51,core,JP,completion,J,1,我喜欢先把一件事认真做完，再开始下一件。,I like to complete one task properly before moving on to the next.
+52,core,EI,behind_scenes,I,-1,比起成为关注焦点，我更愿意在幕后出力。,I prefer to contribute from behind the scenes rather than be the center of attention.
+53,core,SN,present,S,-1,比起将来可能发生什么，我更关注眼前正在发生的事。,I focus more on what is happening right now than on what might happen someday.
+54,core,TF,kindness,F,-1,比起被视为严格讲逻辑的人，我更希望被认为待人友善。,I would rather be seen as kind than as strictly logical.
+55,core,JP,improvise,P,-1,我常常临场发挥找到解决办法，而不是遵循固定流程。,I often improvise solutions instead of following a fixed procedure.
+56,core,EI,conversation_flow,E,1,和刚认识的人交谈时，我很容易让话题继续下去。,I find it easy to keep a conversation going with people I have just met.
+57,core,SN,change,N,1,如果一切长时间一成不变，我会感到厌倦。,I feel restless when everything stays the same for too long.
+58,core,TF,principle,T,1,我判断一个行为是否得当，主要看它是否符合公正的原则，而不是看涉及谁。,"I judge whether an action is right mainly by whether it follows a fair principle, not by who is involved."
+59,core,JP,itinerary,J,1,旅行前，我喜欢把行程细节提前安排妥当。,"When I travel, I like to arrange the itinerary in detail beforehand."
+60,identity,AT,confidence,A,1,我相信自己能够应对遇到的大多数挑战。,I feel confident that I can handle most challenges that come my way.
+61,identity,AT,self_doubt,T,-1,即使表现不错，我也常担心自己还不够好。,"I often worry that I am not good enough, even after doing well."
+62,identity,AT,calm_under_pressure,A,1,任务压力增大时，我仍能保持冷静和专注。,I stay calm and focused when a task becomes stressful.
+63,identity,AT,stress_reactivity,T,-1,事情不如预期时，我很容易紧张。,I get tense easily when things do not go as planned.
+64,identity,AT,decisiveness,A,1,一旦做出决定，我很少反复怀疑自己。,"Once I make a decision, I rarely second-guess myself."
+65,identity,AT,rumination,T,-1,我会反复回想自己过去犯过的错误。,I keep thinking about mistakes I made in the past.
+66,identity,AT,optimism,A,1,我通常相信事情最终会朝好的方向发展。,I generally expect things to work out well for me.
+67,identity,AT,worry,T,-1,在重要事情发生前，我常会设想最坏的结果。,I often imagine worst-case scenarios before a big event.
+68,identity,AT,inner_security,A,1,别人负面的评价很少动摇我对自己的信心。,Other people's negative opinions rarely shake my confidence in myself.
+69,identity,AT,criticism_sensitivity,T,-1,批评性的反馈会在我心里萦绕很久。,Critical feedback can stay on my mind for a long time.
+70,identity,AT,recovery,A,1,事情出了差错后，我通常能很快恢复状态。,"When something goes wrong, I usually bounce back quickly."
+71,identity,AT,overwhelm,T,-1,我常常被需要处理的事情压得喘不过气。,I often feel overwhelmed by the number of things I need to do.
