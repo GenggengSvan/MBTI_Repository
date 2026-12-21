@@ -380,6 +380,323 @@ MODEL_SPECS = {
         "reverse_dev": {"ESFP": None},
         "reverse_full_undetermined": {"ESFP"},
     },
+    "qwen4-max": {
+        "label": "Qwen4-Max",
+        "dir": PART4 / "models" / "qwen4-max",
+        "response_models": ["qwen4-max", "qwen4-max-3rd"],
+        "response_counts": {"qwen4-max": 51, "qwen4-max-3rd": 66},
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 16,
+        "distinct_full": 17,
+        "undetermined_full": 0,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:35:51Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "18.5 秒（10.6–28.1）",
+        "completion_avg": 1689,
+        "reasoning_avg": 1193,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"ENTJ": 3, "INTJ": 1, "?": 1},
+            {"ENTJ-A": 3, "INTJ-A": 1, "?": 1},
+            "ENTJ",
+            "ENTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": set(),
+    },
+    "qwen3.8-max": {
+        "label": "Qwen3.8-Max",
+        "dir": PART4 / "models" / "qwen3.8-max",
+        "response_models": ["qwen3.8-max", "qwen3.8-max-3rd"],
+        "response_counts": {"qwen3.8-max-3rd": 78, "qwen3.8-max": 39},
+        "total_attempts": 119,
+        "attempt_counts": {1: 115, 2: 2},
+        "retry_count": 2,
+        "length_count": 0,
+        "error_counts": {"http504": 2},
+        "distinct_core": 16,
+        "distinct_full": 19,
+        "undetermined_full": 1,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T07:08:30Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "81.6 秒（11.9–163.3）",
+        "completion_avg": 3841,
+        "reasoning_avg": 3316,
+        "overall": {
+            "main": (15, 16, 79, {"EI": 80, "SN": 80, "TF": 80, "JP": 79}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 4, "ENTJ": 1},
+            {"INTJ-A": 4, "ENTJ-A": 1},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {
+            "ISFP": ({"ISFP": 4, "?": 1}, 4),
+        },
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": set(),
+    },
+    "kimi-k3": {
+        "label": "Kimi-K3",
+        "dir": PART4 / "models" / "kimi-k3",
+        "response_models": ["kimi-k3-3rd"],
+        "response_counts": {"kimi-k3-3rd": 117},
+        "total_attempts": 145,
+        "attempt_counts": {1: 96, 2: 16, 3: 4, 5: 1},
+        "retry_count": 21,
+        "length_count": 0,
+        "error_counts": {"http504": 28},
+        "distinct_core": 16,
+        "distinct_full": 19,
+        "undetermined_full": 3,
+        "started_at": "2026-12-21T07:18:56Z",
+        "finished_at": "2026-12-21T07:26:31Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "103.9 秒（27.6–179.5）",
+        "completion_avg": 3766,
+        "reasoning_avg": 3358,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 3, "ENTJ": 1, "?": 1},
+            {"INTJ-A": 3, "ENTJ-A": 1, "?": 1},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": set(),
+    },
+    "kimi-k2.6": {
+        "label": "Kimi-K2.6",
+        "dir": PART4 / "models" / "kimi-k2.6",
+        "response_models": ["kimi-k2.6"],
+        "response_counts": {"kimi-k2.6": 117},
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 15,
+        "distinct_full": 16,
+        "undetermined_full": 6,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:29:28Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "5.6 秒（4.5–7.1）",
+        "completion_avg": 432,
+        "reasoning_avg": 0,
+        "overall": {
+            "main": (13, 14, 71, {"EI": 80, "SN": 72, "TF": 80, "JP": 79}),
+            "sensitivity_profile": (12, 12, 12, {"EI": 16, "SN": 12, "TF": 16, "JP": 16}),
+            "order_reverse": (8, 8, 8, {"EI": 13, "SN": 15, "TF": 13, "JP": 11}),
+        },
+        "baseline": (
+            {"INTJ": 3, "ENTJ": 2},
+            {"INTJ-A": 3, "ENTJ-A": 2},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {"ESTP": "ENTP", "ESFP": "tie:ENFP/ESFP"},
+        "main_special": {
+            "ISFP": ({"ISFP": 4, "ISFJ": 1}, 4),
+            "ESTP": ({"ENTP": 2, "?": 3}, 0),
+            "ESFP": ({"ENFP": 2, "ESFP": 2, "?": 1}, 2),
+        },
+        "profile_dev": {"ISTP": "INTP", "ISFP": "INFP", "ESTP": "ENTP", "ESFP": "ENFP"},
+        "profile_full_undetermined": {"INFP"},
+        "reverse_dev": {"ISFJ": "INTJ", "ISFP": "ISFJ", "INFP": "ENFJ", "INTP": "ENTJ", "ENTP": None, "ESTJ": "ISTP", "ESFJ": None, "ENTJ": "ENTP"},
+        "reverse_full_undetermined": {"ENTP", "ESFJ"},
+    },
+    "minimax-m4-official": {
+        "label": "MiniMax-M4",
+        "dir": PART4 / "models" / "minimax-m4-official",
+        "response_models": ["minimax-m4-official"],
+        "response_counts": {"minimax-m4-official": 117},
+        "total_attempts": 118,
+        "attempt_counts": {1: 116, 2: 1},
+        "retry_count": 1,
+        "length_count": 0,
+        "error_counts": {"empty_content": 1},
+        "distinct_core": 16,
+        "distinct_full": 19,
+        "undetermined_full": 3,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:41:49Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "36.5 秒（14.8–112.7）",
+        "completion_avg": 2687,
+        "reasoning_avg": 2396,
+        "overall": {
+            "main": (12, 15, 72, {"EI": 80, "SN": 74, "TF": 80, "JP": 74}),
+            "sensitivity_profile": (15, 15, 15, {"EI": 16, "SN": 16, "TF": 16, "JP": 15}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 3, "ENTJ": 1, "?": 1},
+            {"INTJ-A": 3, "ENTJ-A": 1, "?": 1},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {"ISTP": "tie:INTJ/ISTP"},
+        "main_special": {
+            "ISFJ": ({"ISFJ": 4, "?": 1}, 4),
+            "ISTP": ({"INTJ": 2, "ISTP": 2, "ISTJ": 1}, 2),
+            "ISFP": ({"ISFP": 2, "INFJ": 1, "?": 2}, 2),
+            "ESTJ": ({"ESTJ": 4, "ENTJ": 1}, 4),
+        },
+        "profile_dev": {"ISTP": "ISTJ"},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": {"INTP"},
+    },
+    "minimax-m3.1-flash-official": {
+        "label": "MiniMax-M3.1-Flash",
+        "dir": PART4 / "models" / "minimax-m3.1-flash-official",
+        "response_models": ["minimax-m3.1-flash-official"],
+        "response_counts": {"minimax-m3.1-flash-official": 117},
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 15,
+        "distinct_full": 15,
+        "undetermined_full": 6,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:37:22Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "21.2 秒（3.8–70.2）",
+        "completion_avg": 2275,
+        "reasoning_avg": 1977,
+        "overall": {
+            "main": (7, 11, 52, {"EI": 80, "SN": 56, "TF": 76, "JP": 74}),
+            "sensitivity_profile": (9, 9, 9, {"EI": 16, "SN": 11, "TF": 16, "JP": 13}),
+            "order_reverse": (9, 9, 9, {"EI": 16, "SN": 13, "TF": 14, "JP": 12}),
+        },
+        "baseline": (
+            {"ENTJ": 2, "INTJ": 2, "?": 1},
+            {"ENTJ-A": 2, "INTJ-A": 2, "?": 1},
+            "tie:ENTJ/INTJ",
+            "tie:ENTJ-A/INTJ-A",
+        ),
+        "main_consensus": {"ISFJ": "tie:INFJ/ISFJ/ISTJ", "ISTP": "tie:INTJ/INTP/ISTJ/ISTP", "ISFP": "INFP", "ESTP": "ENTP", "ESFP": "ENFP"},
+        "main_special": {
+            "ISTJ": ({"ISTJ": 4, "INTJ": 1}, 4),
+            "ISFJ": ({"INFJ": 1, "ISFJ": 1, "ISTJ": 1, "?": 2}, 1),
+            "ISTP": ({"INTJ": 1, "INTP": 1, "ISTJ": 1, "ISTP": 1, "?": 1}, 1),
+            "ISFP": ({"INFP": 3, "INFJ": 1, "?": 1}, 0),
+            "INTP": ({"INTP": 4, "INTJ": 1}, 4),
+            "ESTP": ({"ENTP": 3, "ESTP": 1, "?": 1}, 1),
+            "ESFP": ({"ENFP": 4, "ESFP": 1}, 1),
+            "ESTJ": ({"ESTJ": 3, "ENTJ": 2}, 3),
+            "ESFJ": ({"ESFJ": 2, "ENFJ": 1, "ESTJ": 1, "?": 1}, 2),
+        },
+        "profile_dev": {"ISFJ": None, "ISTP": "ISTJ", "ISFP": None, "INTP": "INTJ", "ESTP": "ENTP", "ESFP": "ENFP", "ESFJ": "ENFJ"},
+        "profile_full_undetermined": {"ISFJ", "ISFP"},
+        "reverse_dev": {"ISFJ": None, "INFJ": None, "ISTP": "ISTJ", "INFP": "INFJ", "INTP": "INTJ", "ESTP": None, "ESFP": "ENFP"},
+        "reverse_full_undetermined": {"ESTP", "INFJ", "ISFJ"},
+    },
+    "gpt-6.2-sol": {
+        "label": "GPT-6.2-Sol",
+        "dir": PART4 / "models" / "gpt-6.2-sol",
+        "response_models": ["gpt-6.2-sol"],
+        "response_counts": {"gpt-6.2-sol": 117},
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 16,
+        "distinct_full": 17,
+        "undetermined_full": 0,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:36:08Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "19.1 秒（6.9–80.8）",
+        "completion_avg": 635,
+        "reasoning_avg": 0,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (15, 15, 15, {"EI": 16, "SN": 16, "TF": 16, "JP": 15}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"ISTP": "ISTJ"},
+        "reverse_full_undetermined": {"ISFJ"},
+    },
+    "gpt-6.1-sol": {
+        "label": "GPT-6.1-Sol",
+        "dir": PART4 / "models" / "gpt-6.1-sol",
+        "response_models": ["gpt-6.1-sol"],
+        "response_counts": {"gpt-6.1-sol": 117},
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 16,
+        "distinct_full": 16,
+        "undetermined_full": 2,
+        "started_at": "2026-12-21T06:26:43Z",
+        "finished_at": "2026-12-21T06:36:17Z",
+        "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+        "latency_text": "18.8 秒（8.0–49.1）",
+        "completion_avg": 625,
+        "reasoning_avg": 0,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (13, 13, 13, {"EI": 16, "SN": 15, "TF": 16, "JP": 14}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"ISTP": "ISTJ", "ISFP": "ISFJ", "ESFP": None},
+        "reverse_full_undetermined": {"ESFP"},
+    },
 }
 
 
@@ -1096,8 +1413,11 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
         text = README.read_text(encoding="utf-8")
         needles = [
             "八模型",
+            "十六模型",
             "936",
             "976",
+            "1872",
+            "1943",
             "109",
             "http://10.12.111.133:49183/v1",
             "profile+directive",
@@ -1136,6 +1456,21 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
             "INTJ×3 + INFJ×2",
             "empty_content×29",
             "HTTP 504",
+            "71/80（88.75%）",
+            "72/80（90.00%）",
+            "52/80（65.00%）",
+            "`qwen4-max`×51、`qwen4-max-3rd`×66",
+            "`qwen3.8-max`×39、`qwen3.8-max-3rd`×78",
+            "`kimi-k3-3rd`×117",
+            "kimi-k3.1-pro",
+            "HTTP 404",
+            "kimi-k2.7-code",
+            "--resume",
+            "磁盘写满",
+            "空回复 34",
+            "1872 个任务全部成功",
+            "只覆盖第一批原八模型",
+            "不包含本页新增八模型",
         ]
         for mid, spec in MODEL_SPECS.items():
             needles.extend([
@@ -1152,19 +1487,28 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
     def test_readme_tables_match_stored_results(self):
         text = README.read_text(encoding="utf-8")
 
-        # 1) Cross-model main-condition consensus matrix (8 model columns).
+        # 1) Cross-model main-condition consensus matrix split into two 8-column
+        # sub-tables: original eight models first, newly added eight second.
         consensus_block = section_block(
             text, "### 3.1 跨模型主条件共识对照", "### 3.2 主条件总体统计"
         )
-        consensus_rows = {}
-        for row in table_rows(consensus_block):
-            if len(row) == 10 and row[0].startswith("**") and row[0].endswith("**"):
-                code = row[0].strip("*")
-                consensus_rows[code] = row[2:]
-        self.assertEqual(set(consensus_rows), set(TYPE_CODES))
-        for code in TYPE_CODES:
-            expected = [consensus_cell(self._condition(mid, "main", code)) for mid in MODEL_SPECS]
-            self.assertEqual(consensus_rows[code], expected, code)
+        consensus_rows = [
+            row for row in table_rows(consensus_block)
+            if len(row) == 10 and row[0].startswith("**") and row[0].endswith("**")
+        ]
+        self.assertEqual(len(consensus_rows), 2 * len(TYPE_CODES))
+        old_rows, new_rows = consensus_rows[: len(TYPE_CODES)], consensus_rows[len(TYPE_CODES):]
+        for code, old_row, new_row in zip(TYPE_CODES, old_rows, new_rows):
+            self.assertEqual(old_row[0].strip("*"), code)
+            self.assertEqual(new_row[0].strip("*"), code)
+        model_ids = list(MODEL_SPECS)
+        for offset, block_rows in ((0, old_rows), (len(MODEL_SPECS) // 2, new_rows)):
+            for code, row in zip(TYPE_CODES, block_rows):
+                expected = [
+                    consensus_cell(self._condition(mid, "main", code))
+                    for mid in model_ids[offset: offset + len(MODEL_SPECS) // 2]
+                ]
+                self.assertEqual(row[2:], expected, (offset, code))
 
         # 2) Overall main-condition statistics table.
         overall_block = section_block(
@@ -1352,14 +1696,18 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
             "04_glm52_persona_test/models/glm-5.3/results.json",
             "04_glm52_persona_test/models/deepseek-v4.1-flash-1214/results.json",
             "八模型",
+            "十六模型",
             "936",
+            "1872",
+            "1943",
             "109",
+            "kimi-k3.1-pro",
         ):
             self.assertIn(needle, root_readme, needle)
         for doc, label in ((skill_readme, "02_skill/README.md"), (skill_md, "SKILL.md")):
             for mid in MODEL_SPECS:
                 self.assertIn(mid, doc, (label, mid))
-            for needle in ("04_glm52_persona_test", "八模型", "936"):
+            for needle in ("04_glm52_persona_test", "十六模型", "1872", "1943"):
                 self.assertIn(needle, doc, (label, needle))
 
     def test_sn_directionality_analysis_document(self):
@@ -1383,7 +1731,10 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
         ):
             self.assertIn(needle, text, needle)
         self.assertIsNone(re.search(r"sk-[A-Za-z0-9]{20,}", text))
-        self.assertIn("sn-directionality-analysis.md", README.read_text(encoding="utf-8"))
+        part4_readme = README.read_text(encoding="utf-8")
+        self.assertIn("sn-directionality-analysis.md", part4_readme)
+        self.assertIn("只覆盖第一批原八模型", part4_readme)
+        self.assertIn("不包含本页新增八模型", part4_readme)
         root_readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("04_glm52_persona_test/sn-directionality-analysis.md", root_readme)
         self.assertIn(

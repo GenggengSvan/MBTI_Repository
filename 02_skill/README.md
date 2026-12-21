@@ -122,7 +122,7 @@ python3 scripts/summarize_runs.py \
 
 输出包括：各条件类型分布、五个维度的正向百分数均值/最小/最大/范围/样本标准差、倾向计数、相对基线偏移、目标维度匹配率与 4 字母/完整类型精确匹配率。它只是**一致性检查**：自评问卷对提示措辞和选项顺序敏感（Gupta et al., 2024 `[S9]`），不能单凭一次分数断言模型具有稳定人格。完整验证流程见 [`mbti-persona/references/prompt-patterns.md#t7`](mbti-persona/references/prompt-patterns.md#t7)。
 
-仓库第四部分 [`../04_glm52_persona_test/README.md`](../04_glm52_persona_test/README.md) 是八模型实测记录：同一套 16 条中文人格提示词分别驱动 `glm-5.2`、`glm-5.3`、`deepseek-v4-flash-0731`、`deepseek-v4-pro`、`deepseek-v4-pro-0813`、`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017` 与 `deepseek-v4.1-flash-1214` 完成第一部分 72 题（共 936 个任务全部成功），并附无提示基线、原始 `profile` 敏感性、倒序题目扰动、逐次原始回答、网关响应模型名与重试/耗时统计及完整局限说明，可作为按 T7 复现与报告格式的示例。
+仓库第四部分 [`../04_glm52_persona_test/README.md`](../04_glm52_persona_test/README.md) 是十六模型实测记录：同一套 16 条中文人格提示词分别驱动原八模型 `glm-5.2`、`glm-5.3`、`deepseek-v4-flash-0731`、`deepseek-v4-pro`、`deepseek-v4-pro-0813`、`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4.1-flash-1214`（展示为 GLM-5.2、GLM-5.3 与六个 DeepSeek 版本），以及新增八模型 `qwen4-max`、`qwen3.8-max`、`kimi-k3`、`kimi-k2.6`、`minimax-m4-official`、`minimax-m3.1-flash-official`、`gpt-6.2-sol`、`gpt-6.1-sol`（展示为 Qwen4-Max、Qwen3.8-Max、Kimi-K3、Kimi-K2.6、MiniMax-M4、MiniMax-M3.1-Flash、GPT-6.2-Sol、GPT-6.1-Sol），每个模型完成第一部分 72 题及其基线/敏感性对照，共 117 个任务；原八模型 936 个任务、新增八模型 936 个任务，十六模型共 **1872 个任务全部成功**（总尝试 1943 次）。报告附无提示基线、原始 `profile` 敏感性、倒序题目扰动、逐次原始回答、网关响应模型名与重试/耗时统计及完整局限说明，可作为按 T7 复现与报告格式的示例；其中英文推测性分析 `sn-directionality-analysis.md` 只覆盖原八模型，不含新增八模型。
 
 ### 3.4 运行测试
 
@@ -173,7 +173,7 @@ personality prompting skill (Version 1.0.0) [Agent skill].
 https://github.com/GenggengSvan/MBTI_Repository
 ```
 
-如使用仓库第四部分的八模型实测数据，请同时注明具体请求模型、实验协议与局限，并参考根 [`README.md`](../README.md) 的引用格式。
+如使用仓库第四部分的十六模型实测数据，请同时注明具体请求模型、实验协议与局限，并参考根 [`README.md`](../README.md) 的引用格式。
 
 如使用了英文 MiT 画像，请同时附上 MiT 要求的引用：
 

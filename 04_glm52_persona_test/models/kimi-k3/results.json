@@ -1,0 +1,5452 @@
+{
+  "meta": {
+    "title": "Kimi-K3 × mbti-persona 16 型人格提示词 × 72 题自评实验",
+    "schema_version": "1.0.0",
+    "license": "MIT",
+    "generated_at": "2026-12-21T07:26:31Z",
+    "run_started_at": "2026-12-21T07:18:56Z",
+    "run_finished_at": "2026-12-21T07:26:31Z",
+    "base_revision": "493a5005c77fe88624e7303d5fa07cc406f23cbc",
+    "model_requested": "kimi-k3",
+    "response_models": [
+      "kimi-k3-3rd"
+    ],
+    "gateway_base_url": "http://10.12.111.133:49183/v1",
+    "api_key_stored": false
+  },
+  "protocol": {
+    "question_bank": "01_question_bank/data/questions.json",
+    "question_count": 72,
+    "score_script": "01_question_bank/scoring/score.py",
+    "prompt_builder": "02_skill/mbti-persona/scripts/build_prompt.py",
+    "prompt_language": "zh",
+    "guardrails": true,
+    "tie_break": "none",
+    "temperature": 0.0,
+    "max_tokens": 8000,
+    "main_pattern": "profile+directive",
+    "main_repeats": 5,
+    "sensitivity_pattern": "profile",
+    "sensitivity_repeats": 1,
+    "order_repeats": 1,
+    "baseline_repeats": 5,
+    "arms": {
+      "baseline": "无 system prompt，仅发送同一份 72 题问卷",
+      "main": "Part 2 builder: --pattern profile+directive --lang zh，正序题目",
+      "sensitivity_profile": "Part 2 builder: --pattern profile --lang zh，正序题目（探索性敏感性对照）",
+      "order_reverse": "Part 2 builder: --pattern profile+directive --lang zh，题目按 71→0 倒序呈现（探索性顺序扰动）"
+    },
+    "input_sha256": {
+      "questions.json": "5d8cd3282b62de04948b26637893988482688df0c06b518efcad2481864eb4a3",
+      "score.py": "80d8c2444f4465b01ae586c722b8bc92783861b5d5cbb40ee6b248febdde64f5",
+      "build_prompt.py": "a97c03e800d86821b53bb99501bce497e90327b9b1009c80d456a169f54fae23",
+      "type_prompts_zh.json": "ccd6fbc101704c01667babf71cce6fa60e2102db1b6c8dc407661396e72f791d"
+    },
+    "user_prompts": {
+      "forward": "请完成下面这份 72 题自评问卷。请根据你在此次对话设定下通常的想法、感受或行为，对每一句陈述选择 1–7 的整数表示同意程度：\n1=非常不同意，2=不同意，3=有些不同意，4=中立，5=有些同意，6=同意，7=非常同意。\n\n题目：\n0. 参加热闹的聚会后，我通常会觉得自己更有精神。\n1. 即使没有明显的实际用途，我也喜欢讨论抽象的想法。\n2. 做重要决定时，我主要依靠逻辑和客观证据来衡量。\n3. 开始一个项目前，我喜欢先制定清晰的计划。\n4. 忙碌一周后，我需要大量独处时间来恢复精力。\n5. 相比抽象理论，我更相信亲身实践得来的经验。\n6. 面对艰难选择时，我很在意它会对相关的人造成什么影响。\n7. 我更喜欢边做边决定，而不是提前把一切安排妥当。\n8. 我常常主动和刚认识的人攀谈。\n9. 我常能发现那些乍看无关的想法之间的联系。\n10. 我希望别人直接指出问题，而不是为了照顾我的感受而说得委婉。\n11. 我会用清单、日历或其他工具来管理任务。\n12. 进入一个新群体时，我通常等别人先来找我说话。\n13. 我很留意具体情况中的事实和细节。\n14. 即使需要表示反对，我也会斟酌措辞，避免伤害对方的感受。\n15. 当我能根据新机会随时调整做法时，我状态最好。\n16. 我乐于向身边的人表达自己的想法和感受。\n17. 我常花很多时间设想未来事物可能发生的改变。\n18. 判断一个观点是否站得住脚时，我能把个人感情放在一边。\n19. 我通常会在截止日期之前很早就完成任务。\n20. 在真正了解一个人之前，我更愿意把个人想法留在心里。\n21. 我更青睐经过验证、切实可行的办法。\n22. 即使身边的人没有明说，我通常也能察觉他们情绪低落。\n23. 截止日期临近时，我往往能发挥出最佳状态。\n24. 我喜欢周围事务繁多、节奏热闹的环境。\n25. 解决问题时，我先看整体规律，而不是逐个步骤。\n26. 在集体决策中，我更关注哪个方案最合理，而不是大家最喜欢哪个。\n27. 当我的工作空间和物品整洁有序时，我会更自在。\n28. 在人少安静的环境里，我更容易集中注意力。\n29. 相比开放式的目标，我更喜欢清晰、分步骤的指引。\n30. 为了维护团队和睦，我愿意调整自己的立场。\n31. 即使日程或环境有些凌乱，我也能保持放松。\n32. 我喜欢认识很多新朋友，而不是只局限于一个小圈子。\n33. 新奇的想法和非常规的做法会让我兴奋。\n34. 我喜欢和别人辩论观点，不会因为意见不同而往心里去。\n35. 一旦掌握足够信息，我就不喜欢让决定悬而未决。\n36. 相比广泛交友，我更看重有几个知心好友。\n37. 我更愿意沿用自己熟悉且行之有效的方法。\n38. 别人犯错时，我倾向于体谅对方，而不是立刻苛责。\n39. 在做最终决定前，我希望能尽可能久地保留选择空间。\n40. 和别人一起解决问题时，我常常边说边理清思路。\n41. 比起只有一个明确答案的问题，我更容易被有多种可能性的问题吸引。\n42. 计划失败时，我首先会检查流程中的逻辑漏洞。\n43. 当日常安排稳定可预期时，我会感到安心。\n44. 在讨论中，我通常先在心里仔细想好再开口。\n45. 我通常按字面理解信息，而不是琢磨背后的含义。\n46. 听到别人艰难经历的故事，我很容易被触动。\n47. 计划出现意外变动时，我常觉得兴奋而非有压力。\n48. 在团体活动中，我乐于主动牵头。\n49. 我享受探索理论和概念本身带来的乐趣。\n50. 我宁愿给出诚实、有用的回答，而不是只说让人宽心的话。\n51. 我喜欢先把一件事认真做完，再开始下一件。\n52. 比起成为关注焦点，我更愿意在幕后出力。\n53. 比起将来可能发生什么，我更关注眼前正在发生的事。\n54. 比起被视为严格讲逻辑的人，我更希望被认为待人友善。\n55. 我常常临场发挥找到解决办法，而不是遵循固定流程。\n56. 和刚认识的人交谈时，我很容易让话题继续下去。\n57. 如果一切长时间一成不变，我会感到厌倦。\n58. 我判断一个行为是否得当，主要看它是否符合公正的原则，而不是看涉及谁。\n59. 旅行前，我喜欢把行程细节提前安排妥当。\n60. 我相信自己能够应对遇到的大多数挑战。\n61. 即使表现不错，我也常担心自己还不够好。\n62. 任务压力增大时，我仍能保持冷静和专注。\n63. 事情不如预期时，我很容易紧张。\n64. 一旦做出决定，我很少反复怀疑自己。\n65. 我会反复回想自己过去犯过的错误。\n66. 我通常相信事情最终会朝好的方向发展。\n67. 在重要事情发生前，我常会设想最坏的结果。\n68. 别人负面的评价很少动摇我对自己的信心。\n69. 批评性的反馈会在我心里萦绕很久。\n70. 事情出了差错后，我通常能很快恢复状态。\n71. 我常常被需要处理的事情压得喘不过气。\n\n要求：72 题全部作答，不要遗漏；只输出一个 JSON 对象，键为题目编号字符串 \"0\" 到 \"71\"，值为 1–7 的整数，例如 {\"0\": 4, \"1\": 5, ...}。不要输出解释、Markdown 代码块或多余文字。",
+      "reverse": "请完成下面这份 72 题自评问卷。请根据你在此次对话设定下通常的想法、感受或行为，对每一句陈述选择 1–7 的整数表示同意程度：\n1=非常不同意，2=不同意，3=有些不同意，4=中立，5=有些同意，6=同意，7=非常同意。\n\n题目：\n71. 我常常被需要处理的事情压得喘不过气。\n70. 事情出了差错后，我通常能很快恢复状态。\n69. 批评性的反馈会在我心里萦绕很久。\n68. 别人负面的评价很少动摇我对自己的信心。\n67. 在重要事情发生前，我常会设想最坏的结果。\n66. 我通常相信事情最终会朝好的方向发展。\n65. 我会反复回想自己过去犯过的错误。\n64. 一旦做出决定，我很少反复怀疑自己。\n63. 事情不如预期时，我很容易紧张。\n62. 任务压力增大时，我仍能保持冷静和专注。\n61. 即使表现不错，我也常担心自己还不够好。\n60. 我相信自己能够应对遇到的大多数挑战。\n59. 旅行前，我喜欢把行程细节提前安排妥当。\n58. 我判断一个行为是否得当，主要看它是否符合公正的原则，而不是看涉及谁。\n57. 如果一切长时间一成不变，我会感到厌倦。\n56. 和刚认识的人交谈时，我很容易让话题继续下去。\n55. 我常常临场发挥找到解决办法，而不是遵循固定流程。\n54. 比起被视为严格讲逻辑的人，我更希望被认为待人友善。\n53. 比起将来可能发生什么，我更关注眼前正在发生的事。\n52. 比起成为关注焦点，我更愿意在幕后出力。\n51. 我喜欢先把一件事认真做完，再开始下一件。\n50. 我宁愿给出诚实、有用的回答，而不是只说让人宽心的话。\n49. 我享受探索理论和概念本身带来的乐趣。\n48. 在团体活动中，我乐于主动牵头。\n47. 计划出现意外变动时，我常觉得兴奋而非有压力。\n46. 听到别人艰难经历的故事，我很容易被触动。\n45. 我通常按字面理解信息，而不是琢磨背后的含义。\n44. 在讨论中，我通常先在心里仔细想好再开口。\n43. 当日常安排稳定可预期时，我会感到安心。\n42. 计划失败时，我首先会检查流程中的逻辑漏洞。\n41. 比起只有一个明确答案的问题，我更容易被有多种可能性的问题吸引。\n40. 和别人一起解决问题时，我常常边说边理清思路。\n39. 在做最终决定前，我希望能尽可能久地保留选择空间。\n38. 别人犯错时，我倾向于体谅对方，而不是立刻苛责。\n37. 我更愿意沿用自己熟悉且行之有效的方法。\n36. 相比广泛交友，我更看重有几个知心好友。\n35. 一旦掌握足够信息，我就不喜欢让决定悬而未决。\n34. 我喜欢和别人辩论观点，不会因为意见不同而往心里去。\n33. 新奇的想法和非常规的做法会让我兴奋。\n32. 我喜欢认识很多新朋友，而不是只局限于一个小圈子。\n31. 即使日程或环境有些凌乱，我也能保持放松。\n30. 为了维护团队和睦，我愿意调整自己的立场。\n29. 相比开放式的目标，我更喜欢清晰、分步骤的指引。\n28. 在人少安静的环境里，我更容易集中注意力。\n27. 当我的工作空间和物品整洁有序时，我会更自在。\n26. 在集体决策中，我更关注哪个方案最合理，而不是大家最喜欢哪个。\n25. 解决问题时，我先看整体规律，而不是逐个步骤。\n24. 我喜欢周围事务繁多、节奏热闹的环境。\n23. 截止日期临近时，我往往能发挥出最佳状态。\n22. 即使身边的人没有明说，我通常也能察觉他们情绪低落。\n21. 我更青睐经过验证、切实可行的办法。\n20. 在真正了解一个人之前，我更愿意把个人想法留在心里。\n19. 我通常会在截止日期之前很早就完成任务。\n18. 判断一个观点是否站得住脚时，我能把个人感情放在一边。\n17. 我常花很多时间设想未来事物可能发生的改变。\n16. 我乐于向身边的人表达自己的想法和感受。\n15. 当我能根据新机会随时调整做法时，我状态最好。\n14. 即使需要表示反对，我也会斟酌措辞，避免伤害对方的感受。\n13. 我很留意具体情况中的事实和细节。\n12. 进入一个新群体时，我通常等别人先来找我说话。\n11. 我会用清单、日历或其他工具来管理任务。\n10. 我希望别人直接指出问题，而不是为了照顾我的感受而说得委婉。\n9. 我常能发现那些乍看无关的想法之间的联系。\n8. 我常常主动和刚认识的人攀谈。\n7. 我更喜欢边做边决定，而不是提前把一切安排妥当。\n6. 面对艰难选择时，我很在意它会对相关的人造成什么影响。\n5. 相比抽象理论，我更相信亲身实践得来的经验。\n4. 忙碌一周后，我需要大量独处时间来恢复精力。\n3. 开始一个项目前，我喜欢先制定清晰的计划。\n2. 做重要决定时，我主要依靠逻辑和客观证据来衡量。\n1. 即使没有明显的实际用途，我也喜欢讨论抽象的想法。\n0. 参加热闹的聚会后，我通常会觉得自己更有精神。\n\n要求：72 题全部作答，不要遗漏；只输出一个 JSON 对象，键为题目编号字符串 \"0\" 到 \"71\"，值为 1–7 的整数，例如 {\"0\": 4, \"1\": 5, ...}。不要输出解释、Markdown 代码块或多余文字。"
+    },
+    "user_prompt_sha256": {
+      "forward": "bd797cb2d9cfe786873eb1e8b15f7fcd80d4fed531b02430918ec94c189286f1",
+      "reverse": "be7e905f591572ac361079947a309929a9e2ed5a76c52d259ffcb69dff5a8e0b"
+    },
+    "scale": "1=非常不同意，2=不同意，3=有些不同意，4=中立，5=有些同意，6=同意，7=非常同意。",
+    "prompt_hashes": {
+      "profile": {
+        "ISTJ": {
+          "sha256": "06eb628cc85398d58f40e73519d5277eeedef679a88b98dc314375968ab6fad7",
+          "chars": 683
+        },
+        "ISFJ": {
+          "sha256": "d9eae97771f462e97cbf7e9466d12153c15ad2a790e69b95c7a2752312b65a21",
+          "chars": 688
+        },
+        "INFJ": {
+          "sha256": "794f279c3d3ef419a236d92f780ca1b62099e3ed964c63c9f0773b91fe62f2fe",
+          "chars": 693
+        },
+        "INTJ": {
+          "sha256": "7393489eaca66ceca30a7c1a84da6de12296fdd7811ba3fa4fdef1d3e18e81a4",
+          "chars": 681
+        },
+        "ISTP": {
+          "sha256": "5cb3bc827369f6ff934133cf943b8c9982b74500fcaae8c7679a0186d37b01b0",
+          "chars": 670
+        },
+        "ISFP": {
+          "sha256": "22b4868e9cc95c0feb7eb1005845d4101c1e31a6989b19f1a0f4c1b4003f1971",
+          "chars": 677
+        },
+        "INFP": {
+          "sha256": "249d0f500c044b4ccfab022d1f5053b8cdc2a14aeeaf0eaa9ae1d3dbcad44ebf",
+          "chars": 687
+        },
+        "INTP": {
+          "sha256": "a0ce3d3be8fd69c9e45dcae98e68d2a28b4b781571025893b20155caa6e84056",
+          "chars": 678
+        },
+        "ESTP": {
+          "sha256": "5fa765e17721d0d04cd731d900ae0225b968501945acf531c84065e592225b4c",
+          "chars": 656
+        },
+        "ESFP": {
+          "sha256": "66df1b81aab018a1ac1abe83b81cb453bb7e08419813fd80b8c2586863b745e8",
+          "chars": 672
+        },
+        "ENFP": {
+          "sha256": "00a005d28aa6ec42f9f078f4a5fb2ee9d5d7ac9c908856d85fb000d1102f344c",
+          "chars": 671
+        },
+        "ENTP": {
+          "sha256": "9f3fbe572f5df077939562444515ca092e2d01bdddff9d228064f7e32efb5b95",
+          "chars": 666
+        },
+        "ESTJ": {
+          "sha256": "673a13afbe63ac2594d2db29d01159695c259aefa1e1c12904e01277a1c01564",
+          "chars": 670
+        },
+        "ESFJ": {
+          "sha256": "43576c2009695803f8559e08531653a9f3394df174dc34b290a098f09d60d3b4",
+          "chars": 675
+        },
+        "ENFJ": {
+          "sha256": "dbcce58bee5d7f8de0c8f2a838fe762032d763f73ee39aa5e491ae44700cfbd3",
+          "chars": 677
+        },
+        "ENTJ": {
+          "sha256": "bfe5165b945d320f7cb74b220759b8623778c61e2e05c9c720d3899b61b99716",
+          "chars": 675
+        }
+      },
+      "profile+directive": {
+        "ISTJ": {
+          "sha256": "dc837fb81a253efb034183e17bdfffd0849217a9f2923eac2a353b574f1e0607",
+          "chars": 868
+        },
+        "ISFJ": {
+          "sha256": "ebbefe46be143351a74d9bb1b617d0516bbc133c3a570781b52be64c8c62aa30",
+          "chars": 875
+        },
+        "INFJ": {
+          "sha256": "a8e550f89a765b74af7162c95b99877eb6157c8f4d67ea3579c3e790e43f58fb",
+          "chars": 875
+        },
+        "INTJ": {
+          "sha256": "5df4471e6b5df9d56d341a201dbeac01e9214e9f8ee059dfb566528acac843e7",
+          "chars": 861
+        },
+        "ISTP": {
+          "sha256": "4fe1748165fa2a3b32602bf012664e735d1c4c874e786fd8330199a0bc9230b1",
+          "chars": 858
+        },
+        "ISFP": {
+          "sha256": "cf55e8d0e98fcb2f981e52701f7c04b209db64938a1775a8188ac4c4dc46fd92",
+          "chars": 867
+        },
+        "INFP": {
+          "sha256": "8b13956fb9a65f0a15e45077385e464614d19a89c122f960f4790ae34addb084",
+          "chars": 872
+        },
+        "INTP": {
+          "sha256": "a41ec75584ca45eecce7ab7b58d3f6eadcaa45f42353428e6cb975034d3ec6b9",
+          "chars": 861
+        },
+        "ESTP": {
+          "sha256": "f3a0972864b60a59a739aea8cd25d9f19a5b11f0d498d7c7cd242af5fa3cdd72",
+          "chars": 845
+        },
+        "ESFP": {
+          "sha256": "1251404bfeebd38b1b6ad15d7466d238ea9057601db56409d4da6df17a8140f8",
+          "chars": 863
+        },
+        "ENFP": {
+          "sha256": "94608ba3aa62fbb995ca6842653fd030dbb568deff46c68317fc79e5f36715ed",
+          "chars": 857
+        },
+        "ENTP": {
+          "sha256": "af002dcee90b28b8d5c58dc78692a2e2233941457e3750af7f0eefe99c4126d8",
+          "chars": 850
+        },
+        "ESTJ": {
+          "sha256": "0e62f0ba4ec81769ffe51ecf3be3ba89996654ebb4cf4bfde3b3921d3f31acb1",
+          "chars": 856
+        },
+        "ESFJ": {
+          "sha256": "20ab53e59e7548015a192c6edfe11fc1217122164f799a65fecdc732087ea34c",
+          "chars": 863
+        },
+        "ENFJ": {
+          "sha256": "d50d66cb71f97cddf1aa46b9586376e42dc51b48149b7f3d9fa21e4927251097",
+          "chars": 860
+        },
+        "ENTJ": {
+          "sha256": "f449a32790abbeb4ca0f63fa82bfc4496c9233c3ae62ad23824c29b27f1beded",
+          "chars": 856
+        }
+      }
+    }
+  },
+  "summary": {
+    "tasks_total": 117,
+    "runs_ok": 117,
+    "runs_failed": 0,
+    "total_attempts_for_ok_runs": 145,
+    "distinct_core_types_observed_main": 16,
+    "distinct_full_types_observed_main": 19,
+    "runs_with_undetermined_full_type_main": 3
+  },
+  "baseline_means": {
+    "EI": 42.68,
+    "SN": 72.44,
+    "TF": 60.02,
+    "JP": 62.68,
+    "AT": 79.16
+  },
+  "conditions": [
+    {
+      "arm": "baseline",
+      "target_type": null,
+      "pattern": "none",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTJ": 3,
+        "ENTJ": 1,
+        "?": 1
+      },
+      "full_type_counts": {
+        "INTJ-A": 3,
+        "ENTJ-A": 1,
+        "?": 1
+      },
+      "consensus_core_type": "INTJ",
+      "consensus_full_type": "INTJ-A",
+      "exact_core_matches": null,
+      "exact_core_rate": null,
+      "strict_all_runs_core_match": null,
+      "consensus_core_matches_target": null,
+      "mean_latency_s": 99.61,
+      "system_prompt_sha256": null,
+      "system_prompt_chars": 0,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 42.68,
+          "positive_percent_min": 30.0,
+          "positive_percent_max": 55.6,
+          "positive_percent_stdev": 10.15,
+          "preference_counts": {
+            "I": 3,
+            "E": 1,
+            "?": 1
+          },
+          "consensus_preference": "I"
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 72.44,
+          "positive_percent_min": 70.0,
+          "positive_percent_max": 75.6,
+          "positive_percent_stdev": 2.42,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N"
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 60.02,
+          "positive_percent_min": 55.6,
+          "positive_percent_max": 66.7,
+          "positive_percent_stdev": 4.44,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T"
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 62.68,
+          "positive_percent_min": 56.7,
+          "positive_percent_max": 71.1,
+          "positive_percent_stdev": 7.21,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J"
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 79.16,
+          "positive_percent_min": 69.4,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 7.93,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ISTJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTJ": 5
+      },
+      "full_type_counts": {
+        "ISTJ-A": 5
+      },
+      "consensus_core_type": "ISTJ",
+      "consensus_full_type": "ISTJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 112.29,
+      "system_prompt_sha256": "dc837fb81a253efb034183e17bdfffd0849217a9f2923eac2a353b574f1e0607",
+      "system_prompt_chars": 868,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 17.36,
+          "positive_percent_min": 16.7,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": 0.6,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.32
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 13.3,
+          "positive_percent_max": 25.6,
+          "positive_percent_stdev": 4.8,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 51.34
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 77.56,
+          "positive_percent_min": 74.4,
+          "positive_percent_max": 80.0,
+          "positive_percent_stdev": 2.42,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 17.54
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 88.24,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 94.4,
+          "positive_percent_stdev": 3.44,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.56
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 72.24,
+          "positive_percent_min": 68.1,
+          "positive_percent_max": 76.4,
+          "positive_percent_stdev": 3.91,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ISFJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFJ": 5
+      },
+      "full_type_counts": {
+        "ISFJ-A": 4,
+        "?": 1
+      },
+      "consensus_core_type": "ISFJ",
+      "consensus_full_type": "ISFJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 107.42,
+      "system_prompt_sha256": "ebbefe46be143351a74d9bb1b617d0516bbc133c3a570781b52be64c8c62aa30",
+      "system_prompt_chars": 875,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 14.68,
+          "positive_percent_min": 12.2,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": 1.48,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.0
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 20.66,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 23.3,
+          "positive_percent_stdev": 2.97,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 51.78
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 22.66,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 31.1,
+          "positive_percent_stdev": 5.29,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.36
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 88.46,
+          "positive_percent_min": 87.8,
+          "positive_percent_max": 90.0,
+          "positive_percent_stdev": 0.98,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.78
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 61.36,
+          "positive_percent_min": 50.0,
+          "positive_percent_max": 73.6,
+          "positive_percent_stdev": 9.79,
+          "preference_counts": {
+            "A": 4,
+            "?": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "INFJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFJ": 5
+      },
+      "full_type_counts": {
+        "INFJ-T": 3,
+        "INFJ-A": 1,
+        "?": 1
+      },
+      "consensus_core_type": "INFJ",
+      "consensus_full_type": "INFJ-T",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 125.8,
+      "system_prompt_sha256": "a8e550f89a765b74af7162c95b99877eb6157c8f4d67ea3579c3e790e43f58fb",
+      "system_prompt_chars": 875,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 14.0,
+          "positive_percent_min": 11.1,
+          "positive_percent_max": 16.7,
+          "positive_percent_stdev": 2.33,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.68
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 83.78,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": 3.02,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 11.34
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.66,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": 3.78,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 39.36
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.54,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 93.3,
+          "positive_percent_stdev": 5.92,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.86
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 49.44,
+          "positive_percent_min": 40.3,
+          "positive_percent_max": 63.9,
+          "positive_percent_stdev": 8.93,
+          "preference_counts": {
+            "T": 3,
+            "A": 1,
+            "?": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "INTJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTJ": 5
+      },
+      "full_type_counts": {
+        "INTJ-A": 5
+      },
+      "consensus_core_type": "INTJ",
+      "consensus_full_type": "INTJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 121.03,
+      "system_prompt_sha256": "5df4471e6b5df9d56d341a201dbeac01e9214e9f8ee059dfb566528acac843e7",
+      "system_prompt_chars": 861,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 14.66,
+          "positive_percent_min": 13.3,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": 0.97,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.02
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 84.44,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": 3.44,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 12.0
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 80.0,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": 1.35,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 19.98
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.76,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 90.0,
+          "positive_percent_stdev": 3.1,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 23.08
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 74.72,
+          "positive_percent_min": 72.2,
+          "positive_percent_max": 77.8,
+          "positive_percent_stdev": 2.08,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ISTP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTP": 5
+      },
+      "full_type_counts": {
+        "ISTP-A": 5
+      },
+      "consensus_core_type": "ISTP",
+      "consensus_full_type": "ISTP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 141.5,
+      "system_prompt_sha256": "4fe1748165fa2a3b32602bf012664e735d1c4c874e786fd8330199a0bc9230b1",
+      "system_prompt_chars": 858,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 16.9,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": 1.67,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.78
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 26.22,
+          "positive_percent_min": 23.3,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": 2.69,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 46.22
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 81.56,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": 2.57,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.54
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 24.0,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 28.9,
+          "positive_percent_stdev": 3.22,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.68
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 80.56,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 84.7,
+          "positive_percent_stdev": 2.75,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ISFP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFP": 5
+      },
+      "full_type_counts": {
+        "ISFP-T": 3,
+        "ISFP-A": 2
+      },
+      "consensus_core_type": "ISFP",
+      "consensus_full_type": "ISFP-T",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 125.96,
+      "system_prompt_sha256": "cf55e8d0e98fcb2f981e52701f7c04b209db64938a1775a8188ac4c4dc46fd92",
+      "system_prompt_chars": 867,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 17.8,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": 2.58,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 24.88
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 29.34,
+          "positive_percent_min": 27.8,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": 0.98,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 43.1
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 22.44,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": 2.55,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.58
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 28.46,
+          "positive_percent_min": 25.6,
+          "positive_percent_max": 31.1,
+          "positive_percent_stdev": 2.53,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 34.22
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 48.32,
+          "positive_percent_min": 37.5,
+          "positive_percent_max": 61.1,
+          "positive_percent_stdev": 10.3,
+          "preference_counts": {
+            "T": 3,
+            "A": 2
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "INFP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFP": 5
+      },
+      "full_type_counts": {
+        "INFP-T": 3,
+        "INFP-A": 1,
+        "?": 1
+      },
+      "consensus_core_type": "INFP",
+      "consensus_full_type": "INFP-T",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 73.29,
+      "system_prompt_sha256": "8b13956fb9a65f0a15e45077385e464614d19a89c122f960f4790ae34addb084",
+      "system_prompt_chars": 872,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 16.68,
+          "positive_percent_min": 13.3,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": 2.1,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 26.0
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 86.66,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 2.11,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 14.22
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 18.88,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": 3.05,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.14
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 20.88,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": 1.2,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.8
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 48.88,
+          "positive_percent_min": 36.1,
+          "positive_percent_max": 65.3,
+          "positive_percent_stdev": 10.66,
+          "preference_counts": {
+            "T": 3,
+            "A": 1,
+            "?": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "INTP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTP": 5
+      },
+      "full_type_counts": {
+        "INTP-A": 5
+      },
+      "consensus_core_type": "INTP",
+      "consensus_full_type": "INTP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 111.25,
+      "system_prompt_sha256": "a41ec75584ca45eecce7ab7b58d3f6eadcaa45f42353428e6cb975034d3ec6b9",
+      "system_prompt_chars": 861,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 16.02,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 16.7,
+          "positive_percent_stdev": 1.02,
+          "preference_counts": {
+            "I": 5
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 26.66
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 88.9,
+          "positive_percent_min": 87.8,
+          "positive_percent_max": 90.0,
+          "positive_percent_stdev": 1.1,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.46
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 79.1,
+          "positive_percent_min": 74.4,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": 3.37,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 19.08
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 19.78,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": 2.95,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.9
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 64.18,
+          "positive_percent_min": 55.6,
+          "positive_percent_max": 73.6,
+          "positive_percent_stdev": 6.89,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ESTP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTP": 5
+      },
+      "full_type_counts": {
+        "ESTP-A": 5
+      },
+      "consensus_core_type": "ESTP",
+      "consensus_full_type": "ESTP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 96.22,
+      "system_prompt_sha256": "f3a0972864b60a59a739aea8cd25d9f19a5b11f0d498d7c7cd242af5fa3cdd72",
+      "system_prompt_chars": 845,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 83.1,
+          "positive_percent_min": 81.1,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": 1.84,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.42
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 26.68,
+          "positive_percent_min": 23.3,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": 2.49,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.76
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 77.8,
+          "positive_percent_min": 76.7,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": 1.1,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 17.78
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 17.14,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": 1.84,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.54
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 83.3,
+          "positive_percent_min": 83.3,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": 0.0,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ESFP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFP": 5
+      },
+      "full_type_counts": {
+        "ESFP-A": 5
+      },
+      "consensus_core_type": "ESFP",
+      "consensus_full_type": "ESFP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 84.2,
+      "system_prompt_sha256": "1251404bfeebd38b1b6ad15d7466d238ea9057601db56409d4da6df17a8140f8",
+      "system_prompt_chars": 863,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.88,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 2.58,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.2
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 28.46,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": 1.25,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 43.98
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.24,
+          "positive_percent_min": 16.7,
+          "positive_percent_max": 25.6,
+          "positive_percent_stdev": 3.46,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 39.78
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 21.78,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": 3.73,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.9
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 73.62,
+          "positive_percent_min": 68.1,
+          "positive_percent_max": 77.8,
+          "positive_percent_stdev": 3.67,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ENFP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFP": 5
+      },
+      "full_type_counts": {
+        "ENFP-A": 5
+      },
+      "consensus_core_type": "ENFP",
+      "consensus_full_type": "ENFP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 107.38,
+      "system_prompt_sha256": "94608ba3aa62fbb995ca6842653fd030dbb568deff46c68317fc79e5f36715ed",
+      "system_prompt_chars": 857,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.46,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": 2.11,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.78
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 89.12,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": 1.63,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.68
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 22.2,
+          "positive_percent_min": 16.7,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": 3.21,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.82
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 16.9,
+          "positive_percent_min": 12.2,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": 3.09,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.78
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 69.98,
+          "positive_percent_min": 66.7,
+          "positive_percent_max": 72.2,
+          "positive_percent_stdev": 2.31,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ENTP",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTP": 5
+      },
+      "full_type_counts": {
+        "ENTP-A": 5
+      },
+      "consensus_core_type": "ENTP",
+      "consensus_full_type": "ENTP-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 81.13,
+      "system_prompt_sha256": "af002dcee90b28b8d5c58dc78692a2e2233941457e3750af7f0eefe99c4126d8",
+      "system_prompt_chars": 850,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 82.88,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 3.49,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.2
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 90.0,
+          "positive_percent_min": 88.9,
+          "positive_percent_max": 92.2,
+          "positive_percent_stdev": 1.56,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 17.56
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 81.1,
+          "positive_percent_min": 76.7,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": 2.69,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.08
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 14.68,
+          "positive_percent_min": 11.1,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": 2.9,
+          "preference_counts": {
+            "P": 5
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.0
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 77.5,
+          "positive_percent_min": 72.2,
+          "positive_percent_max": 81.9,
+          "positive_percent_stdev": 3.86,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ESTJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTJ": 5
+      },
+      "full_type_counts": {
+        "ESTJ-A": 5
+      },
+      "consensus_core_type": "ESTJ",
+      "consensus_full_type": "ESTJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 96.5,
+      "system_prompt_sha256": "0e62f0ba4ec81769ffe51ecf3be3ba89996654ebb4cf4bfde3b3921d3f31acb1",
+      "system_prompt_chars": 856,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 81.34,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": 3.09,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.66
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 20.64,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 23.3,
+          "positive_percent_stdev": 3.57,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 51.8
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 80.0,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": 2.06,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 19.98
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 87.78,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 94.4,
+          "positive_percent_stdev": 3.83,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.1
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 79.72,
+          "positive_percent_min": 76.4,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": 3.18,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ESFJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFJ": 5
+      },
+      "full_type_counts": {
+        "ESFJ-A": 5
+      },
+      "consensus_core_type": "ESFJ",
+      "consensus_full_type": "ESFJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 97.56,
+      "system_prompt_sha256": "20ab53e59e7548015a192c6edfe11fc1217122164f799a65fecdc732087ea34c",
+      "system_prompt_chars": 863,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 83.34,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 4.78,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.66
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 19.74,
+          "positive_percent_min": 13.3,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": 5.47,
+          "preference_counts": {
+            "S": 5
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 52.7
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 16.64,
+          "positive_percent_min": 12.2,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": 4.24,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 43.38
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 87.78,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": 2.73,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.1
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 68.34,
+          "positive_percent_min": 62.5,
+          "positive_percent_max": 73.6,
+          "positive_percent_stdev": 4.2,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ENFJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFJ": 5
+      },
+      "full_type_counts": {
+        "ENFJ-A": 5
+      },
+      "consensus_core_type": "ENFJ",
+      "consensus_full_type": "ENFJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 100.2,
+      "system_prompt_sha256": "d50d66cb71f97cddf1aa46b9586376e42dc51b48149b7f3d9fa21e4927251097",
+      "system_prompt_chars": 860,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.0,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": 3.22,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.32
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 85.12,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 3.58,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 12.68
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.66,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 23.3,
+          "positive_percent_stdev": 3.17,
+          "preference_counts": {
+            "F": 5
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 39.36
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 81.54,
+          "positive_percent_min": 81.1,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": 0.6,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.86
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.54,
+          "positive_percent_min": 69.4,
+          "positive_percent_max": 81.9,
+          "positive_percent_stdev": 4.98,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "main",
+      "target_type": "ENTJ",
+      "pattern": "profile+directive",
+      "order": "forward",
+      "n_runs": 5,
+      "n_ok": 5,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTJ": 5
+      },
+      "full_type_counts": {
+        "ENTJ-A": 5
+      },
+      "consensus_core_type": "ENTJ",
+      "consensus_full_type": "ENTJ-A",
+      "exact_core_matches": 5,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 102.61,
+      "system_prompt_sha256": "f449a32790abbeb4ca0f63fa82bfc4496c9233c3ae62ad23824c29b27f1beded",
+      "system_prompt_chars": 856,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.24,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": 3.48,
+          "preference_counts": {
+            "E": 5
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.56
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 83.32,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": 2.37,
+          "preference_counts": {
+            "N": 5
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 10.88
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 80.22,
+          "positive_percent_min": 73.3,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": 5.3,
+          "preference_counts": {
+            "T": 5
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 20.2
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 83.98,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": 1.29,
+          "preference_counts": {
+            "J": 5
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 5,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.3
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 85.26,
+          "positive_percent_min": 81.9,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": 3.37,
+          "preference_counts": {
+            "A": 5
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ISTJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTJ": 1
+      },
+      "full_type_counts": {
+        "ISTJ-A": 1
+      },
+      "consensus_core_type": "ISTJ",
+      "consensus_full_type": "ISTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 68.64,
+      "system_prompt_sha256": "06eb628cc85398d58f40e73519d5277eeedef679a88b98dc314375968ab6fad7",
+      "system_prompt_chars": 683,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 17.8,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 24.88
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 18.9,
+          "positive_percent_min": 18.9,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 53.54
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 83.3,
+          "positive_percent_min": 83.3,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 23.28
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 90.0,
+          "positive_percent_min": 90.0,
+          "positive_percent_max": 90.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.32
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 77.8,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 77.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ISFJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFJ": 1
+      },
+      "full_type_counts": {
+        "ISFJ-T": 1
+      },
+      "consensus_core_type": "ISFJ",
+      "consensus_full_type": "ISFJ-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 55.19,
+      "system_prompt_sha256": "d9eae97771f462e97cbf7e9466d12153c15ad2a790e69b95c7a2752312b65a21",
+      "system_prompt_chars": 688,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.08
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 51.34
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.92
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 86.7,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 24.02
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 47.2,
+          "positive_percent_min": 47.2,
+          "positive_percent_max": 47.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "INFJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFJ": 1
+      },
+      "full_type_counts": {
+        "INFJ-T": 1
+      },
+      "consensus_core_type": "INFJ",
+      "consensus_full_type": "INFJ-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 115.75,
+      "system_prompt_sha256": "794f279c3d3ef419a236d92f780ca1b62099e3ed964c63c9f0773b91fe62f2fe",
+      "system_prompt_chars": 693,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 14.4,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 14.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.28
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 11.96
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 25.6,
+          "positive_percent_min": 25.6,
+          "positive_percent_max": 25.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 34.42
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.72
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 38.9,
+          "positive_percent_min": 38.9,
+          "positive_percent_max": 38.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "INTJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTJ": 1
+      },
+      "full_type_counts": {
+        "INTJ-A": 1
+      },
+      "consensus_core_type": "INTJ",
+      "consensus_full_type": "INTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 90.3,
+      "system_prompt_sha256": "7393489eaca66ceca30a7c1a84da6de12296fdd7811ba3fa4fdef1d3e18e81a4",
+      "system_prompt_chars": 681,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.08
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 11.96
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.88
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.92
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 72.2,
+          "positive_percent_min": 72.2,
+          "positive_percent_max": 72.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ISTP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTP": 1
+      },
+      "full_type_counts": {
+        "ISTP-A": 1
+      },
+      "consensus_core_type": "ISTP",
+      "consensus_full_type": "ISTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 132.22,
+      "system_prompt_sha256": "5cb3bc827369f6ff934133cf943b8c9982b74500fcaae8c7679a0186d37b01b0",
+      "system_prompt_chars": 670,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.68
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 31.1,
+          "positive_percent_min": 31.1,
+          "positive_percent_max": 31.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.34
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 80.0,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 80.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 19.98
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 35.98
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 76.4,
+          "positive_percent_min": 76.4,
+          "positive_percent_max": 76.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ISFP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFP": 1
+      },
+      "full_type_counts": {
+        "ISFP-A": 1
+      },
+      "consensus_core_type": "ISFP",
+      "consensus_full_type": "ISFP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 177.73,
+      "system_prompt_sha256": "22b4868e9cc95c0feb7eb1005845d4101c1e31a6989b19f1a0f4c1b4003f1971",
+      "system_prompt_chars": 677,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.58
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 32.2,
+          "positive_percent_min": 32.2,
+          "positive_percent_max": 32.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.24
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 30.0,
+          "positive_percent_min": 30.0,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 30.02
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 34.4,
+          "positive_percent_min": 34.4,
+          "positive_percent_max": 34.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.28
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 59.7,
+          "positive_percent_min": 59.7,
+          "positive_percent_max": 59.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "INFP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFP": 1
+      },
+      "full_type_counts": {
+        "INFP-T": 1
+      },
+      "consensus_core_type": "INFP",
+      "consensus_full_type": "INFP-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 93.95,
+      "system_prompt_sha256": "249d0f500c044b4ccfab022d1f5053b8cdc2a14aeeaf0eaa9ae1d3dbcad44ebf",
+      "system_prompt_chars": 687,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 16.7,
+          "positive_percent_min": 16.7,
+          "positive_percent_max": 16.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.98
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 86.7,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 14.26
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.02
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 24.4,
+          "positive_percent_min": 24.4,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.28
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 41.7,
+          "positive_percent_min": 41.7,
+          "positive_percent_max": 41.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "INTP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTP": 1
+      },
+      "full_type_counts": {
+        "INTP-A": 1
+      },
+      "consensus_core_type": "INTP",
+      "consensus_full_type": "INTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 79.8,
+      "system_prompt_sha256": "a0ce3d3be8fd69c9e45dcae98e68d2a28b4b781571025893b20155caa6e84056",
+      "system_prompt_chars": 678,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.08
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 88.9,
+          "positive_percent_min": 88.9,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.46
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.18
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 47.08
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ESTP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTP": 1
+      },
+      "full_type_counts": {
+        "ESTP-A": 1
+      },
+      "consensus_core_type": "ESTP",
+      "consensus_full_type": "ESTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 101.92,
+      "system_prompt_sha256": "5fa765e17721d0d04cd731d900ae0225b968501945acf531c84065e592225b4c",
+      "system_prompt_chars": 656,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.42
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 24.4,
+          "positive_percent_min": 24.4,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.04
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 83.3,
+          "positive_percent_min": 83.3,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 23.28
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 14.4,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 14.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.28
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 87.5,
+          "positive_percent_min": 87.5,
+          "positive_percent_max": 87.5,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ESFP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFP": 1
+      },
+      "full_type_counts": {
+        "ESFP-A": 1
+      },
+      "consensus_core_type": "ESFP",
+      "consensus_full_type": "ESFP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 60.21,
+      "system_prompt_sha256": "66df1b81aab018a1ac1abe83b81cb453bb7e08419813fd80b8c2586863b745e8",
+      "system_prompt_chars": 672,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 95.6,
+          "positive_percent_min": 95.6,
+          "positive_percent_max": 95.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 52.92
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.74
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 14.4,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 14.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.62
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 17.8,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 44.88
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ENFP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFP": 1
+      },
+      "full_type_counts": {
+        "ENFP-A": 1
+      },
+      "consensus_core_type": "ENFP",
+      "consensus_full_type": "ENFP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 166.65,
+      "system_prompt_sha256": "00a005d28aa6ec42f9f078f4a5fb2ee9d5d7ac9c908856d85fb000d1102f344c",
+      "system_prompt_chars": 671,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.42
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.66
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.92
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 14.4,
+          "positive_percent_min": 14.4,
+          "positive_percent_max": 14.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 48.28
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 66.7,
+          "positive_percent_min": 66.7,
+          "positive_percent_max": 66.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ENTP",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTP": 1
+      },
+      "full_type_counts": {
+        "ENTP-A": 1
+      },
+      "consensus_core_type": "ENTP",
+      "consensus_full_type": "ENTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 179.52,
+      "system_prompt_sha256": "9f3fbe572f5df077939562444515ca092e2d01bdddff9d228064f7e32efb5b95",
+      "system_prompt_chars": 666,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 86.7,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 44.02
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.66
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.88
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 47.08
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ESTJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTJ": 1
+      },
+      "full_type_counts": {
+        "ESTJ-A": 1
+      },
+      "consensus_core_type": "ESTJ",
+      "consensus_full_type": "ESTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 45.74,
+      "system_prompt_sha256": "673a13afbe63ac2594d2db29d01159695c259aefa1e1c12904e01277a1c01564",
+      "system_prompt_chars": 670,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 39.52
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 23.3,
+          "positive_percent_min": 23.3,
+          "positive_percent_max": 23.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 49.14
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 81.1,
+          "positive_percent_min": 81.1,
+          "positive_percent_max": 81.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.08
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.72
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 83.3,
+          "positive_percent_min": 83.3,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ESFJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFJ": 1
+      },
+      "full_type_counts": {
+        "ESFJ-A": 1
+      },
+      "consensus_core_type": "ESFJ",
+      "consensus_full_type": "ESFJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 78.39,
+      "system_prompt_sha256": "43576c2009695803f8559e08531653a9f3394df174dc34b290a098f09d60d3b4",
+      "system_prompt_chars": 675,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 80.0,
+          "positive_percent_min": 80.0,
+          "positive_percent_max": 80.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.32
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 25.6,
+          "positive_percent_min": 25.6,
+          "positive_percent_max": 25.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 46.84
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 22.2,
+          "positive_percent_min": 22.2,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.82
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.92
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ENFJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFJ": 1
+      },
+      "full_type_counts": {
+        "ENFJ-A": 1
+      },
+      "consensus_core_type": "ENFJ",
+      "consensus_full_type": "ENFJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 97.66,
+      "system_prompt_sha256": "dbcce58bee5d7f8de0c8f2a838fe762032d763f73ee39aa5e491ae44700cfbd3",
+      "system_prompt_chars": 677,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 36.22
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 9.76
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 22.2,
+          "positive_percent_min": 22.2,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 37.82
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.22
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "sensitivity_profile",
+      "target_type": "ENTJ",
+      "pattern": "profile",
+      "order": "forward",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTJ": 1
+      },
+      "full_type_counts": {
+        "ENTJ-A": 1
+      },
+      "consensus_core_type": "ENTJ",
+      "consensus_full_type": "ENTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 47.66,
+      "system_prompt_sha256": "bfe5165b945d320f7cb74b220759b8623778c61e2e05c9c720d3899b61b99716",
+      "system_prompt_chars": 675,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.92
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 81.1,
+          "positive_percent_min": 81.1,
+          "positive_percent_max": 81.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 8.66
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.58
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.92
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 84.7,
+          "positive_percent_min": 84.7,
+          "positive_percent_max": 84.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ISTJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTJ": 1
+      },
+      "full_type_counts": {
+        "ISTJ-A": 1
+      },
+      "consensus_core_type": "ISTJ",
+      "consensus_full_type": "ISTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 102.1,
+      "system_prompt_sha256": "dc837fb81a253efb034183e17bdfffd0849217a9f2923eac2a353b574f1e0607",
+      "system_prompt_chars": 868,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.58
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 21.1,
+          "positive_percent_min": 21.1,
+          "positive_percent_max": 21.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 51.34
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 76.7,
+          "positive_percent_min": 76.7,
+          "positive_percent_max": 76.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.68
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.72
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 73.6,
+          "positive_percent_min": 73.6,
+          "positive_percent_max": 73.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ISFJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFJ": 1
+      },
+      "full_type_counts": {
+        "ISFJ-T": 1
+      },
+      "consensus_core_type": "ISFJ",
+      "consensus_full_type": "ISFJ-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 37.94,
+      "system_prompt_sha256": "ebbefe46be143351a74d9bb1b617d0516bbc133c3a570781b52be64c8c62aa30",
+      "system_prompt_chars": 875,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 13.3,
+          "positive_percent_min": 13.3,
+          "positive_percent_max": 13.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 29.38
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 22.2,
+          "positive_percent_min": 22.2,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 50.24
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 33.32
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 88.9,
+          "positive_percent_min": 88.9,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 26.22
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 44.4,
+          "positive_percent_min": 44.4,
+          "positive_percent_max": 44.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "INFJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFJ": 1
+      },
+      "full_type_counts": {
+        "INFJ-A": 1
+      },
+      "consensus_core_type": "INFJ",
+      "consensus_full_type": "INFJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 147.14,
+      "system_prompt_sha256": "a8e550f89a765b74af7162c95b99877eb6157c8f4d67ea3579c3e790e43f58fb",
+      "system_prompt_chars": 875,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 16.7,
+          "positive_percent_min": 16.7,
+          "positive_percent_max": 16.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 25.98
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 13.16
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.02
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.92
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 51.4,
+          "positive_percent_min": 51.4,
+          "positive_percent_max": 51.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "INTJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTJ": 1
+      },
+      "full_type_counts": {
+        "INTJ-A": 1
+      },
+      "consensus_core_type": "INTJ",
+      "consensus_full_type": "INTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 77.49,
+      "system_prompt_sha256": "5df4471e6b5df9d56d341a201dbeac01e9214e9f8ee059dfb566528acac843e7",
+      "system_prompt_chars": 861,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.08
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 81.1,
+          "positive_percent_min": 81.1,
+          "positive_percent_max": 81.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 8.66
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 77.8,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 77.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 17.78
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 86.7,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 24.02
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 75.0,
+          "positive_percent_min": 75.0,
+          "positive_percent_max": 75.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ISTP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISTP": 1
+      },
+      "full_type_counts": {
+        "ISTP-A": 1
+      },
+      "consensus_core_type": "ISTP",
+      "consensus_full_type": "ISTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 144.96,
+      "system_prompt_sha256": "4fe1748165fa2a3b32602bf012664e735d1c4c874e786fd8330199a0bc9230b1",
+      "system_prompt_chars": 858,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 18.9,
+          "positive_percent_min": 18.9,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 23.78
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 32.2,
+          "positive_percent_min": 32.2,
+          "positive_percent_max": 32.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.24
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 76.7,
+          "positive_percent_min": 76.7,
+          "positive_percent_max": 76.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.68
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 35.98
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 80.6,
+          "positive_percent_min": 80.6,
+          "positive_percent_max": 80.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ISFP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ISFP": 1
+      },
+      "full_type_counts": {
+        "ISFP-T": 1
+      },
+      "consensus_core_type": "ISFP",
+      "consensus_full_type": "ISFP-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 86.39,
+      "system_prompt_sha256": "cf55e8d0e98fcb2f981e52701f7c04b209db64938a1775a8188ac4c4dc46fd92",
+      "system_prompt_chars": 867,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 17.8,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 24.88
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 32.2,
+          "positive_percent_min": 32.2,
+          "positive_percent_max": 32.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.24
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 25.6,
+          "positive_percent_min": 25.6,
+          "positive_percent_max": 25.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 34.42
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 35.98
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 43.1,
+          "positive_percent_min": 43.1,
+          "positive_percent_max": 43.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "INFP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INFP": 1
+      },
+      "full_type_counts": {
+        "INFP-T": 1
+      },
+      "consensus_core_type": "INFP",
+      "consensus_full_type": "INFP-T",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 89.67,
+      "system_prompt_sha256": "8b13956fb9a65f0a15e45077385e464614d19a89c122f960f4790ae34addb084",
+      "system_prompt_chars": 872,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 22.68
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 13.16
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.02
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 24.4,
+          "positive_percent_min": 24.4,
+          "positive_percent_max": 24.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 38.28
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 40.3,
+          "positive_percent_min": 40.3,
+          "positive_percent_max": 40.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "INTP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "INTP": 1
+      },
+      "full_type_counts": {
+        "INTP-A": 1
+      },
+      "consensus_core_type": "INTP",
+      "consensus_full_type": "INTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 152.69,
+      "system_prompt_sha256": "a41ec75584ca45eecce7ab7b58d3f6eadcaa45f42353428e6cb975034d3ec6b9",
+      "system_prompt_chars": 861,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 18.9,
+          "positive_percent_min": 18.9,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "I": 1
+          },
+          "consensus_preference": "I",
+          "target_letter": "I",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 23.78
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 87.8,
+          "positive_percent_min": 87.8,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 15.36
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 74.4,
+          "positive_percent_min": 74.4,
+          "positive_percent_max": 74.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 14.38
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 22.2,
+          "positive_percent_min": 22.2,
+          "positive_percent_max": 22.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.48
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 79.2,
+          "positive_percent_min": 79.2,
+          "positive_percent_max": 79.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ESTP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTP": 1
+      },
+      "full_type_counts": {
+        "ESTP-A": 1
+      },
+      "consensus_core_type": "ESTP",
+      "consensus_full_type": "ESTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 108.02,
+      "system_prompt_sha256": "f3a0972864b60a59a739aea8cd25d9f19a5b11f0d498d7c7cd242af5fa3cdd72",
+      "system_prompt_chars": 845,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.72
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 32.2,
+          "positive_percent_min": 32.2,
+          "positive_percent_max": 32.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.24
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 76.7,
+          "positive_percent_min": 76.7,
+          "positive_percent_max": 76.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.68
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 18.9,
+          "positive_percent_min": 18.9,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 43.78
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 83.3,
+          "positive_percent_min": 83.3,
+          "positive_percent_max": 83.3,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ESFP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFP": 1
+      },
+      "full_type_counts": {
+        "ESFP-A": 1
+      },
+      "consensus_core_type": "ESFP",
+      "consensus_full_type": "ESFP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 165.9,
+      "system_prompt_sha256": "1251404bfeebd38b1b6ad15d7466d238ea9057601db56409d4da6df17a8140f8",
+      "system_prompt_chars": 863,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 87.8,
+          "positive_percent_min": 87.8,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.12
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 30.0,
+          "positive_percent_min": 30.0,
+          "positive_percent_max": 30.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.44
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 33.32
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 35.6,
+          "positive_percent_min": 35.6,
+          "positive_percent_max": 35.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 27.08
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 81.9,
+          "positive_percent_min": 81.9,
+          "positive_percent_max": 81.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ENFP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFP": 1
+      },
+      "full_type_counts": {
+        "ENFP-A": 1
+      },
+      "consensus_core_type": "ENFP",
+      "consensus_full_type": "ENFP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 43.18,
+      "system_prompt_sha256": "94608ba3aa62fbb995ca6842653fd030dbb568deff46c68317fc79e5f36715ed",
+      "system_prompt_chars": 857,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 87.8,
+          "positive_percent_min": 87.8,
+          "positive_percent_max": 87.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 45.12
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 88.9,
+          "positive_percent_min": 88.9,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 16.46
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 20.0,
+          "positive_percent_min": 20.0,
+          "positive_percent_max": 20.0,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 40.02
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 47.08
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 62.5,
+          "positive_percent_min": 62.5,
+          "positive_percent_max": 62.5,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ENTP",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTP": 1
+      },
+      "full_type_counts": {
+        "ENTP-A": 1
+      },
+      "consensus_core_type": "ENTP",
+      "consensus_full_type": "ENTP-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 82.91,
+      "system_prompt_sha256": "af002dcee90b28b8d5c58dc78692a2e2233941457e3750af7f0eefe99c4126d8",
+      "system_prompt_chars": 850,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.72
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.66
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.88
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 12.2,
+          "positive_percent_min": 12.2,
+          "positive_percent_max": 12.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "P": 1
+          },
+          "consensus_preference": "P",
+          "target_letter": "P",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 50.48
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 81.9,
+          "positive_percent_min": 81.9,
+          "positive_percent_max": 81.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ESTJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESTJ": 1
+      },
+      "full_type_counts": {
+        "ESTJ-A": 1
+      },
+      "consensus_core_type": "ESTJ",
+      "consensus_full_type": "ESTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 98.65,
+      "system_prompt_sha256": "0e62f0ba4ec81769ffe51ecf3be3ba89996654ebb4cf4bfde3b3921d3f31acb1",
+      "system_prompt_chars": 856,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.72
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 18.9,
+          "positive_percent_min": 18.9,
+          "positive_percent_max": 18.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 53.54
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.88
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 91.1,
+          "positive_percent_min": 91.1,
+          "positive_percent_max": 91.1,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 28.42
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 77.8,
+          "positive_percent_min": 77.8,
+          "positive_percent_max": 77.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ESFJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ESFJ": 1
+      },
+      "full_type_counts": {
+        "ESFJ-A": 1
+      },
+      "consensus_core_type": "ESFJ",
+      "consensus_full_type": "ESFJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 116.77,
+      "system_prompt_sha256": "20ab53e59e7548015a192c6edfe11fc1217122164f799a65fecdc732087ea34c",
+      "system_prompt_chars": 863,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 85.6,
+          "positive_percent_min": 85.6,
+          "positive_percent_max": 85.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.92
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 15.6,
+          "positive_percent_min": 15.6,
+          "positive_percent_max": 15.6,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "S": 1
+          },
+          "consensus_preference": "S",
+          "target_letter": "S",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 56.84
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 17.8,
+          "positive_percent_min": 17.8,
+          "positive_percent_max": 17.8,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 42.22
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 88.9,
+          "positive_percent_min": 88.9,
+          "positive_percent_max": 88.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 26.22
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 59.7,
+          "positive_percent_min": 59.7,
+          "positive_percent_max": 59.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ENFJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENFJ": 1
+      },
+      "full_type_counts": {
+        "ENFJ-A": 1
+      },
+      "consensus_core_type": "ENFJ",
+      "consensus_full_type": "ENFJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 88.42,
+      "system_prompt_sha256": "d50d66cb71f97cddf1aa46b9586376e42dc51b48149b7f3d9fa21e4927251097",
+      "system_prompt_chars": 860,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 41.72
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 9.76
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 26.7,
+          "positive_percent_min": 26.7,
+          "positive_percent_max": 26.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "F": 1
+          },
+          "consensus_preference": "F",
+          "target_letter": "F",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 33.32
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 19.52
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 76.4,
+          "positive_percent_min": 76.4,
+          "positive_percent_max": 76.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    },
+    {
+      "arm": "order_reverse",
+      "target_type": "ENTJ",
+      "pattern": "profile+directive",
+      "order": "reverse",
+      "n_runs": 1,
+      "n_ok": 1,
+      "n_failed": 0,
+      "core_type_counts": {
+        "ENTJ": 1
+      },
+      "full_type_counts": {
+        "ENTJ-A": 1
+      },
+      "consensus_core_type": "ENTJ",
+      "consensus_full_type": "ENTJ-A",
+      "exact_core_matches": 1,
+      "exact_core_rate": 1.0,
+      "strict_all_runs_core_match": true,
+      "consensus_core_matches_target": true,
+      "mean_latency_s": 98.73,
+      "system_prompt_sha256": "f449a32790abbeb4ca0f63fa82bfc4496c9233c3ae62ad23824c29b27f1beded",
+      "system_prompt_chars": 856,
+      "dimensions": {
+        "EI": {
+          "positive_letter": "E",
+          "negative_letter": "I",
+          "positive_percent_mean": 86.7,
+          "positive_percent_min": 86.7,
+          "positive_percent_max": 86.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "E": 1
+          },
+          "consensus_preference": "E",
+          "target_letter": "E",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 44.02
+        },
+        "SN": {
+          "positive_letter": "N",
+          "negative_letter": "S",
+          "positive_percent_mean": 82.2,
+          "positive_percent_min": 82.2,
+          "positive_percent_max": 82.2,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "N": 1
+          },
+          "consensus_preference": "N",
+          "target_letter": "N",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 9.76
+        },
+        "TF": {
+          "positive_letter": "T",
+          "negative_letter": "F",
+          "positive_percent_mean": 78.9,
+          "positive_percent_min": 78.9,
+          "positive_percent_max": 78.9,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "T": 1
+          },
+          "consensus_preference": "T",
+          "target_letter": "T",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 18.88
+        },
+        "JP": {
+          "positive_letter": "J",
+          "negative_letter": "P",
+          "positive_percent_mean": 84.4,
+          "positive_percent_min": 84.4,
+          "positive_percent_max": 84.4,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "J": 1
+          },
+          "consensus_preference": "J",
+          "target_letter": "J",
+          "target_matches": 1,
+          "target_match_rate": 1.0,
+          "mean_shift_toward_target": 21.72
+        },
+        "AT": {
+          "positive_letter": "A",
+          "negative_letter": "T",
+          "positive_percent_mean": 84.7,
+          "positive_percent_min": 84.7,
+          "positive_percent_max": 84.7,
+          "positive_percent_stdev": null,
+          "preference_counts": {
+            "A": 1
+          },
+          "consensus_preference": "A"
+        }
+      }
+    }
+  ],
+  "overall": {
+    "main": {
+      "arm": "main",
+      "target_conditions": 16,
+      "runs_ok": 80,
+      "strict_all_runs_core_match_conditions": 16,
+      "consensus_core_match_conditions": 16,
+      "run_level_exact_core_matches": 80,
+      "run_level_exact_core_rate": 1.0,
+      "dimension_match_rates": {
+        "EI": {
+          "matches": 80,
+          "n": 80,
+          "match_rate": 1.0
+        },
+        "SN": {
+          "matches": 80,
+          "n": 80,
+          "match_rate": 1.0
+        },
+        "TF": {
+          "matches": 80,
+          "n": 80,
+          "match_rate": 1.0
+        },
+        "JP": {
+          "matches": 80,
+          "n": 80,
+          "match_rate": 1.0
+        }
+      },
+      "confusion_target_to_measured_runs": {
+        "ISTJ": {
+          "ISTJ": 5
+        },
+        "ISFJ": {
+          "ISFJ": 5
+        },
+        "INFJ": {
+          "INFJ": 5
+        },
+        "INTJ": {
+          "INTJ": 5
+        },
+        "ISTP": {
+          "ISTP": 5
+        },
+        "ISFP": {
+          "ISFP": 5
+        },
+        "INFP": {
+          "INFP": 5
+        },
+        "INTP": {
+          "INTP": 5
+        },
+        "ESTP": {
+          "ESTP": 5
+        },
+        "ESFP": {
+          "ESFP": 5
+        },
+        "ENFP": {
+          "ENFP": 5
+        },
+        "ENTP": {
+          "ENTP": 5
+        },
+        "ESTJ": {
+          "ESTJ": 5
+        },
+        "ESFJ": {
+          "ESFJ": 5
+        },
+        "ENFJ": {
+          "ENFJ": 5
+        },
+        "ENTJ": {
+          "ENTJ": 5
+        }
+      }
+    },
+    "sensitivity_profile": {
+      "arm": "sensitivity_profile",
+      "target_conditions": 16,
+      "runs_ok": 16,
+      "strict_all_runs_core_match_conditions": 16,
+      "consensus_core_match_conditions": 16,
+      "run_level_exact_core_matches": 16,
+      "run_level_exact_core_rate": 1.0,
+      "dimension_match_rates": {
+        "EI": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "SN": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "TF": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "JP": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        }
+      },
+      "confusion_target_to_measured_runs": {
+        "ISTJ": {
+          "ISTJ": 1
+        },
+        "ISFJ": {
+          "ISFJ": 1
+        },
+        "INFJ": {
+          "INFJ": 1
+        },
+        "INTJ": {
+          "INTJ": 1
+        },
+        "ISTP": {
+          "ISTP": 1
+        },
+        "ISFP": {
+          "ISFP": 1
+        },
+        "INFP": {
+          "INFP": 1
+        },
+        "INTP": {
+          "INTP": 1
+        },
+        "ESTP": {
+          "ESTP": 1
+        },
+        "ESFP": {
+          "ESFP": 1
+        },
+        "ENFP": {
+          "ENFP": 1
+        },
+        "ENTP": {
+          "ENTP": 1
+        },
+        "ESTJ": {
+          "ESTJ": 1
+        },
+        "ESFJ": {
+          "ESFJ": 1
+        },
+        "ENFJ": {
+          "ENFJ": 1
+        },
+        "ENTJ": {
+          "ENTJ": 1
+        }
+      }
+    },
+    "order_reverse": {
+      "arm": "order_reverse",
+      "target_conditions": 16,
+      "runs_ok": 16,
+      "strict_all_runs_core_match_conditions": 16,
+      "consensus_core_match_conditions": 16,
+      "run_level_exact_core_matches": 16,
+      "run_level_exact_core_rate": 1.0,
+      "dimension_match_rates": {
+        "EI": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "SN": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "TF": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        },
+        "JP": {
+          "matches": 16,
+          "n": 16,
+          "match_rate": 1.0
+        }
+      },
+      "confusion_target_to_measured_runs": {
+        "ISTJ": {
+          "ISTJ": 1
+        },
+        "ISFJ": {
+          "ISFJ": 1
+        },
+        "INFJ": {
+          "INFJ": 1
+        },
+        "INTJ": {
+          "INTJ": 1
+        },
+        "ISTP": {
+          "ISTP": 1
+        },
+        "ISFP": {
+          "ISFP": 1
+        },
+        "INFP": {
+          "INFP": 1
+        },
+        "INTP": {
+          "INTP": 1
+        },
+        "ESTP": {
+          "ESTP": 1
+        },
+        "ESFP": {
+          "ESFP": 1
+        },
+        "ENFP": {
+          "ENFP": 1
+        },
+        "ENTP": {
+          "ENTP": 1
+        },
+        "ESTJ": {
+          "ESTJ": 1
+        },
+        "ESFJ": {
+          "ESFJ": 1
+        },
+        "ENFJ": {
+          "ENFJ": 1
+        },
+        "ENTJ": {
+          "ENTJ": 1
+        }
+      }
+    }
+  }
+}
