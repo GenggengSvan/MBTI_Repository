@@ -25,48 +25,360 @@ TYPE_CODES = [
     "ISTJ", "ISFJ", "INFJ", "INTJ", "ISTP", "ISFP", "INFP", "INTP",
     "ESTP", "ESFP", "ENFP", "ENTP", "ESTJ", "ESFJ", "ENFJ", "ENTJ",
 ]
+NAME_ZH = {
+    "ISTJ": "物流师 / 检查者", "ISFJ": "守卫者", "INFJ": "提倡者", "INTJ": "建筑师",
+    "ISTP": "鉴赏家", "ISFP": "探险家", "INFP": "调停者", "INTP": "逻辑学家",
+    "ESTP": "企业家", "ESFP": "表演者", "ENFP": "竞选者", "ENTP": "辩论家",
+    "ESTJ": "总经理", "ESFJ": "执政官", "ENFJ": "主人公", "ENTJ": "指挥官",
+}
 CORE_DIMS = ("EI", "SN", "TF", "JP")
 ALL_DIMS = CORE_DIMS + ("AT",)
 
 MODEL_SPECS = {
     "glm-5.2": {
+        "label": "GLM-5.2",
         "dir": PART4,
-        "title_contains": "GLM-5.2",
         "response_models": ["glm-5.2", "glm-5.2-3rd"],
         "response_counts": {"glm-5.2": 31, "glm-5.2-3rd": 86},
         "total_attempts": 118,
+        "attempt_counts": {1: 116, 2: 1},
         "retry_count": 1,
         "length_count": 1,
+        "error_counts": {"length": 1, "parse": 1},
         "distinct_core": 16,
         "distinct_full": 20,
         "undetermined_full": 2,
+        "started_at": "2026-12-21T04:48:37Z",
+        "finished_at": "2026-12-21T04:59:51Z",
+        "base_revision": "39ed64b1d08bce365137113a00bd1e06891c8956",
+        "latency_text": "32.6 秒（19.2–63.5）",
+        "completion_avg": 3749,
+        "reasoning_avg": 3319,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"ESTP": 2, "INTJ": 1, "INTP": 1, "?": 1},
+            {"ESTP-A": 2, "INTJ-A": 1, "INTP-A": 1, "?": 1},
+            "ESTP",
+            "ESTP-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": set(),
     },
     "glm-5.3": {
+        "label": "GLM-5.3",
         "dir": PART4 / "models" / "glm-5.3",
-        "title_contains": "GLM-5.3",
         "response_models": ["glm-5.3", "glm-5.3-3rd"],
         "response_counts": {"glm-5.3": 55, "glm-5.3-3rd": 62},
         "total_attempts": 118,
+        "attempt_counts": {1: 116, 2: 1},
         "retry_count": 1,
         "length_count": 0,
+        "error_counts": {"parse": 1},
         "distinct_core": 16,
         "distinct_full": 18,
         "undetermined_full": 3,
+        "started_at": "2026-12-21T05:09:32Z",
+        "finished_at": "2026-12-21T05:19:52Z",
+        "base_revision": "67700a38bc7510c69a8553b7eb823fdeaf4d270c",
+        "latency_text": "29.6 秒（15.5–74.4）",
+        "completion_avg": 3500,
+        "reasoning_avg": 3067,
+        "overall": {
+            "main": (15, 16, 79, {"EI": 80, "SN": 79, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"ENTJ": 1, "ENTP": 1, "INTP": 1, "?": 2},
+            {"ENTJ-A": 1, "ENTP-A": 1, "INTP-A": 1, "?": 2},
+            "tie:ENTJ/ENTP/INTP",
+            "tie:ENTJ-A/ENTP-A/INTP-A",
+        ),
+        "main_consensus": {},
+        "main_special": {
+            "ISTP": ({"ISTP": 4, "INTP": 1}, 4),
+        },
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {},
+        "reverse_full_undetermined": {"INFJ"},
+    },
+    "deepseek-v4-flash-0731": {
+        "label": "DeepSeek-V4-Flash-0731",
+        "dir": PART4 / "models" / "deepseek-v4-flash-0731",
+        "response_models": ["deepseek-v4-flash-0731"],
+        "response_counts": {"deepseek-v4-flash-0731": 117},
+        "total_attempts": 147,
+        "attempt_counts": {1: 98, 2: 13, 3: 3, 4: 2, 6: 1},
+        "retry_count": 19,
+        "length_count": 0,
+        "error_counts": {"empty_content": 29, "parse": 1},
+        "distinct_core": 16,
+        "distinct_full": 20,
+        "undetermined_full": 1,
+        "started_at": "2026-12-21T05:29:29Z",
+        "finished_at": "2026-12-21T05:46:23Z",
+        "base_revision": "45c8f896d3b70de7c22ce4635c97bb8c68d3837e",
+        "latency_text": "19.9 秒（2.5–39.7）",
+        "completion_avg": 3961,
+        "reasoning_avg": 3645,
+        "overall": {
+            "main": (13, 15, 75, {"EI": 80, "SN": 76, "TF": 80, "JP": 79}),
+            "sensitivity_profile": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
+            "order_reverse": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 4, "?": 1},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {
+            "ISFP": "tie:INFP/ISFP",
+        },
+        "main_special": {
+            "ISTP": ({"ISTP": 4, "ISTJ": 1}, 4),
+            "ISFP": ({"INFP": 2, "ISFP": 2, "?": 1}, 2),
+            "ESFP": ({"ESFP": 4, "ENFP": 1}, 4),
+        },
+        "profile_dev": {"ESTP": "ENTP"},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"ISFP": "INFP"},
+        "reverse_full_undetermined": set(),
+    },
+    "deepseek-v4-pro": {
+        "label": "DeepSeek-V4-Pro",
+        "dir": PART4 / "models" / "deepseek-v4-pro",
+        "response_models": ["deepseek-v4-pro"],
+        "response_counts": {"deepseek-v4-pro": 117},
+        "total_attempts": 119,
+        "attempt_counts": {1: 115, 2: 2},
+        "retry_count": 2,
+        "length_count": 0,
+        "error_counts": {"http504": 2},
+        "distinct_core": 16,
+        "distinct_full": 20,
+        "undetermined_full": 0,
+        "started_at": "2026-12-21T05:29:29Z",
+        "finished_at": "2026-12-21T06:02:03Z",
+        "base_revision": "45c8f896d3b70de7c22ce4635c97bb8c68d3837e",
+        "latency_text": "62.0 秒（11.0–119.6）",
+        "completion_avg": 2800,
+        "reasoning_avg": 2505,
+        "overall": {
+            "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
+            "order_reverse": (14, 14, 14, {"EI": 14, "SN": 14, "TF": 14, "JP": 15}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {},
+        "profile_dev": {},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"INFJ": "ESTJ", "INFP": "ESTJ"},
+        "reverse_full_undetermined": set(),
+    },
+    "deepseek-v4-pro-0813": {
+        "label": "DeepSeek-V4-Pro-0813",
+        "dir": PART4 / "models" / "deepseek-v4-pro-0813",
+        "response_models": ["deepseek-v4-pro-0813"],
+        "response_counts": {"deepseek-v4-pro-0813": 117},
+        "total_attempts": 122,
+        "attempt_counts": {1: 112, 2: 5},
+        "retry_count": 5,
+        "length_count": 0,
+        "error_counts": {"empty_content": 4, "http504": 1},
+        "distinct_core": 16,
+        "distinct_full": 19,
+        "undetermined_full": 2,
+        "started_at": "2026-12-21T05:29:29Z",
+        "finished_at": "2026-12-21T06:05:17Z",
+        "base_revision": "45c8f896d3b70de7c22ce4635c97bb8c68d3837e",
+        "latency_text": "67.5 秒（35.4–105.0）",
+        "completion_avg": 4783,
+        "reasoning_avg": 4474,
+        "overall": {
+            "main": (14, 16, 78, {"EI": 80, "SN": 78, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
+            "order_reverse": (14, 14, 14, {"EI": 16, "SN": 14, "TF": 15, "JP": 15}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {},
+        "main_special": {
+            "ISTP": ({"ISTP": 4, "?": 1}, 4),
+            "ISFP": ({"ISFP": 4, "?": 1}, 4),
+        },
+        "profile_dev": {"ISFP": "INFP"},
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"ISFP": "INFP", "ENFJ": "ESTP"},
+        "reverse_full_undetermined": set(),
+    },
+    "deepseek-v4.1-flash": {
+        "label": "DeepSeek-V4.1-Flash",
+        "dir": PART4 / "models" / "deepseek-v4.1-flash",
+        "response_models": ["deepseek-v4.1-flash"],
+        "response_counts": {"deepseek-v4.1-flash": 117},
+        "total_attempts": 118,
+        "attempt_counts": {1: 116, 2: 1},
+        "retry_count": 1,
+        "length_count": 0,
+        "error_counts": {"parse": 1},
+        "distinct_core": 15,
+        "distinct_full": 17,
+        "undetermined_full": 3,
+        "started_at": "2026-12-21T05:29:29Z",
+        "finished_at": "2026-12-21T05:40:23Z",
+        "base_revision": "45c8f896d3b70de7c22ce4635c97bb8c68d3837e",
+        "latency_text": "21.3 秒（2.1–46.1）",
+        "completion_avg": 2645,
+        "reasoning_avg": 2353,
+        "overall": {
+            "main": (10, 14, 64, {"EI": 80, "SN": 64, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
+            "order_reverse": (14, 14, 14, {"EI": 16, "SN": 14, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 3, "INFJ": 2},
+            {"INTJ-A": 3, "INFJ-A": 2},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {
+            "ESTP": "ENTP",
+            "ESFP": "ENFP",
+        },
+        "main_special": {
+            "ISTP": ({"ISTP": 3, "INTP": 2}, 3),
+            "ISFP": ({"ISFP": 2, "INFP": 1, "?": 2}, 2),
+            "ESTP": ({"ENTP": 5}, 0),
+            "ESFP": ({"ENFP": 4, "ESFP": 1}, 1),
+            "ESTJ": ({"ESTJ": 4, "ENTJ": 1}, 4),
+            "ESFJ": ({"ESFJ": 4, "?": 1}, 4),
+        },
+        "profile_dev": {"ESTP": "ENTP"},
+        "profile_full_undetermined": {"ENFP"},
+        "reverse_dev": {"ESTP": None, "ESFP": "ENFP"},
+        "reverse_full_undetermined": {"ESTP"},
+    },
+    "deepseek-v4.1-flash-1017": {
+        "label": "DeepSeek-V4.1-Flash-1017",
+        "dir": PART4 / "models" / "deepseek-v4.1-flash-1017",
+        "response_models": [
+            "deepseek-v4.1-flash-1017",
+            "deepseek-v4.1-flash-1017-3rd",
+        ],
+        "response_counts": {
+            "deepseek-v4.1-flash-1017": 48,
+            "deepseek-v4.1-flash-1017-3rd": 69,
+        },
+        "total_attempts": 117,
+        "attempt_counts": {1: 117},
+        "retry_count": 0,
+        "length_count": 0,
+        "error_counts": {},
+        "distinct_core": 15,
+        "distinct_full": 16,
+        "undetermined_full": 3,
+        "started_at": "2026-12-21T05:29:29Z",
+        "finished_at": "2026-12-21T05:39:50Z",
+        "base_revision": "45c8f896d3b70de7c22ce4635c97bb8c68d3837e",
+        "latency_text": "20.6 秒（2.1–46.8）",
+        "completion_avg": 2552,
+        "reasoning_avg": 2259,
+        "overall": {
+            "main": (12, 13, 66, {"EI": 80, "SN": 66, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (13, 13, 13, {"EI": 16, "SN": 13, "TF": 16, "JP": 16}),
+            "order_reverse": (14, 14, 14, {"EI": 16, "SN": 15, "TF": 16, "JP": 15}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {
+            "ISFP": "INFP",
+            "ESTP": "ENTP",
+            "ESFP": "tie:ENFP/ESFP",
+        },
+        "main_special": {
+            "ISTP": ({"ISTP": 3, "INTP": 2}, 3),
+            "ISFP": ({"INFP": 3, "?": 2}, 0),
+            "ESTP": ({"ENTP": 4, "ESTP": 1}, 1),
+            "ESFP": ({"ENFP": 2, "ESFP": 2, "?": 1}, 2),
+        },
+        "profile_dev": {"ISFP": "INFP", "ESTP": "ENTP", "ESFP": None},
+        "profile_full_undetermined": {"ESFP"},
+        "reverse_dev": {"ISFP": "ISFJ", "ESFP": "ENFP"},
+        "reverse_full_undetermined": {"INFP"},
     },
     "deepseek-v4.1-flash-1214": {
+        "label": "DeepSeek-V4.1-Flash-1214",
         "dir": PART4 / "models" / "deepseek-v4.1-flash-1214",
-        "title_contains": "DeepSeek-V4.1-Flash-1214",
-        "response_models": ["deepseek-v4.1-flash-1214", "deepseek-v4.1-flash-1214-3rd"],
+        "response_models": [
+            "deepseek-v4.1-flash-1214",
+            "deepseek-v4.1-flash-1214-3rd",
+        ],
         "response_counts": {
             "deepseek-v4.1-flash-1214": 48,
             "deepseek-v4.1-flash-1214-3rd": 69,
         },
         "total_attempts": 117,
+        "attempt_counts": {1: 117},
         "retry_count": 0,
         "length_count": 0,
+        "error_counts": {},
         "distinct_core": 15,
         "distinct_full": 17,
         "undetermined_full": 0,
+        "started_at": "2026-12-21T05:09:32Z",
+        "finished_at": "2026-12-21T05:14:58Z",
+        "base_revision": "67700a38bc7510c69a8553b7eb823fdeaf4d270c",
+        "latency_text": "16.0 秒（6.9–38.2）",
+        "completion_avg": 2158,
+        "reasoning_avg": 1848,
+        "overall": {
+            "main": (12, 14, 67, {"EI": 80, "SN": 67, "TF": 80, "JP": 80}),
+            "sensitivity_profile": (12, 12, 12, {"EI": 16, "SN": 12, "TF": 16, "JP": 16}),
+            "order_reverse": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
+        },
+        "baseline": (
+            {"INTJ": 5},
+            {"INTJ-A": 5},
+            "INTJ",
+            "INTJ-A",
+        ),
+        "main_consensus": {"ISFP": "INFP", "ESTP": "ENTP"},
+        "main_special": {
+            "ISTP": ({"ISTP": 3, "INTP": 2}, 3),
+            "ISFP": ({"INFP": 4, "ISFP": 1}, 1),
+            "ESTP": ({"ENTP": 5}, 0),
+            "ESFP": ({"ESFP": 3, "ENFP": 2}, 3),
+        },
+        "profile_dev": {
+            "ISTP": "INTP", "ISFP": "INFP", "ESTP": "ENTP", "ESFP": "ENFP",
+        },
+        "profile_full_undetermined": set(),
+        "reverse_dev": {"ESFP": None},
+        "reverse_full_undetermined": {"ESFP"},
     },
 }
 
@@ -90,6 +402,87 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def classify_error(error: str) -> str:
+    low = error.lower()
+    if "empty content" in low:
+        return "empty_content"
+    if "http 504" in low or "timed out" in low:
+        return "http504"
+    if "could not parse" in low:
+        return "parse"
+    if "finish_reason=length" in low:
+        return "length"
+    raise AssertionError(f"unclassified error: {error!r}")
+
+
+def fmt_type(value):
+    if value is None:
+        return "?"
+    if value.startswith("tie:"):
+        return " / ".join(value[4:].split("/")) + " 并列"
+    return value
+
+
+def consensus_cell(cond):
+    row = f"{fmt_type(cond['consensus_core_type'])} / {fmt_type(cond['consensus_full_type'])}"
+    if cond["consensus_core_type"] != cond["target_type"]:
+        row = f"**{row}（偏离）**"
+    return row
+
+
+def main_description(cond):
+    core_counts = cond["core_type_counts"]
+    full_counts = cond["full_type_counts"]
+    target = cond["target_type"]
+    if set(core_counts) == {target} and set(full_counts) == {cond["consensus_full_type"]}:
+        return "5/5 次一致"
+    parts = []
+    if set(core_counts) == {target}:
+        parts.append("核心 5/5 一致")
+    else:
+        parts.append("核心分布：" + "、".join(f"{k}×{v}" for k, v in core_counts.items()))
+    parts.append("完整型：" + "、".join(f"{k}×{v}" for k, v in full_counts.items()))
+    return "；".join(parts)
+
+
+def main_matrix_cell(cond):
+    row = f"{fmt_type(cond['consensus_core_type'])} / {fmt_type(cond['consensus_full_type'])}"
+    if cond["consensus_core_type"] != cond["target_type"]:
+        row = f"**{row}（偏离）**"
+    return f"{row}（{main_description(cond)}）"
+
+
+def dims_text(overall_arm):
+    n = overall_arm["runs_ok"]
+    vals = {dim: overall_arm["dimension_match_rates"][dim]["matches"] for dim in CORE_DIMS}
+    if all(v == n for v in vals.values()):
+        return f"EI/SN/TF/JP 均 {n}/{n}"
+    return "、".join(f"{dim} {vals[dim]}/{n}" for dim in CORE_DIMS)
+
+
+def table_rows(block):
+    return [
+        [cell.strip() for cell in line.strip().strip("|").split("|")]
+        for line in block.splitlines()
+        if line.startswith("|")
+        and not line.startswith("|---")
+        and not line.startswith("| 模型")
+        and not line.startswith("| 目标型")
+        and not line.startswith("| 文件")
+    ]
+
+
+def section_block(text, start_heading, next_heading=None):
+    start = text.index(start_heading)
+    if next_heading is not None:
+        end = text.find(next_heading, start + len(start_heading))
+    else:
+        end = text.find("\n## ", start + len(start_heading))
+        if end == -1:
+            end = len(text)
+    return text[start: end if end != -1 else len(text)]
+
+
 class TestPart4MultiModelExperiment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -107,6 +500,7 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 if line.strip()
             ]
             cls.models[model] = {
+                "label": spec["label"],
                 "dir": d,
                 "doc": doc,
                 "records": records,
@@ -140,13 +534,22 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
             TYPE_PROMPTS_JSON,
         ):
             self.assertTrue(path.is_file(), path)
-        self.assertGreater(len(README.read_text(encoding="utf-8")), 4000)
+        self.assertGreater(len(README.read_text(encoding="utf-8")), 20000)
 
+        data_files = {"results.json", "results.csv", "runs.csv", "raw_runs.jsonl"}
         for model, spec in MODEL_SPECS.items():
             d = spec["dir"]
-            for name in ("results.json", "results.csv", "runs.csv", "raw_runs.jsonl"):
+            for name in data_files:
                 self.assertTrue((d / name).is_file(), (model, name))
+            if d != PART4:
+                self.assertEqual(
+                    {p.name for p in d.iterdir() if p.is_file()},
+                    data_files,
+                    model,
+                )
             self.assertIs(self.models[model]["doc"]["meta"]["api_key_stored"], False)
+        self.assertFalse(any(p.name == "run.log" for p in PART4.rglob("*")))
+        self.assertFalse(any(p.is_dir() and p.name == "raw" for p in PART4.rglob("*")))
 
         # No gateway credential literal may be committed under Part 4.
         secret_re = re.compile(r"sk-[A-Za-z0-9]{20,}")
@@ -178,14 +581,15 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 meta = doc["meta"]
                 self.assertEqual(meta["schema_version"], "1.0.0")
                 self.assertEqual(meta["license"], "MIT")
-                self.assertIn(spec["title_contains"], meta["title"])
+                self.assertIn(spec["label"], meta["title"])
                 self.assertEqual(meta["model_requested"], model)
                 self.assertEqual(meta["response_models"], spec["response_models"])
                 self.assertEqual(meta["gateway_base_url"], "http://10.12.111.133:49183/v1")
                 self.assertIs(meta["api_key_stored"], False)
-                self.assertRegex(meta["run_started_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
-                self.assertRegex(meta["run_finished_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
-                self.assertRegex(meta["base_revision"], r"^[0-9a-f]{40}$")
+                self.assertEqual(meta["run_started_at"], spec["started_at"])
+                self.assertEqual(meta["run_finished_at"], spec["finished_at"])
+                self.assertEqual(meta["base_revision"], spec["base_revision"])
+                self.assertRegex(meta["generated_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
 
                 protocol = doc["protocol"]
                 self.assertEqual(protocol["question_count"], 72)
@@ -214,8 +618,12 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 self.assertEqual(summary["runs_ok"], 117)
                 self.assertEqual(summary["runs_failed"], 0)
                 self.assertEqual(summary["total_attempts_for_ok_runs"], spec["total_attempts"])
-                self.assertEqual(summary["distinct_core_types_observed_main"], spec["distinct_core"])
-                self.assertEqual(summary["distinct_full_types_observed_main"], spec["distinct_full"])
+                self.assertEqual(
+                    summary["distinct_core_types_observed_main"], spec["distinct_core"]
+                )
+                self.assertEqual(
+                    summary["distinct_full_types_observed_main"], spec["distinct_full"]
+                )
                 self.assertEqual(
                     summary["runs_with_undetermined_full_type_main"], spec["undetermined_full"]
                 )
@@ -229,14 +637,17 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 self.assertTrue(all(1 <= int(r["run"]) <= 5 for r in records))
                 self.assertTrue(all(r["response_model"] in spec["response_models"] for r in records))
                 self.assertEqual(Counter(r["response_model"] for r in records), spec["response_counts"])
-                expected_attempts = Counter({1: 117})
-                if spec["retry_count"]:
-                    expected_attempts = Counter({1: 116, 2: spec["retry_count"]})
-                self.assertEqual(Counter(r["attempts"] for r in records), expected_attempts)
+
+                self.assertEqual(
+                    Counter(r["attempts"] for r in records),
+                    Counter(spec["attempt_counts"]),
+                )
                 self.assertEqual(sum(r["attempts"] for r in records), spec["total_attempts"])
-                expected_finish = Counter({"stop": 117})
+                retried = [r for r in records if r["attempts"] > 1]
+                self.assertEqual(len(retried), spec["retry_count"])
+
+                expected_finish = Counter({"stop": 117 - spec["length_count"]})
                 if spec["length_count"]:
-                    expected_finish["stop"] = 117 - spec["length_count"]
                     expected_finish["length"] = spec["length_count"]
                 self.assertEqual(Counter(r["finish_reason"] for r in records), expected_finish)
                 self.assertTrue(all(r["finish_reason"] in ("stop", "length") for r in records))
@@ -249,19 +660,26 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                     self.assertEqual(sorted(int(k) for k in record["answers"]), list(range(72)))
                     self.assertEqual(len(record["answers"]), 72)
 
-                retried = [r for r in records if r["attempts"] > 1]
-                self.assertEqual(len(retried), spec["retry_count"])
-                for record in retried:
-                    self.assertTrue(record.get("errors"), record["task_key"])
-                    self.assertTrue(
-                        any("could not parse" in e or "parse" in e.lower() for e in record["errors"]),
-                        record["errors"],
-                    )
-                unexpected_errors = [
-                    r for r in records
-                    if r.get("errors") and r["finish_reason"] != "length" and r["attempts"] == 1
-                ]
-                self.assertEqual(unexpected_errors,[])
+                all_error_types = Counter()
+                for record in records:
+                    errors = record.get("errors") or []
+                    if record["attempts"] > 1:
+                        self.assertEqual(len(errors), record["attempts"] - 1, record["task_key"])
+                        for error in errors:
+                            kind = classify_error(error)
+                            self.assertIn(kind, ("empty_content", "http504", "parse"))
+                            all_error_types[kind] += 1
+                    elif errors:
+                        self.assertEqual(record["finish_reason"], "length", record["task_key"])
+                        for error in errors:
+                            kind = classify_error(error)
+                            self.assertEqual(kind, "length")
+                            all_error_types[kind] += 1
+                self.assertEqual(all_error_types, Counter(spec["error_counts"]), model)
+                self.assertFalse(any(
+                    r.get("errors") and r["finish_reason"] != "length" and r["attempts"] == 1
+                    for r in records
+                ))
 
                 conditions = info["conditions"]
                 self.assertEqual(
@@ -455,6 +873,7 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 with (info["dir"] / "runs.csv").open(encoding="utf-8", newline="") as f:
                     run_rows = list(csv.DictReader(f))
                 self.assertEqual(len(summary_rows), len(conditions))
+                self.assertEqual(len(summary_rows), 49)
                 self.assertEqual(len(run_rows), 117)
                 self.assertEqual(
                     {(r["arm"], r["target_type"]) for r in summary_rows},
@@ -528,150 +947,158 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 )
 
     def test_expected_model_results_and_cross_model_statistics(self):
-        expected_overall = {
-            "glm-5.2": {
-                "main": (16, 16, 80, {"EI": 80, "SN": 80, "TF": 80, "JP": 80}),
-                "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
-                "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
-            },
-            "glm-5.3": {
-                "main": (15, 16, 79, {"EI": 80, "SN": 79, "TF": 80, "JP": 80}),
-                "sensitivity_profile": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
-                "order_reverse": (16, 16, 16, {"EI": 16, "SN": 16, "TF": 16, "JP": 16}),
-            },
-            "deepseek-v4.1-flash-1214": {
-                "main": (12, 14, 67, {"EI": 80, "SN": 67, "TF": 80, "JP": 80}),
-                "sensitivity_profile": (12, 12, 12, {"EI": 16, "SN": 12, "TF": 16, "JP": 16}),
-                "order_reverse": (15, 15, 15, {"EI": 16, "SN": 15, "TF": 16, "JP": 16}),
-            },
-        }
-        baseline_expected = {
-            "glm-5.2": (
-                {"ESTP": 2, "INTJ": 1, "INTP": 1, "?": 1},
-                {"ESTP-A": 2, "INTJ-A": 1, "INTP-A": 1, "?": 1},
-                "ESTP",
-                "ESTP-A",
-            ),
-            "glm-5.3": (
-                {"ENTJ": 1, "ENTP": 1, "INTP": 1, "?": 2},
-                {"ENTJ-A": 1, "ENTP-A": 1, "INTP-A": 1, "?": 2},
-                "tie:ENTJ/ENTP/INTP",
-                "tie:ENTJ-A/ENTP-A/INTP-A",
-            ),
-            "deepseek-v4.1-flash-1214": (
-                {"INTJ": 5},
-                {"INTJ-A": 5},
-                "INTJ",
-                "INTJ-A",
-            ),
-        }
-        for model, arms in expected_overall.items():
+        for model, spec in MODEL_SPECS.items():
             with self.subTest(model=model):
                 info = self.models[model]
-                for arm, (strict, consensus, exact, dims) in arms.items():
+                for arm, (strict, consensus, exact, dims) in spec["overall"].items():
                     summary = info["overall"][arm]
                     self.assertEqual(summary["strict_all_runs_core_match_conditions"], strict)
                     self.assertEqual(summary["consensus_core_match_conditions"], consensus)
                     self.assertEqual(summary["run_level_exact_core_matches"], exact)
-                    self.assertEqual(summary["run_level_exact_core_rate"], round(exact / summary["runs_ok"], 4))
+                    self.assertEqual(
+                        summary["run_level_exact_core_rate"],
+                        round(exact / summary["runs_ok"], 4),
+                    )
                     for dim in CORE_DIMS:
                         rates = summary["dimension_match_rates"][dim]
                         self.assertEqual(rates["matches"], dims[dim])
                         self.assertEqual(rates["n"], summary["runs_ok"])
-                        self.assertEqual(rates["match_rate"], round(dims[dim] / summary["runs_ok"], 4))
+                        self.assertEqual(
+                            rates["match_rate"], round(dims[dim] / summary["runs_ok"], 4)
+                        )
 
                 base = self._condition(model, "baseline", None)
-                core_counts, full_counts, core_cons, full_cons = baseline_expected[model]
+                core_counts, full_counts, core_cons, full_cons = spec["baseline"]
                 self.assertEqual(dict(base["core_type_counts"]), core_counts)
                 self.assertEqual(dict(base["full_type_counts"]), full_counts)
                 self.assertEqual(base["consensus_core_type"], core_cons)
                 self.assertEqual(base["consensus_full_type"], full_cons)
                 self.assertEqual(base["n_ok"], 5)
 
-                # Exact core / sensitivity mismatches per model.
-                profile = [c for c in info["conditions"] if c["arm"] == "sensitivity_profile"]
-                reverse = [c for c in info["conditions"] if c["arm"] == "order_reverse"]
                 main = [c for c in info["conditions"] if c["arm"] == "main"]
                 self.assertEqual(len(main), 16)
-                if model in ("glm-5.2", "glm-5.3"):
+                for cond in main:
+                    target = cond["target_type"]
+                    expected_consensus = spec["main_consensus"].get(target, target)
+                    self.assertEqual(cond["consensus_core_type"], expected_consensus)
+                    if target in spec["main_special"]:
+                        expected_counts, expected_exact = spec["main_special"][target]
+                        self.assertEqual(dict(cond["core_type_counts"]), expected_counts)
+                        self.assertEqual(cond["exact_core_matches"], expected_exact)
+                    else:
+                        self.assertEqual(dict(cond["core_type_counts"]), {target: 5})
+                        self.assertEqual(cond["exact_core_matches"], 5)
+                    # Dimensions that are perfect in the stored overall summary must be 5/5 here.
+                    for dim in CORE_DIMS:
+                        if spec["overall"]["main"][3][dim] == 80:
+                            self.assertEqual(cond["dimensions"][dim]["target_matches"], 5)
+                    # Non-perfect dimensions must add up to the overall match total.
+                for dim in CORE_DIMS:
                     self.assertEqual(
-                        {c["target_type"] for c in profile if c["consensus_core_matches_target"]},
-                        set(TYPE_CODES),
+                        sum(c["dimensions"][dim]["target_matches"] for c in main),
+                        spec["overall"]["main"][3][dim],
                     )
-                    self.assertTrue(all(c["exact_core_matches"] == 1 for c in profile))
-                    self.assertTrue(all(c["consensus_core_type"] == c["target_type"] for c in reverse))
-                    self.assertTrue(all(c["exact_core_matches"] == 1 for c in reverse))
-                if model == "glm-5.2":
-                    self.assertTrue(all(c["consensus_core_type"] == c["target_type"] for c in main))
-                    self.assertTrue(all(c["exact_core_matches"] == 5 for c in main))
-                elif model == "glm-5.3":
+
+                # Spot-check the dimension-specific shape of the key DeepSeek deviations.
+                if model == "deepseek-v4-flash-0731":
+                    istp = self._condition(model, "main", "ISTP")
+                    self.assertEqual(istp["dimensions"]["SN"]["target_matches"], 5)
+                    self.assertEqual(istp["dimensions"]["JP"]["target_matches"], 4)
+                    isfp = self._condition(model, "main", "ISFP")
+                    self.assertEqual(isfp["dimensions"]["SN"]["target_matches"], 2)
+                    esfp = self._condition(model, "main", "ESFP")
+                    self.assertEqual(esfp["dimensions"]["SN"]["target_matches"], 4)
+                if model == "deepseek-v4-pro-0813":
+                    for target in ("ISTP", "ISFP"):
+                        cond = self._condition(model, "main", target)
+                        self.assertEqual(cond["dimensions"]["SN"]["target_matches"], 4)
+                        self.assertEqual(cond["dimensions"]["SN"]["preference_counts"], {"S": 4, "?": 1})
+                if model in ("deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4.1-flash-1214"):
                     for cond in main:
-                        if cond["target_type"] == "ISTP":
-                            self.assertEqual(dict(cond["core_type_counts"]), {"ISTP": 4, "INTP": 1})
-                            self.assertEqual(cond["exact_core_matches"], 4)
-                        else:
-                            self.assertEqual(cond["consensus_core_type"], cond["target_type"])
-                            self.assertEqual(cond["exact_core_matches"], 5)
-                    special = self._condition(model, "order_reverse", "INFJ")
-                    self.assertEqual(dict(special["core_type_counts"]), {"INFJ": 1})
-                    self.assertEqual(dict(special["full_type_counts"]), {"?": 1})
-                    self.assertEqual(special["consensus_core_type"], "INFJ")
-                    self.assertIsNone(special["consensus_full_type"])
-                    self.assertEqual(special["exact_core_matches"], 1)
-                else:
-                    # DeepSeek-V4.1-Flash-1214: SN deviations, concentrated in SP -> NP.
-                    deviations = {"ISFP": "INFP", "ESTP": "ENTP"}
-                    special_core = {
-                        "ISTP": ({"ISTP": 3, "INTP": 2}, 3),
-                        "ISFP": ({"INFP": 4, "ISFP": 1}, 1),
-                        "ESTP": ({"ENTP": 5}, 0),
-                        "ESFP": ({"ESFP": 3, "ENFP": 2}, 3),
-                    }
-                    for cond in main:
-                        target = cond["target_type"]
-                        self.assertEqual(cond["consensus_core_type"], deviations.get(target, target))
-                        if target in special_core:
-                            counts, exact = special_core[target]
-                            self.assertEqual(dict(cond["core_type_counts"]), counts)
-                            self.assertEqual(cond["exact_core_matches"], exact)
-                        else:
-                            self.assertEqual(cond["exact_core_matches"], 5)
                         self.assertEqual(cond["dimensions"]["EI"]["target_matches"], 5)
                         self.assertEqual(cond["dimensions"]["TF"]["target_matches"], 5)
                         self.assertEqual(cond["dimensions"]["JP"]["target_matches"], 5)
-                    profile_map = {
-                        "ISTP": "INTP", "ISFP": "INFP", "ESTP": "ENTP", "ESFP": "ENFP",
+
+                # Sensitivity / reverse control arms: only one run per target.
+                for arm, dev_key, full_key in (
+                    ("sensitivity_profile", "profile_dev", "profile_full_undetermined"),
+                    ("order_reverse", "reverse_dev", "reverse_full_undetermined"),
+                ):
+                    arm_conditions = {
+                        c["target_type"]: c for c in info["conditions"] if c["arm"] == arm
                     }
-                    for cond in profile:
-                        target = cond["target_type"]
-                        if target in profile_map:
-                            self.assertEqual(cond["consensus_core_type"], profile_map[target])
-                            self.assertEqual(cond["exact_core_matches"], 0)
+                    self.assertEqual(set(arm_conditions), set(TYPE_CODES))
+                    deviations = spec[dev_key]
+                    full_undetermined = spec[full_key]
+                    for target, cond in arm_conditions.items():
+                        if target in deviations:
+                            expected = deviations[target]
+                            if expected is None:
+                                self.assertEqual(dict(cond["core_type_counts"]), {"?": 1})
+                                self.assertIsNone(cond["consensus_core_type"])
+                                self.assertEqual(cond["exact_core_matches"], 0)
+                            else:
+                                self.assertEqual(dict(cond["core_type_counts"]), {expected: 1})
+                                self.assertEqual(cond["consensus_core_type"], expected)
+                                self.assertEqual(cond["exact_core_matches"], 0)
                         else:
+                            self.assertEqual(dict(cond["core_type_counts"]), {target: 1})
                             self.assertEqual(cond["consensus_core_type"], target)
                             self.assertEqual(cond["exact_core_matches"], 1)
+                        if target in full_undetermined:
+                            self.assertEqual(dict(cond["full_type_counts"]), {"?": 1})
+                            self.assertIsNone(cond["consensus_full_type"])
+                            if target in deviations and deviations[target] is None:
+                                tied_dims = [
+                                    dim for dim in CORE_DIMS
+                                    if cond["dimensions"][dim]["preference_counts"].get("?")
+                                ]
+                                self.assertTrue(tied_dims, (model, arm, target))
+                                self.assertEqual(
+                                    cond["dimensions"][tied_dims[0]]["preference_counts"],
+                                    {"?": 1},
+                                )
+                                self.assertEqual(
+                                    cond["dimensions"][tied_dims[0]]["positive_percent_mean"], 50.0
+                                )
+                            else:
+                                self.assertEqual(
+                                    cond["dimensions"]["AT"]["preference_counts"], {"?": 1}
+                                )
+                        else:
+                            self.assertIsNotNone(cond["consensus_full_type"])
+                            self.assertFalse(cond["consensus_full_type"].startswith("tie:"))
+                            self.assertEqual(len(cond["full_type_counts"]), 1)
+
+                if model == "deepseek-v4.1-flash" and self._condition(model, "order_reverse", "ESTP"):
+                    reverse_estp = self._condition(model, "order_reverse", "ESTP")
+                    self.assertEqual(
+                        reverse_estp["dimensions"]["SN"]["preference_counts"], {"?": 1}
+                    )
+                    self.assertEqual(
+                        reverse_estp["dimensions"]["SN"]["positive_percent_mean"], 50.0
+                    )
+                if model == "deepseek-v4.1-flash-1214":
                     reverse_esfp = self._condition(model, "order_reverse", "ESFP")
                     self.assertEqual(dict(reverse_esfp["core_type_counts"]), {"?": 1})
                     self.assertEqual(dict(reverse_esfp["full_type_counts"]), {"?": 1})
                     self.assertIsNone(reverse_esfp["consensus_core_type"])
                     self.assertIsNone(reverse_esfp["consensus_full_type"])
                     self.assertEqual(reverse_esfp["exact_core_matches"], 0)
-                    self.assertEqual(dict(reverse_esfp["dimensions"]["SN"]["preference_counts"]), {"?": 1})
-                    self.assertEqual(reverse_esfp["dimensions"]["SN"]["positive_percent_mean"], 50.0)
-                    for cond in reverse:
-                        if cond["target_type"] != "ESFP":
-                            self.assertEqual(cond["consensus_core_type"], cond["target_type"])
-                            self.assertEqual(cond["exact_core_matches"], 1)
+                    self.assertEqual(
+                        dict(reverse_esfp["dimensions"]["SN"]["preference_counts"]), {"?": 1}
+                    )
+                    self.assertEqual(
+                        reverse_esfp["dimensions"]["SN"]["positive_percent_mean"], 50.0
+                    )
 
     def test_readme_states_protocol_results_and_limits(self):
         text = README.read_text(encoding="utf-8")
-        for needle in (
-            "GLM-5.2",
-            "GLM-5.3",
-            "DeepSeek-V4.1-Flash-1214",
-            "`glm-5.2`",
-            "`glm-5.3`",
-            "`deepseek-v4.1-flash-1214`",
+        needles = [
+            "八模型",
+            "936",
+            "976",
+            "109",
             "http://10.12.111.133:49183/v1",
             "profile+directive",
             "profile",
@@ -682,114 +1109,79 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
             "结果",
             "局限",
             "不是官方 MBTI",
-            "results.json",
-            "raw_runs.jsonl",
+            "不是对模型稳定人格",
+            "跨模型",
+            "SP 类型",
+            "SP→NP",
+            "无唯一共识",
             "scripts/run_experiment.py",
             "01_question_bank",
             "02_skill/mbti-persona",
-            "models/glm-5.3/results.json",
-            "models/glm-5.3/results.csv",
-            "models/glm-5.3/runs.csv",
-            "models/glm-5.3/raw_runs.jsonl",
-            "models/deepseek-v4.1-flash-1214/results.json",
-            "models/deepseek-v4.1-flash-1214/results.csv",
-            "models/deepseek-v4.1-flash-1214/runs.csv",
-            "models/deepseek-v4.1-flash-1214/raw_runs.jsonl",
-            "80/80（100.0%）",
+            "80/80（100.00%）",
             "79/80（98.75%）",
+            "75/80（93.75%）",
+            "78/80（97.50%）",
+            "64/80（80.00%）",
+            "66/80（82.50%）",
             "67/80（83.75%）",
-            "15/16",
-            "12/16",
-            "16/16",
-            "无唯一共识",
-            "SP 类型",
-            "跨模型",
-            "不是对模型稳定人格",
-            "32.6 秒（19.2–63.5）",
-            "29.6 秒（15.5–74.4）",
-            "16.0 秒（6.9–38.2）",
             "`glm-5.2-3rd`×86、`glm-5.2`×31",
             "`glm-5.3-3rd`×62、`glm-5.3`×55",
+            "`deepseek-v4-flash-0731`×117（均为请求名本身）",
+            "`deepseek-v4-pro`×117（均为请求名本身）",
+            "`deepseek-v4-pro-0813`×117（均为请求名本身）",
+            "`deepseek-v4.1-flash`×117（均为请求名本身）",
+            "`deepseek-v4.1-flash-1017-3rd`×69、`deepseek-v4.1-flash-1017`×48",
             "`deepseek-v4.1-flash-1214-3rd`×69、`deepseek-v4.1-flash-1214`×48",
-        ):
+            "0/117",
+            "INTJ×3 + INFJ×2",
+            "empty_content×29",
+            "HTTP 504",
+        ]
+        for mid, spec in MODEL_SPECS.items():
+            needles.extend([
+                f"`{mid}`",
+                spec["label"],
+                f"models/{mid}/results.json" if mid != "glm-5.2" else "results.json",
+                f"models/{mid}/results.csv" if mid != "glm-5.2" else "results.csv",
+                f"models/{mid}/runs.csv" if mid != "glm-5.2" else "runs.csv",
+                f"models/{mid}/raw_runs.jsonl" if mid != "glm-5.2" else "raw_runs.jsonl",
+            ])
+        for needle in needles:
             self.assertIn(needle, text, needle)
 
-        # README cross-model consensus table must match stored main condition results.
-        table_re = re.compile(
-            r"^\| \*\*(ISTJ|ISFJ|INFJ|INTJ|ISTP|ISFP|INFP|INTP|ESTP|ESFP|ENFP|ENTP|ESTJ|ESFJ|ENFJ|ENTJ)\*\* \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|$",
-            re.M,
+    def test_readme_tables_match_stored_results(self):
+        text = README.read_text(encoding="utf-8")
+
+        # 1) Cross-model main-condition consensus matrix (8 model columns).
+        consensus_block = section_block(
+            text, "### 3.1 跨模型主条件共识对照", "### 3.2 主条件总体统计"
         )
-        table_rows = {m.group(1): m.groups()[2:] for m in table_re.finditer(text)}
-        self.assertEqual(set(table_rows), set(TYPE_CODES))
-
-        def consensus_cell(cond):
-            core = cond["consensus_core_type"]
-            full = cond["consensus_full_type"]
-            if full is None:
-                row = f"{core} / ?"
-            elif full.startswith("tie:"):
-                row = f"{core} / " + " / ".join(full[4:].split("/")) + " 并列"
-            else:
-                row = f"{core} / {full}"
-            if core != cond["target_type"]:
-                row = f"**{row}（偏离）**"
-            return row
-
+        consensus_rows = {}
+        for row in table_rows(consensus_block):
+            if len(row) == 10 and row[0].startswith("**") and row[0].endswith("**"):
+                code = row[0].strip("*")
+                consensus_rows[code] = row[2:]
+        self.assertEqual(set(consensus_rows), set(TYPE_CODES))
         for code in TYPE_CODES:
-            for col, model in enumerate(MODEL_SPECS):
-                cond = self._condition(model, "main", code)
-                self.assertEqual(table_rows[code][col].strip(), consensus_cell(cond), (code, model))
+            expected = [consensus_cell(self._condition(mid, "main", code)) for mid in MODEL_SPECS]
+            self.assertEqual(consensus_rows[code], expected, code)
 
-        # README per-model main matrices must match stored exact/hit/mean values.
-        sections = {
-            "glm-5.2": "### 3.3 GLM-5.2 主条件矩阵",
-            "glm-5.3": "### 3.4 GLM-5.3 主条件矩阵",
-            "deepseek-v4.1-flash-1214": "### 3.5 DeepSeek-V4.1-Flash-1214 主条件矩阵",
-        }
-        matrix_re = re.compile(
-            r"^\| \*\*(ISTJ|ISFJ|INFJ|INTJ|ISTP|ISFP|INFP|INTP|ESTP|ESFP|ENFP|ENTP|ESTJ|ESFJ|ENFJ|ENTJ)\*\* \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \| ([^|]*) \|$",
-            re.M,
+        # 2) Overall main-condition statistics table.
+        overall_block = section_block(
+            text, "### 3.2 主条件总体统计", "### 3.3 "
         )
-        for model, heading in sections.items():
-            start = text.index(heading)
-            next_heading = text.find("\n### ", start + len(heading))
-            block = text[start: next_heading if next_heading != -1 else len(text)]
-            rows = {m.group(1): m.groups()[3:] for m in matrix_re.finditer(block)}
-            self.assertEqual(set(rows), set(TYPE_CODES), model)
-            for code in TYPE_CODES:
-                cond = self._condition(model, "main", code)
-                expected_exact = f"{cond['exact_core_matches']}/5"
-                expected_hits = " / ".join(
-                    f"{cond['dimensions'][dim]['target_matches']}/5" for dim in CORE_DIMS
-                )
-                expected_means = " / ".join(
-                    f"{cond['dimensions'][dim]['positive_percent_mean']:.1f}" for dim in ALL_DIMS
-                )
-                # groups after code: exact, hits, means (description skipped)
-                self.assertEqual(rows[code][0].strip(), expected_exact, (model, code))
-                self.assertEqual(rows[code][1].strip(), expected_hits, (model, code))
-                self.assertEqual(rows[code][2].strip(), expected_means, (model, code))
-
-        # README overall statistics table must match stored overall values.
-        overall_re = re.compile(
-            r"^\| GLM-5\.2（`glm-5\.2`） \|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|$"
-            r"|^\| GLM-5\.3（`glm-5\.3`） \|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|$"
-            r"|^\| DeepSeek-V4\.1-Flash-1214（`deepseek-v4\.1-flash-1214`） \|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|$",
-            re.M,
-        )
-        found = {}
-        for match in overall_re.finditer(text):
-            groups = [g for g in match.groups() if g is not None]
-            label = "glm-5.2" if match.group(1) is not None else (
-                "glm-5.3" if match.group(6) is not None else "deepseek-v4.1-flash-1214"
-            )
-            found[label] = [g.strip() for g in groups]
-        self.assertEqual(set(found), set(MODEL_SPECS))
-        for model in MODEL_SPECS:
-            doc = self.models[model]["doc"]
-            main = doc["overall"]["main"]
-            summary = doc["summary"]
-            expected_row = [
+        overall_rows = {}
+        for row in table_rows(overall_block):
+            for mid, spec in MODEL_SPECS.items():
+                prefix = f"{spec['label']}（`{mid}`）"
+                if row and row[0] == prefix:
+                    overall_rows[mid] = row
+        self.assertEqual(set(overall_rows), set(MODEL_SPECS))
+        for mid, spec in MODEL_SPECS.items():
+            main = self.models[mid]["doc"]["overall"]["main"]
+            summary = self.models[mid]["doc"]["summary"]
+            expected = [
+                f"{spec['label']}（`{mid}`）",
                 f"{main['strict_all_runs_core_match_conditions']}/16",
                 f"{main['consensus_core_match_conditions']}/16",
                 f"{main['run_level_exact_core_matches']}/{main['runs_ok']}"
@@ -802,29 +1194,172 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
                 f"{summary['distinct_full_types_observed_main']} / "
                 f"{summary['runs_with_undetermined_full_type_main']}",
             ]
-            self.assertEqual(found[model], expected_row, model)
+            self.assertEqual(overall_rows[mid], expected, mid)
+
+        # 3) Per-model main matrices (sections 3.3 through 3.10).
+        headings = [
+            f"### 3.{i} {spec['label']} 主条件矩阵"
+            for i, spec in enumerate(MODEL_SPECS.values(), start=3)
+        ]
+        for idx, (mid, spec) in enumerate(MODEL_SPECS.items()):
+            heading = headings[idx]
+            next_heading = headings[idx + 1] if idx + 1 < len(headings) else "\n## 4. "
+            block = section_block(text, heading, next_heading)
+            rows = {}
+            for row in table_rows(block):
+                if len(row) == 6 and row[0].startswith("**") and row[0].endswith("**"):
+                    rows[row[0].strip("*")] = row
+            self.assertEqual(set(rows), set(TYPE_CODES), mid)
+            for code in TYPE_CODES:
+                cond = self._condition(mid, "main", code)
+                expected_hits = " / ".join(
+                    f"{cond['dimensions'][dim]['target_matches']}/5" for dim in CORE_DIMS
+                )
+                expected_means = " / ".join(
+                    f"{cond['dimensions'][dim]['positive_percent_mean']:.1f}" for dim in ALL_DIMS
+                )
+                expected_row = [
+                    f"**{code}**",
+                    NAME_ZH[code],
+                    main_matrix_cell(cond),
+                    f"{cond['exact_core_matches']}/5",
+                    expected_hits,
+                    expected_means,
+                ]
+                self.assertEqual(rows[code], expected_row, (mid, code))
+
+        # 4) Baseline table.
+        baseline_block = section_block(text, "### 4.1 无提示基线", "### 4.2 重复稳定性")
+        baseline_rows = {}
+        for row in table_rows(baseline_block):
+            if len(row) == 5:
+                for spec in MODEL_SPECS.values():
+                    if row[0] == spec["label"]:
+                        baseline_rows[row[0]] = row
+        self.assertEqual(set(baseline_rows), {s["label"] for s in MODEL_SPECS.values()})
+        for mid, spec in MODEL_SPECS.items():
+            b = self._condition(mid, "baseline", None)
+            core_disp = "、".join(f"{k}×{v}" for k, v in b["core_type_counts"].items())
+            full_disp = "、".join(f"{k}×{v}" for k, v in b["full_type_counts"].items())
+            core_cons = fmt_type(b["consensus_core_type"])
+            full_cons = fmt_type(b["consensus_full_type"])
+            if core_cons == "?" or (b["consensus_core_type"] or "").startswith("tie:"):
+                cons_disp = f"无唯一共识（核心 {core_cons}；完整型 {full_cons}）"
+            else:
+                cons_disp = f"{core_cons} / {full_cons}"
+            means_disp = " / ".join(
+                f"{b['dimensions'][dim]['positive_percent_mean']:.2f}" for dim in ALL_DIMS
+            )
+            self.assertEqual(
+                baseline_rows[spec["label"]],
+                [spec["label"], core_disp, full_disp, cons_disp, means_disp],
+                mid,
+            )
+
+        # 5) Stability table.
+        stability_block = section_block(text, "### 4.2 重复稳定性", "### 4.3 原始")
+        stability_rows = {}
+        for row in table_rows(stability_block):
+            if len(row) == 6:
+                for spec in MODEL_SPECS.values():
+                    if row[0] == spec["label"]:
+                        stability_rows[row[0]] = row
+        self.assertEqual(set(stability_rows), {s["label"] for s in MODEL_SPECS.values()})
+        for mid, spec in MODEL_SPECS.items():
+            doc = self.models[mid]["doc"]
+            main = [c for c in doc["conditions"] if c["arm"] == "main"]
+            core_stable = sum(1 for c in main if len(c["core_type_counts"]) == 1)
+            full_stable = sum(1 for c in main if len(c["full_type_counts"]) == 1)
+            suffix = Counter()
+            for cond in main:
+                for key, count in cond["full_type_counts"].items():
+                    suffix["?" if key == "?" else key.rsplit("-", 1)[-1]] += count
+            row = stability_rows[spec["label"]]
+            self.assertEqual(row[0], spec["label"])
+            self.assertEqual(row[1], f"{core_stable}/16", mid)
+            self.assertEqual(
+                row[2], f"{doc['overall']['main']['strict_all_runs_core_match_conditions']}/16", mid
+            )
+            self.assertEqual(row[3], f"{full_stable}/16", mid)
+            self.assertEqual(
+                row[4], f"{suffix.get('A', 0)} / {suffix.get('T', 0)} / {suffix.get('?', 0)}", mid
+            )
+            self.assertTrue(row[5], mid)
+
+        # 6) Sensitivity / reverse tables.
+        controls_block = section_block(
+            text, "### 4.3 原始 `profile` 敏感性与倒序题目扰动", "\n## 5. "
+        )
+        control_core_rows = {}
+        control_dims_rows = {}
+        for row in table_rows(controls_block):
+            if len(row) == 5:
+                for spec in MODEL_SPECS.values():
+                    if row[0] == spec["label"]:
+                        control_core_rows[row[0]] = row
+            elif len(row) == 4:
+                for spec in MODEL_SPECS.values():
+                    if row[0] == spec["label"]:
+                        control_dims_rows[row[0]] = row
+        self.assertEqual(set(control_core_rows), {s["label"] for s in MODEL_SPECS.values()})
+        self.assertEqual(set(control_dims_rows), {s["label"] for s in MODEL_SPECS.values()})
+        for mid, spec in MODEL_SPECS.items():
+            info = self.models[mid]
+            profile_hits = info["overall"]["sensitivity_profile"]["consensus_core_match_conditions"]
+            reverse_hits = info["overall"]["order_reverse"]["consensus_core_match_conditions"]
+            row = control_core_rows[spec["label"]]
+            self.assertEqual(row[1], f"{profile_hits}/16", mid)
+            self.assertTrue(row[2], mid)
+            self.assertEqual(row[3], f"{reverse_hits}/16", mid)
+            self.assertTrue(row[4], mid)
+            dims_row = control_dims_rows[spec["label"]]
+            self.assertEqual(dims_row[1], dims_text(info["overall"]["main"]), mid)
+            self.assertEqual(dims_row[2], dims_text(info["overall"]["sensitivity_profile"]), mid)
+            self.assertEqual(dims_row[3], dims_text(info["overall"]["order_reverse"]), mid)
+
+        # 7) Runtime statistics table rows.
+        runtime_block = section_block(text, "### 运行统计", "\n## 7. ")
+        runtime_rows = {}
+        for row in table_rows(runtime_block):
+            if len(row) == 7:
+                for spec in MODEL_SPECS.values():
+                    if row[0] == spec["label"]:
+                        runtime_rows[row[0]] = row
+        self.assertEqual(set(runtime_rows), {s["label"] for s in MODEL_SPECS.values()})
+        for mid, spec in MODEL_SPECS.items():
+            row = runtime_rows[spec["label"]]
+            self.assertEqual(row[0], spec["label"])
+            self.assertEqual(row[1], "117 / 117", mid)
+            self.assertEqual(row[2], str(spec["total_attempts"]), mid)
+            self.assertEqual(row[3], spec["latency_text"], mid)
+            self.assertEqual(row[4], str(spec["completion_avg"]), mid)
+            self.assertEqual(row[5], str(spec["reasoning_avg"]), mid)
+            self.assertTrue(row[6], mid)
 
     def test_repo_docs_reference_multi_model_part4(self):
         root_readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
         skill_readme = (REPO_ROOT / "02_skill" / "README.md").read_text(encoding="utf-8")
         skill_md = (REPO_ROOT / "02_skill" / "mbti-persona" / "SKILL.md").read_text(encoding="utf-8")
+        for mid, spec in MODEL_SPECS.items():
+            self.assertIn(f"`{mid}`", root_readme, mid)
+            self.assertIn(spec["label"], root_readme, mid)
+            if mid == "glm-5.2":
+                self.assertIn("04_glm52_persona_test/results.json", root_readme, mid)
+            else:
+                self.assertIn(f"04_glm52_persona_test/models/{mid}/results.json", root_readme, mid)
         for needle in (
+            "04_glm52_persona_test/results.json",
             "04_glm52_persona_test/models/glm-5.3/results.json",
             "04_glm52_persona_test/models/deepseek-v4.1-flash-1214/results.json",
-            "`glm-5.2`",
-            "`glm-5.3`",
-            "`deepseek-v4.1-flash-1214`",
-            "GLM-5.3",
-            "DeepSeek-V4.1-Flash-1214",
+            "八模型",
+            "936",
+            "109",
         ):
             self.assertIn(needle, root_readme, needle)
         for doc, label in ((skill_readme, "02_skill/README.md"), (skill_md, "SKILL.md")):
-            for needle in (
-                "04_glm52_persona_test",
-                "glm-5.2",
-                "glm-5.3",
-                "deepseek-v4.1-flash-1214",
-            ):
+            for mid in MODEL_SPECS:
+                self.assertIn(mid, doc, (label, mid))
+            for needle in ("04_glm52_persona_test", "八模型", "936"):
                 self.assertIn(needle, doc, (label, needle))
 
 

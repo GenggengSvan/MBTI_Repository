@@ -312,6 +312,7 @@ python3 tests/test_skill.py
 | `scripts/build_prompt.py` 的行为边界与模式组装 | **原创工程规范** | MBTI_Repository Contributors (2026)；结合 `[S5][S10][S11]` 的结论撰写 | MIT |
 | `scripts/build_prompt.py`、`build_type_prompts.py`、`summarize_runs.py`、`tests/test_skill.py`、`references/type_prompts_zh.json` 的生成逻辑 | **原创代码与测试** | MBTI_Repository Contributors (2026) | MIT |
 | `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
+| `../../04_glm52_persona_test/` 八模型实测报告、脚本与数据 | **原创实验记录与数据** | MBTI_Repository Contributors (2026)；提示词由本 skill 的 `build_prompt.py` 原样生成，题库与计分来自第一部分；回答文本由 GLM-5.2、GLM-5.3 与 6 个 DeepSeek 请求模型经网关生成 | MIT；回答文本仅作为实验原始记录保存，不代表本 skill 或仓库对其内容的主张或背书；引用时注明具体模型与实验局限 |
 
 > 逐项来源同样写入 `type_prompts_zh.json` 的 `meta.attribution` 与每个类型的 `source_note`；`type-prompts-zh.md` 文件头、每个类型小节以及 `02_skill/README.md`、根 `README.md`、`THIRD_PARTY_NOTICES.md` 均标明同样的来源分层。
 
@@ -368,11 +369,11 @@ mbti-persona/
 
 相关目录：
 
-- 仓库根 [`README.md`](../../README.md)：三部分核心资产与第四部分多模型实测记录总览；
+- 仓库根 [`README.md`](../../README.md)：三部分核心资产与第四部分八模型实测记录总览；
 - [`02_skill/README.md`](../README.md)：安装为 skill 的方法与目录说明；
 - [`01_question_bank/`](../../01_question_bank/)：第一部分原创题库、计分器与示例；
 - [`03_research_findings/`](../../03_research_findings/README.md)：第三部分研究结果汇编（领域矩阵、提示控制矩阵、方法学限制、13 张论文卡与 `findings.json`）；
-- [`04_glm52_persona_test/`](../../04_glm52_persona_test/README.md)：第四部分多模型实测记录（使用本 skill 的 16 条中文提示词分别驱动 `glm-5.2`、`glm-5.3` 与 `deepseek-v4.1-flash-1214` 完成第一部分 72 题；它是实验记录，不改变本 skill 的提示词正文与来源边界）。
+- [`04_glm52_persona_test/`](../../04_glm52_persona_test/README.md)：第四部分八模型实测记录（使用本 skill 的 16 条中文提示词分别驱动 `glm-5.2`、`glm-5.3`、`deepseek-v4-flash-0731`、`deepseek-v4-pro`、`deepseek-v4-pro-0813`、`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017` 与 `deepseek-v4.1-flash-1214` 完成第一部分 72 题，共 936 个任务全部成功；它是实验记录，不改变本 skill 的提示词正文与来源边界）。
 
 ---
 
