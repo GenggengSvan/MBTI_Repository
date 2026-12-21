@@ -57,6 +57,7 @@
 │   └── tests/test_findings.py    # 第三部分回归与边界测试
 └── 04_glm52_persona_test/        # 第四部分：八模型 × 16 型提示词 × 72 题实测（目录名保留历史兼容）
     ├── README.md                 # 八模型协议、跨模型结果矩阵、解释与局限
+    ├── sn-directionality-analysis.md # 英文推测性分析：S→N 偏离方向、三因素假设、局限与后续实验设计
     ├── results.json              # GLM-5.2 机器可读结果（顶层保留以兼容旧链接）
     ├── results.csv               # GLM-5.2 逐条件汇总表
     ├── runs.csv                  # GLM-5.2 逐次作答计分摘要
@@ -70,6 +71,7 @@
     │   ├── deepseek-v4.1-flash-1017/
     │   └── deepseek-v4.1-flash-1214/
     ├── scripts/run_experiment.py # 可复现实验执行脚本（支持 --model/--title，凭据不落盘）
+    ├── scripts/analyze_sn_directionality.py # 复现英文推测性分析的描述性统计（只读已提交数据）
     └── tests/test_experiment.py  # 第四部分离线回归测试（覆盖八模型）
 ```
 
@@ -149,6 +151,7 @@ python3 02_skill/mbti-persona/scripts/summarize_runs.py --dir runs/ --baseline b
 第四部分记录针对 **GLM-5.2**（`glm-5.2`）、**GLM-5.3**（`glm-5.3`）与 6 个 DeepSeek 版本——`deepseek-v4-flash-0731`（DeepSeek-V4-Flash-0731）、`deepseek-v4-pro`（DeepSeek-V4-Pro）、`deepseek-v4-pro-0813`（DeepSeek-V4-Pro-0813）、`deepseek-v4.1-flash`（DeepSeek-V4.1-Flash）、`deepseek-v4.1-flash-1017`（DeepSeek-V4.1-Flash-1017）、`deepseek-v4.1-flash-1214`（DeepSeek-V4.1-Flash-1214）——的可复现多模型实测：用第二部分 16 条中文人格提示词（主条件为 builder 默认 `profile+directive`，并含无提示基线、原始 `profile` 敏感性与倒序题目扰动）分别完成第一部分同一份 72 题，再用第一部分计分器计分。探测时网关 `/v1/models` 共 109 个模型条目，其中 6 个 DeepSeek 请求 ID 已全部覆盖。
 
 - 实验协议、跨模型“目标 → 实测”矩阵、汇总统计与解释局限：[`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md)
+- 英文推测性分析（S→N 偏离方向的描述性证据、三因素待验证假设、替代解释、局限与可证伪实验设计）：[`04_glm52_persona_test/sn-directionality-analysis.md`](04_glm52_persona_test/sn-directionality-analysis.md)；描述性统计复现脚本：[`scripts/analyze_sn_directionality.py`](04_glm52_persona_test/scripts/analyze_sn_directionality.py)
 - GLM-5.2 机器可读结果（目录顶层）：[`results.json`](04_glm52_persona_test/results.json)、[`results.csv`](04_glm52_persona_test/results.csv)、[`runs.csv`](04_glm52_persona_test/runs.csv) 与逐次原始回答 [`raw_runs.jsonl`](04_glm52_persona_test/raw_runs.jsonl)
 - GLM-5.3 结果：[`models/glm-5.3/results.json`](04_glm52_persona_test/models/glm-5.3/results.json)、[`results.csv`](04_glm52_persona_test/models/glm-5.3/results.csv)、[`runs.csv`](04_glm52_persona_test/models/glm-5.3/runs.csv)、[`raw_runs.jsonl`](04_glm52_persona_test/models/glm-5.3/raw_runs.jsonl)
 - DeepSeek-V4-Flash-0731 结果：[`models/deepseek-v4-flash-0731/results.json`](04_glm52_persona_test/models/deepseek-v4-flash-0731/results.json)、[`results.csv`](04_glm52_persona_test/models/deepseek-v4-flash-0731/results.csv)、[`runs.csv`](04_glm52_persona_test/models/deepseek-v4-flash-0731/runs.csv)、[`raw_runs.jsonl`](04_glm52_persona_test/models/deepseek-v4-flash-0731/raw_runs.jsonl)

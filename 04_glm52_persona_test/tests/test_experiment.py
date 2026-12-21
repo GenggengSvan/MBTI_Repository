@@ -1362,6 +1362,34 @@ class TestPart4MultiModelExperiment(unittest.TestCase):
             for needle in ("04_glm52_persona_test", "八模型", "936"):
                 self.assertIn(needle, doc, (label, needle))
 
+    def test_sn_directionality_analysis_document(self):
+        analysis = PART4 / "sn-directionality-analysis.md"
+        script = PART4 / "scripts" / "analyze_sn_directionality.py"
+        self.assertTrue(analysis.is_file())
+        self.assertTrue(script.is_file())
+        text = analysis.read_text(encoding="utf-8")
+        self.assertGreater(len(text), 12000)
+        for needle in (
+            "Speculative Analysis",
+            "Status: post-hoc working hypothesis",
+            "not a new experiment or causal proof",
+            "S→N",
+            "V4.1-Flash",
+            "P paragraph",
+            "Falsifiable predictions",
+            "What this analysis does not claim",
+            "analyze_sn_directionality.py",
+            "README.md",
+        ):
+            self.assertIn(needle, text, needle)
+        self.assertIsNone(re.search(r"sk-[A-Za-z0-9]{20,}", text))
+        self.assertIn("sn-directionality-analysis.md", README.read_text(encoding="utf-8"))
+        root_readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("04_glm52_persona_test/sn-directionality-analysis.md", root_readme)
+        self.assertIn(
+            "04_glm52_persona_test/scripts/analyze_sn_directionality.py", root_readme
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

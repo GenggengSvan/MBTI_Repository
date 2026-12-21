@@ -355,6 +355,8 @@ DeepSeek-V4.1-Flash-1214 的偏离全部落在 SN 维度：ISFP 与 ESTP 的共�
 
 ## 5. 解释与边界：这些结果说明了什么、不能说明什么
 
+关于本页结果中“不稳定时几乎统一向 N 偏、且集中在 SP 类型与 V4.1-Flash 家族”这一现象，另有一份英文推测性分析 [`sn-directionality-analysis.md`](sn-directionality-analysis.md)：它汇总现有数据中的描述性证据，提出“偏 N 默认基线 + V4.1-Flash 家族 S 提示拉动较弱 + P 段与 N 题项语义串扰”的待验证解释，并列出可证伪预测与后续消融实验设计。该文是事后假设分析，不是新实验、因果证明或模型稳定人格结论。
+
 ### 5.1 可以谨慎支持的观察
 
 - 在这套特定条件下，Part 2 的 16 条中文去标签人格提示词在八个请求模型上都对四字母核心类型产生了可观测的引导：主条件运行级精确匹配从 DeepSeek-V4.1-Flash 的 64/80 到 GLM-5.2 与 DeepSeek-V4-Pro 的 80/80。这是对“提示词生效”的**一致性检查**，不是对真实人格改变的证明。
@@ -383,6 +385,7 @@ DeepSeek-V4.1-Flash-1214 的偏离全部落在 SN 维度：ISFP 与 ESTP 的共�
 
 | 文件 | 内容 |
 |---|---|
+| [`sn-directionality-analysis.md`](sn-directionality-analysis.md) | 英文推测性分析：S→N 偏离方向的描述性证据、三因素工作假设、替代解释、局限与可证伪的后续实验设计（非新实验或因果证明） |
 | [`results.json`](results.json) | GLM-5.2 实验元数据、协议、输入/提示词哈希、逐条件汇总、四维/五维统计与总体匹配率（兼容旧链接保留在顶层） |
 | [`results.csv`](results.csv) | GLM-5.2 逐条件汇总表（一行一个条件） |
 | [`runs.csv`](runs.csv) | GLM-5.2 逐次运行计分摘要（一行一次作答） |
@@ -416,7 +419,8 @@ DeepSeek-V4.1-Flash-1214 的偏离全部落在 SN 维度：ISFP 与 ESTP 的共�
 | [`models/deepseek-v4.1-flash-1214/runs.csv`](models/deepseek-v4.1-flash-1214/runs.csv) | DeepSeek-V4.1-Flash-1214 逐次运行计分摘要 |
 | [`models/deepseek-v4.1-flash-1214/raw_runs.jsonl`](models/deepseek-v4.1-flash-1214/raw_runs.jsonl) | DeepSeek-V4.1-Flash-1214 逐次原始回答与元数据 |
 | [`scripts/run_experiment.py`](scripts/run_experiment.py) | 可复现实验执行脚本；只用 Python 标准库，读取环境变量或本地 OpenCode 配置中的网关凭据，支持 `--model` 与 `--title` |
-| [`tests/test_experiment.py`](tests/test_experiment.py) | 离线回归测试：核对八个模型各 117 次作答、计分复算、提示词哈希、汇总一致性、跨模型统计、README 表格与凭据安全 |
+| [`scripts/analyze_sn_directionality.py`](scripts/analyze_sn_directionality.py) | 英文推测性分析的描述性统计复现脚本；只读取已提交的原始结果与题库，不调用 API、不写入文件 |
+| [`tests/test_experiment.py`](tests/test_experiment.py) | 离线回归测试：核对八个模型各 117 次作答、计分复算、提示词哈希、汇总一致性、跨模型统计、README 表格、英文分析文档与凭据安全 |
 
 ### 复现命令
 
@@ -476,6 +480,7 @@ python3 04_glm52_persona_test/tests/test_experiment.py
 
 ## 7. 关联文档
 
+- S→N 偏离方向的英文推测性分析、描述性统计与可证伪实验设计：[`sn-directionality-analysis.md`](sn-directionality-analysis.md)
 - 第一部分题库、计分公式与输入格式：[`../01_question_bank/README.md`](../01_question_bank/README.md)
 - 第二部分 skill 与 16 条提示词：[`../02_skill/mbti-persona/SKILL.md`](../02_skill/mbti-persona/SKILL.md)、[`../02_skill/mbti-persona/references/type-prompts-zh.md`](../02_skill/mbti-persona/references/type-prompts-zh.md)
 - 第三部分研究结果汇编与边界：[`../03_research_findings/README.md`](../03_research_findings/README.md)
