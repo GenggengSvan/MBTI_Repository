@@ -72,9 +72,9 @@ Claude Code 等客户端通常读取 `~/.claude/skills/mbti-persona/` 或项目�
 
 ### 3.1 直接复制现成提示词
 
-- 中文 16 型完整提示词：[`mbti-persona/references/type-prompts-zh.md`](mbti-persona/references/type-prompts-zh.md)（每个类型一个 `text` 代码块，约 650–700 字符）
-- 结构化数据：[`mbti-persona/references/type_prompts_zh.json`](mbti-persona/references/type_prompts_zh.json)
-- 英文画像：[`mbti-persona/references/profiles_mbti_unlabeled_en.json`](mbti-persona/references/profiles_mbti_unlabeled_en.json)（去标签）/ [`profiles_mbti_labeled_en.json`](mbti-persona/references/profiles_mbti_labeled_en.json)（带标签）
+- 中文 16 型完整提示词：[`mbti-persona/references/type-prompts-zh.md`](mbti-persona/references/type-prompts-zh.md)（每个类型一个 `text` 代码块，约 650–700 字符；文件头与每个类型条目均附**来源标注**）
+- 结构化数据：[`mbti-persona/references/type_prompts_zh.json`](mbti-persona/references/type_prompts_zh.json)（`meta.attribution` 与 `types.<CODE>.source_note` 记录来源）
+- 英文画像：[`mbti-persona/references/profiles_mbti_unlabeled_en.json`](mbti-persona/references/profiles_mbti_unlabeled_en.json)（去标签）/ [`profiles_mbti_labeled_en.json`](mbti-persona/references/profiles_mbti_labeled_en.json)（带标签）——MiT `[S1]` 原文逐字节复用（BSD-3-Clause）
 
 ### 3.2 用 builder 组装提示词
 
@@ -126,14 +126,21 @@ python3 tests/test_skill.py
 python3 ../../01_question_bank/tests/test_score.py
 ```
 
-## 4. 内容依据速览
+## 4. 来源标注与内容依据
 
-| 模块 | 内容 | 依据 |
-|---|---|---|
-| T0–T8 模式 | 裸标签、明确行为指令、去标签/带标签详细画像、角色 + 人格、少样本说话风格、改写问卷诱导、验证、持久化 | `[S1]`–`[S12]`，详见 [`prompt-patterns.md`](mbti-persona/references/prompt-patterns.md) |
-| 中文 16 型提示词 | 四维行为模块 + 类型专属侧重 + 过度倾向提醒 + 行为边界；正文不出现四字母代码或 “MBTI” | 参考 MiT 去标签画像思路 `[S1]`，结合 `[S4][S5][S7]` 的设计含义重新编写 |
-| 英文 16 型画像 | MiT `priming/` 原始文件（原样复制并重命名），带标签与去标签两版 | Besta et al., 2025 `[S1]`，BSD-3-Clause |
-| 前后测工具 | 第一部分原创 72 题题库 + `summarize_runs.py` | `[S9][S10][S5][S1]`；工具为本仓库原创 |
+先区分三种来源类型：**原文逐字节复用**（只有 MiT 英文画像与许可文件）、**本仓库原创撰写**（16 条中文提示词、行为边界、脚本与测试）、**多篇文献综合 + 原创改写**（T0–T8 模式、模板与文档）。逐项标注如下：
+
+| 资产 / 模块 | 来源类型 | 具体来源 | 许可 / 引用要求 |
+|---|---|---|---|
+| 中文 16 型提示词（`type-prompts-zh.md`、`type_prompts_zh.json`） | **本仓库原创撰写**；四维行为模块 + 类型专属侧重 + 过度倾向提醒 + 行为边界；正文不出现四字母代码或 “MBTI” | MBTI_Repository Contributors (2026)；设计依据 `[S1]` 去标签详细画像、`[S4]` 详细描述优于裸标签、`[S5]` 明确行为指令 + 不提及类型、`[S7]` 诱导强度警示；**不是**论文原文，也不是 MiT 英文画像的翻译 | MIT；使用/再发布时保留来源标注并引用对应论文 |
+| 英文 16 型画像（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`） | **原文逐字节复用** | Besta et al. (2025), MiT `[S1]`，`spcl/MBTI-in-Thoughts` 的 `priming/` 文件，仅重命名 | BSD-3-Clause，© 2025 ETH Zurich；须保留许可全文与指定引用（见 [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)） |
+| `MiT_LICENSE.txt` | **原文逐字节复用** | `spcl/MBTI-in-Thoughts` 的 `LICENSE` | 同上 |
+| T0–T8 模式、模板与 `prompt-patterns.md` | **多篇文献综合 + 原创改写** | `[S1]`–`[S12]`，每条模式内标注对应 `[S#]`；T1 结构仿 PALETTE Appendix B.1 `[S5]`；T6 为 PIF `[S7]` 启发的单轮简化版（非复现） | MIT（文档）；论文仅引用，不再分发 |
+| 行为边界与工作流 | **原创工程规范** | 本仓库撰写；结合 `[S5][S10][S11]` 的结论 | MIT |
+| 前后测工具（`summarize_runs.py`）与 72 题题库 | **原创代码与数据** | 本仓库原创；方法依据 `[S9][S10][S5][S1]` | MIT |
+| `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
+
+> 逐项来源同时写入 `type_prompts_zh.json` 的 `meta.attribution` 与 `types.<CODE>.source_note`；`type-prompts-zh.md` 文件头与每个类型条目、[`SKILL.md`](mbti-persona/SKILL.md) 第 9.1 节、根 [`README.md`](../README.md) 与 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) 均有相同标注。
 
 关键结论与边界（都已在 [`sources.md`](mbti-persona/references/sources.md) 中逐条注明出处）：
 

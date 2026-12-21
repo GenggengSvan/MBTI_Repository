@@ -16,6 +16,17 @@
 
 > 说明：本文件是工程合规记录，不构成法律意见。如需商用或再分发，请自行核对上游与论文的许可条款。
 
+### 1.1 第二部分提示词来源分层速览
+
+| 资产 | 来源类型 | 具体来源 |
+|---|---|---|
+| `02_skill/mbti-persona/references/profiles_mbti_*_en.json`、`MiT_LICENSE.txt` | **原文逐字节复用**（本仓库唯一直接复用的外部文本） | Besta et al. (2025), MiT `[S1]`，BSD-3-Clause，© 2025 ETH Zurich；见下文第 2 节 |
+| `02_skill/mbti-persona/references/type-prompts-zh.md`、`type_prompts_zh.json` 的 16 条中文提示词 | **本仓库原创撰写** | MBTI_Repository Contributors (2026)，MIT；设计依据 `[S1][S4][S5][S7]`，行为边界依据 `[S5][S10][S11]`；**不是**论文原文，也不是 MiT 英文画像的翻译 |
+| `02_skill/mbti-persona/references/prompt-patterns.md` 的 T0–T8 模式与模板 | **多篇文献综合 + 原创改写** | `[S1]`–`[S12]`，每条模式内标注对应 `[S#]`；`[S13]` 仅延伸阅读，不作为模板依据 |
+| `02_skill/mbti-persona/scripts/*` 与 `tests/test_skill.py` | **原创代码与测试** | MBTI_Repository Contributors (2026)，MIT |
+
+逐项标注见 `type_prompts_zh.json` 的 `meta.attribution` / `types.<CODE>.source_note`、`type-prompts-zh.md` 文件头与各类型条目，以及 `02_skill/mbti-persona/SKILL.md` 第 9.1 节。
+
 ## 2. MiT（MBTI-in-Thoughts）——BSD 3-Clause
 
 - **上游仓库**：<https://github.com/spcl/MBTI-in-Thoughts>

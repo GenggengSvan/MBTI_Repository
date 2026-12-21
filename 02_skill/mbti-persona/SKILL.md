@@ -233,7 +233,8 @@ python3 scripts/build_prompt.py --type ENTP --pattern induction --lang zh \
 
 说明：
 
-- **中文提示词正文不含 `INTJ` 等四字母代码、也不含 “MBTI” 字样**（已在测试中校验）；它由“四维行为模块 + 类型专属侧重 + 过度倾向提醒 + 行为边界”组成，参考 MiT 画像思路重新编写，不是英文画像的逐字翻译。
+- **来源标注**：这 16 条中文提示词均为本仓库**原创撰写**（MIT），设计依据 `[S1][S4][S5][S7]`，**不是**论文原文，也不是 MiT 英文画像的逐字翻译；`[S13]` 仅延伸阅读。英文画像 JSON 则是 MiT `[S1]` 的**原文逐字节复用**（BSD-3-Clause）。完整分层标注见第 9.1 节，`references/type-prompts-zh.md` 开头与每个类型条目下也附有可随提示词保留的来源说明。
+- **中文提示词正文不含 `INTJ` 等四字母代码、也不含 “MBTI” 字样**（已在测试中校验）；它由“四维行为模块 + 类型专属侧重 + 过度倾向提醒 + 行为边界”组成，参考 MiT 去标签画像思路重新编写，不是英文画像的逐字翻译。
 - **英文 JSON 文件**含 16 个类型及 `EXPERT`、`NONE` 两个 MiT 原生键；`build_prompt.py` 只接受 16 个合法代码。
 - 中文提示词如需带标签版本（T3），用 `--pattern profile --label --lang zh`，会在画像前加一行“仅你可见”的编码提示。
 - 想按任务微调某一型：优先用 `--role`、`--task`（追加在画像后、边界前）或 T1/T5 补充段，而不是直接改 16 条通用提示词。
@@ -296,6 +297,21 @@ python3 tests/test_skill.py
 
 **完整元数据、链接、核查日期、使用边界与 MiT 许可引用要求**：[`references/sources.md`](references/sources.md)。
 
+### 9.1 来源分层标注（先看这一张表）
+
+| 资产 | 来源类型 | 具体来源 | 许可 / 引用要求 |
+|---|---|---|---|
+| `references/profiles_mbti_labeled_en.json`、`references/profiles_mbti_unlabeled_en.json`、`references/MiT_LICENSE.txt` | **原文逐字节复用**（本 skill 唯一直接复用的文本） | Besta et al. (2025), *Psychologically Enhanced AI Agents*（MiT）`[S1]`；上游 `spcl/MBTI-in-Thoughts` 的 `priming/` 文件与 `LICENSE`，仅重命名 | BSD-3-Clause，© 2025 ETH Zurich；须保留许可全文与版权声明，并引用 `[S1]` 完整作者列表 |
+| `references/type-prompts-zh.md`、`references/type_prompts_zh.json` 中的 16 条中文提示词 | **本仓库原创撰写** | MBTI_Repository Contributors (2026)；设计依据 `[S1][S4][S5][S7]`，行为边界依据 `[S5][S10][S11]`；**不是**论文原文，也不是 MiT 英文画像的翻译 | MIT；请随提示词保留来源标注与对应论文引用 |
+| `references/prompt-patterns.md` 中的 T0–T8 模式、模板、反模式与决策树 | **多篇文献综合 + 原创改写** | 每条模式在文内“来源与证据”标注对应 `[S#]`；T1 结构仿 PALETTE Appendix B.1 `[S5]`；T6 仅为 PIF `[S7]` 启发的单轮简化版（非复现） | MIT（文档）；论文仅引用，不再分发 |
+| `scripts/build_prompt.py` 的行为边界与模式组装 | **原创工程规范** | MBTI_Repository Contributors (2026)；结合 `[S5][S10][S11]` 的结论撰写 | MIT |
+| `scripts/build_prompt.py`、`build_type_prompts.py`、`summarize_runs.py`、`tests/test_skill.py`、`references/type_prompts_zh.json` 的生成逻辑 | **原创代码与测试** | MBTI_Repository Contributors (2026) | MIT |
+| `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
+
+> 逐项来源同样写入 `type_prompts_zh.json` 的 `meta.attribution` 与每个类型的 `source_note`；`type-prompts-zh.md` 文件头、每个类型小节以及 `02_skill/README.md`、根 `README.md`、`THIRD_PARTY_NOTICES.md` 均标明同样的来源分层。
+
+### 9.2 论文与来源清单
+
 | 编号 | 文献（简写） | 年份 / 出处 | 本 skill 用它支撑 |
 |---|---|---|---|
 | [S1](references/sources.md#s1) | Besta et al., *Psychologically Enhanced AI Agents*（MiT） | arXiv:2509.04343，2025 | 16 型英文画像（BSD-3-Clause）、三种画像风格、去标签画像、多智能体自省 |
@@ -314,8 +330,9 @@ python3 tests/test_skill.py
 
 **引用本 skill 时的最小要求**
 
-- 使用了英文画像 JSON 或其衍生内容：保留 BSD-3-Clause 许可文本并引用 MiT 完整作者列表（见 [`references/MiT_LICENSE.txt`](references/MiT_LICENSE.txt) 与仓库根目录 `THIRD_PARTY_NOTICES.md`）。
+- 使用了英文画像 JSON 或其衍生内容：保留 BSD-3-Clause 许可文本并引用 MiT 完整作者列表（见 [`references/MiT_LICENSE.txt`](references/MiT_LICENSE.txt) 与仓库根目录 [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)）。
 - 使用了具体模式：引用对应论文（如 T1 引 PALETTE `[S5]`、T5 引 AIWolfDial `[S6]`、T6 引 PIF `[S7]`、T7 引 `[S9]`、T4 的边界引 `[S11]`）。
+- 使用或再发布中文 16 条提示词：注明其为本仓库原创撰写（MIT，© 2026 MBTI_Repository Contributors），设计依据 `[S1][S4][S5][S7]`，不是论文原文或 MiT 翻译；保留 `references/type-prompts-zh.md` 的来源标注或 `type_prompts_zh.json` 的 `meta.attribution`。
 - 本 skill 的中文提示词、文档与脚本为原创内容，采用 MIT 许可；不要误称为官方 MBTI 或 16Personalities 产品。
 - 示例引用段落见 [`references/prompt-patterns.md`](references/prompt-patterns.md) 末尾“最小引用示例”。
 
@@ -327,8 +344,8 @@ python3 tests/test_skill.py
 mbti-persona/
 ├── SKILL.md                          # 本文件：工作流、模式表、16 型索引、边界与引用
 ├── references/
-│   ├── type-prompts-zh.md            # 16 条中文去标签提示词（生成物，带 #istj 等锚点）
-│   ├── type_prompts_zh.json          # 同上结构化数据 + 维度模块 + 元数据
+│   ├── type-prompts-zh.md            # 16 条中文去标签提示词（生成物，带来源标注与 #istj 等锚点）
+│   ├── type_prompts_zh.json          # 同上结构化数据 + 来源标注（meta.attribution、source_note）+ 维度模块
 │   ├── prompt-patterns.md            # T0–T8 模式、模板、证据、局限、决策树（#t0–#t8）
 │   ├── sources.md                    # S1–S13 来源、链接、核查与引用要求（#s1–#s13）
 │   ├── profiles_mbti_unlabeled_en.json  # MiT 去标签英文画像（BSD-3-Clause，原样复用）

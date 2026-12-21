@@ -55,7 +55,7 @@
 
 **方式 1：直接复制**
 
-打开 [`02_skill/mbti-persona/references/type-prompts-zh.md`](02_skill/mbti-persona/references/type-prompts-zh.md)，选择类型并复制 `text` 代码块（每条约 650–700 字符，正文不出现四字母代码或 “MBTI”，自带行为边界）：
+打开 [`02_skill/mbti-persona/references/type-prompts-zh.md`](02_skill/mbti-persona/references/type-prompts-zh.md)，选择类型并复制 `text` 代码块（每条约 650–700 字符，正文不出现四字母代码或 “MBTI”，自带行为边界；文件头与每个类型条目均附**来源标注**：中文提示词为本仓库原创撰写，设计依据 `[S1][S4][S5][S7]`，并非论文原文或 MiT 翻译）：
 
 [ISTJ](02_skill/mbti-persona/references/type-prompts-zh.md#istj) · [ISFJ](02_skill/mbti-persona/references/type-prompts-zh.md#isfj) · [INFJ](02_skill/mbti-persona/references/type-prompts-zh.md#infj) · [INTJ](02_skill/mbti-persona/references/type-prompts-zh.md#intj) · [ISTP](02_skill/mbti-persona/references/type-prompts-zh.md#istp) · [ISFP](02_skill/mbti-persona/references/type-prompts-zh.md#isfp) · [INFP](02_skill/mbti-persona/references/type-prompts-zh.md#infp) · [INTP](02_skill/mbti-persona/references/type-prompts-zh.md#intp) · [ESTP](02_skill/mbti-persona/references/type-prompts-zh.md#estp) · [ESFP](02_skill/mbti-persona/references/type-prompts-zh.md#esfp) · [ENFP](02_skill/mbti-persona/references/type-prompts-zh.md#enfp) · [ENTP](02_skill/mbti-persona/references/type-prompts-zh.md#entp) · [ESTJ](02_skill/mbti-persona/references/type-prompts-zh.md#estj) · [ESFJ](02_skill/mbti-persona/references/type-prompts-zh.md#esfj) · [ENFJ](02_skill/mbti-persona/references/type-prompts-zh.md#enfj) · [ENTJ](02_skill/mbti-persona/references/type-prompts-zh.md#entj)
 
@@ -136,6 +136,20 @@ python3 02_skill/mbti-persona/tests/test_skill.py
 3. **诱导强度不是越大越好。** PIF 报告部分高抵抗模型在 100% 极端强度下出现相反方向反弹 `[S7]`；自评问卷又对提示措辞与选项顺序敏感 `[S9]`，所以必须按 T7 重复、对照并检查任务质量。
 
 ## 来源论文与引用
+
+### 第二部分来源标注（原创撰写 / 原文复用 / 文献综合）
+
+第二部分**不是单篇文章的搬运**，按资产分为三类来源；同样的分层标注也写在 [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md#9-来源论文与引用) 第 9.1 节、[`type-prompts-zh.md`](02_skill/mbti-persona/references/type-prompts-zh.md) 文件头与各类型条目、[`type_prompts_zh.json`](02_skill/mbti-persona/references/type_prompts_zh.json)（`meta.attribution` / `source_note`）、[`02_skill/README.md`](02_skill/README.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)：
+
+| 资产 | 来源类型 | 具体来源 | 许可 / 引用要求 |
+|---|---|---|---|
+| 16 条中文提示词（`type-prompts-zh.md`、`type_prompts_zh.json`） | **本仓库原创撰写**；四维行为模块 + 类型专属侧重 + 过度倾向提醒 + 行为边界 | MBTI_Repository Contributors (2026)；设计依据 `[S1]` MiT 去标签详细画像、`[S4]` Guo et al. 2025（详细描述优于裸标签）、`[S5]` PALETTE 2026（明确行为指令 + 不提及类型）、`[S7]` PIF 2026（诱导强度警示）；行为边界依据 `[S5][S10][S11]`；**不是**论文原文，也不是 MiT 英文画像的翻译 | MIT；再发布请保留来源标注并引用对应论文 |
+| 16 型英文画像（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`）与 `MiT_LICENSE.txt` | **原文逐字节复用**（本仓库唯一直接复用的外部文本） | Besta et al. (2025), *Psychologically Enhanced AI Agents*（MiT）`[S1]`；上游 `spcl/MBTI-in-Thoughts` 的 `priming/` 文件与 `LICENSE`，仅重命名 | BSD-3-Clause，© 2025 ETH Zurich；须保留许可全文与版权声明，并引用 `[S1]` 完整作者列表 |
+| T0–T8 模式、模板与 `prompt-patterns.md` | **多篇文献综合 + 原创改写** | `[S1]`–`[S12]`；每条模式内标注对应 `[S#]`；T1 结构仿 PALETTE Appendix B.1 `[S5]`；T6 为 PIF `[S7]` 启发的单轮简化版，不是复现 | MIT（文档）；论文仅引用，不再分发 |
+| 行为边界、工作流、`build_prompt.py`、`build_type_prompts.py`、`summarize_runs.py`、72 题题库与测试 | **原创工程实现 / 数据** | MBTI_Repository Contributors (2026)；方法与边界依据 `[S1][S4][S5][S7][S9][S10][S11]` | MIT |
+| `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
+
+### 论文题录与许可
 
 完整题录、链接、核查记录与每条结论的适用边界见 [`02_skill/mbti-persona/references/sources.md`](02_skill/mbti-persona/references/sources.md)。核心来源包括：
 

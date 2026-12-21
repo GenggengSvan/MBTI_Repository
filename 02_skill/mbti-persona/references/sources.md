@@ -2,6 +2,8 @@
 
 本文件列出 `mbti-persona` skill 中提示词模式、模板与注意事项所依据的论文、代码仓库与许可信息。每条来源标注了它在 [`prompt-patterns.md`](prompt-patterns.md) 中支撑的内容，以及使用时需要注意的边界。
 
+> **来源分层提示**：本 skill 中唯一直接复用外部原文的是 MiT 的 16 型英文画像与 `MiT_LICENSE.txt`（`[S1]`，BSD-3-Clause，与上游逐字节一致）；`type-prompts-zh.md` 的 16 条中文提示词为本仓库**原创撰写**（MIT；设计依据 `[S1][S4][S5][S7]`，不是论文原文或 MiT 翻译）；`prompt-patterns.md` 的 T0–T8 为**多篇文献综合 + 原创改写**。完整分层表见 [`../SKILL.md`](../SKILL.md#9-来源论文与引用) 第 9.1 节；逐项标注见 [`type-prompts-zh.md`](type-prompts-zh.md) 与 [`type_prompts_zh.json`](type_prompts_zh.json) 的 `meta.attribution`。`[S13]` 仅作延伸阅读，不作为任何提示词模板依据。
+
 > 核查日期：2026-12-20。元数据通过 ACL Anthology、arXiv、AAAI、KCI 与 MiT 官方仓库交叉核对。
 > 说明：这里的“支撑”指该文献报告了相关方法、实验或限制；不代表其结论对所有模型、任务与语言都成立。提示词效果高度依赖模型版本、语言、解码参数与评测方式。
 

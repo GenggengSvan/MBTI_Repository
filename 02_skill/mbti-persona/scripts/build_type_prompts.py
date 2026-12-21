@@ -145,6 +145,64 @@ GUARDRAILS = [
     "若任务本身需要与上述倾向不同的做法（例如必须给出严谨数据或紧急安全建议），以任务要求为先，并简要说明取舍。",
 ]
 
+# Provenance metadata is written into type_prompts_zh.json and the Markdown header so
+# readers can tell what is original composition, what is a literature synthesis, and
+# what is reused verbatim from MiT.
+ATTRIBUTION = {
+    "prompt_text": "Original Chinese composition by MBTI_Repository Contributors (2026), licensed MIT. Not verbatim text from any paper, and not a translation of the MiT English profiles.",
+    "design_basis": [
+        {
+            "key": "S1",
+            "citation": "Besta et al. (2025), Psychologically Enhanced AI Agents (MiT / MBTI-in-Thoughts), arXiv:2509.04343",
+            "url": "https://arxiv.org/abs/2509.04343",
+            "role": "de-labeled detailed profile idea; also the source of the verbatim English profile JSON files reused elsewhere in this skill",
+        },
+        {
+            "key": "S4",
+            "citation": "Guo et al. (2025), Personality-Guided Code Generation Using Large Language Models, ACL 2025",
+            "url": "https://aclanthology.org/2025.acl-long.54/",
+            "role": "detailed behavioral description outperforms bare type labels",
+        },
+        {
+            "key": "S5",
+            "citation": "Hwang et al. (2026), PALETTE, EACL 2026",
+            "url": "https://aclanthology.org/2026.eacl-long.153/",
+            "role": "explicit behavioral directive plus do-not-mention-type boundary",
+        },
+        {
+            "key": "S7",
+            "citation": "Wu et al. (2026), Chameleons and Guardians (PIF), Findings of ACL 2026",
+            "url": "https://aclanthology.org/2026.findings-acl.205/",
+            "role": "caution about induction strength and over-use rebound",
+        },
+    ],
+    "behavioral_guardrails": {
+        "text": "Original engineering specification by MBTI_Repository Contributors (2026); not copied from any paper.",
+        "basis": ["S5", "S10", "S11"],
+    },
+    "direct_reuse": [
+        {
+            "files": [
+                "profiles_mbti_labeled_en.json",
+                "profiles_mbti_unlabeled_en.json",
+                "MiT_LICENSE.txt",
+            ],
+            "upstream": "https://github.com/spcl/MBTI-in-Thoughts",
+            "citation": "Besta et al. (2025), Psychologically Enhanced AI Agents, arXiv:2509.04343 [S1]",
+            "license": "BSD-3-Clause, (c) 2025 ETH Zurich",
+            "note": "Byte-identical to the upstream priming/ files and LICENSE, renamed only; see MiT_LICENSE.txt and THIRD_PARTY_NOTICES.md.",
+        }
+    ],
+    "excluded": [
+        {
+            "key": "S13",
+            "citation": "Huang, BlossomPsy, arXiv:2607.06149",
+            "note": "extension reading only; not a basis for any prompt template in this skill",
+        }
+    ],
+    "full_sources": "sources.md",
+}
+
 
 def build_prompt(code: str) -> str:
     name, tagline, focus, caution = TYPES[code]
@@ -180,6 +238,13 @@ def main() -> None:
             "caution": caution,
             "prompt": build_prompt(code),
             "profile_en_key": code,
+            "source_note": (
+                "Original Chinese prompt (MIT, MBTI_Repository Contributors 2026); "
+                "design basis [S1][S4][S5][S7]; not a paper excerpt and not a translation "
+                f"of the MiT profile. The English MiT profile under key {code} is reused "
+                "verbatim in profiles_mbti_labeled_en.json / profiles_mbti_unlabeled_en.json "
+                "(BSD-3-Clause, [S1])."
+            ),
         }
     doc = {
         "meta": {
@@ -194,6 +259,7 @@ def main() -> None:
                 "Hwang et al. (2026), PALETTE, EACL 2026, arXiv:2502.11789",
                 "Wu et al. (2026), Chameleons and Guardians (PIF), Findings of ACL 2026",
             ],
+            "attribution": ATTRIBUTION,
             "note": "MBTI-style role-play prompts are behavior-steering tools, not measurements of model's intrinsic personality; see references/sources.md.",
         },
         "dimensions": DIM_SENTENCES,
@@ -216,6 +282,25 @@ def main() -> None:
         "- 画像要点参考 MiT 的 16 型英文画像（Besta et al., 2025；BSD-3-Clause，见 [`MiT_LICENSE.txt`](MiT_LICENSE.txt) 与仓库根目录 [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md)），并结合 Guo et al. (2025) “详细描述优于只给类型标签”、Hwang et al. (2026) “明确行为指令 + 不提及人格标签”、Wu et al. (2026) 对诱导强度的提醒。完整引用见 [`sources.md`](sources.md)。\n"
         "- 这些提示词是**行为倾向引导**，不保证模型内部人格改变，也不保证每次输出都符合预期；请用第一部分题库或你自己的小测进行前后测与长对话稳定性检查。\n"
     )
+    md.append("**来源标注（请随提示词一并保留）**\n")
+    md.append("| 内容 | 来源类型 | 具体来源 | 许可 |")
+    md.append("|---|---|---|---|")
+    md.append(
+        "| 本文件 16 条中文提示词正文（四维模块、类型侧重、过度倾向提醒、行为边界） | **原创撰写** | MBTI_Repository Contributors (2026)；行为边界结合 [S5](sources.md#s5)、[S10](sources.md#s10)、[S11](sources.md#s11) 撰写；不是任何论文的提示词原文，也不是 MiT 英文画像的逐字翻译 | MIT，见仓库根目录 [`LICENSE`](../../../LICENSE) |"
+    )
+    md.append(
+        "| 提示词设计依据 | **文献综合** | [S1](sources.md#s1) Besta et al. (2025, MiT) 去标签详细画像；[S4](sources.md#s4) Guo et al. (2025, ACL) 详细描述优于裸标签；[S5](sources.md#s5) Hwang et al. (2026, EACL, PALETTE) 明确行为指令 + 不提及类型；[S7](sources.md#s7) Wu et al. (2026, Findings of ACL, PIF) 诱导强度警示 | 仅引用，不再分发论文内容 |"
+    )
+    md.append(
+        "| 英文 16 型画像 JSON | **原文逐字节复用** | Besta et al. (2025, MiT) `priming/` 两个文件（[S1](sources.md#s1)）；见 `profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json` | BSD-3-Clause，© 2025 ETH Zurich；见 [`MiT_LICENSE.txt`](MiT_LICENSE.txt) 与 [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md) |"
+    )
+    md.append(
+        "| `[S13]` BlossomPsy | 延伸阅读 | 不作为本文件提示词模板依据 | 仅引用 |"
+    )
+    md.append("")
+    md.append(
+        "> 完整题录、链接与核查记录见 [`sources.md`](sources.md)；MiT 引用要求见 [`THIRD_PARTY_NOTICES.md`](../../../THIRD_PARTY_NOTICES.md)。使用、修改或再发布本文件提示词时，请保留本来源标注与 `sources.md` 中的对应引用。\n"
+    )
     md.append("**快速选择建议**\n")
     md.append(
         "- 单轮快速风格调整：可直接用 [`../SKILL.md`](../SKILL.md) 中的 T1 明确行为指令；需要更稳的人设时使用下面的完整提示词。\n"
@@ -235,11 +320,17 @@ def main() -> None:
         md.append(f"<a id=\"{code.lower()}\"></a>\n")
         md.append(f"## {code} {name}\n")
         md.append(f"**一句话**：{tagline}\n")
+        md.append(
+            "**来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 "
+            "[S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，"
+            "不是论文原文，也不是 MiT 英文画像的逐字翻译；"
+            f"英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`{code}`。\n"
+        )
         md.append(f"**行为模块**：`{code[0]}` {DIM_SENTENCES['EI'][code[0]].split('；')[0]}；`{code[1]}` {DIM_SENTENCES['SN'][code[1]].split('；')[0]}；`{code[2]}` {DIM_SENTENCES['TF'][code[2]].split('；')[0]}；`{code[3]}` {DIM_SENTENCES['JP'][code[3]].split('；')[0]}。\n")
         md.append("```text")
         md.append(build_prompt(code))
         md.append("```\n")
-        md.append(f"**搭配建议**：完整画像优先；若要处理高抵抗模型或长对话漂移，参见 [`prompt-patterns.md`](prompt-patterns.md) 的 T6–T8。英文原版画像键名：`{code}`。\n")
+        md.append("**搭配建议**：完整画像优先；若要处理高抵抗模型或长对话漂移，参见 [`prompt-patterns.md`](prompt-patterns.md) 的 T6–T8。\n")
         md.append("---\n")
     (REF / "type-prompts-zh.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
     print(f"Wrote {len(ORDER)} prompts to {REF / 'type-prompts-zh.md'} and {REF / 'type_prompts_zh.json'}")

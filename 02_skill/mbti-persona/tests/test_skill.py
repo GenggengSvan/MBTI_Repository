@@ -163,6 +163,45 @@ class TestTypePrompts(unittest.TestCase):
         for needle in ("Besta et al. (2025)", "2509.04343", "Guo et al. (2025)", "Hwang et al. (2026)", "Wu et al. (2026)"):
             self.assertIn(needle, sources)
 
+    def test_source_attribution_in_json_and_markdown(self):
+        meta = self.doc["meta"]
+        attribution = meta["attribution"]
+        self.assertIn("Original Chinese composition", attribution["prompt_text"])
+        self.assertIn("Not verbatim", attribution["prompt_text"])
+        self.assertIn("not a translation", attribution["prompt_text"])
+        basis_keys = [item["key"] for item in attribution["design_basis"]]
+        self.assertEqual(basis_keys, ["S1", "S4", "S5", "S7"])
+        self.assertEqual(attribution["behavioral_guardrails"]["basis"], ["S5", "S10", "S11"])
+        self.assertEqual(attribution["direct_reuse"][0]["license"], "BSD-3-Clause, (c) 2025 ETH Zurich")
+        self.assertIn("profiles_mbti_unlabeled_en.json", attribution["direct_reuse"][0]["files"])
+        self.assertEqual(attribution["excluded"][0]["key"], "S13")
+        self.assertEqual(attribution["full_sources"], "sources.md")
+        for code in TYPE_CODES:
+            note = self.types[code]["source_note"]
+            for needle in ("Original Chinese prompt", "MIT", "[S1][S4][S5][S7]", "not a translation", code):
+                self.assertIn(needle, note, (code, needle))
+        # Markdown header table distinguishes original writing, literature synthesis, and verbatim reuse.
+        for needle in (
+            "**来源标注（请随提示词一并保留）**",
+            "**原创撰写**",
+            "**文献综合**",
+            "**原文逐字节复用**",
+            "不是任何论文的提示词原文，也不是 MiT 英文画像的逐字翻译",
+            "BSD-3-Clause，© 2025 ETH Zurich",
+            "`[S13]` BlossomPsy",
+        ):
+            self.assertIn(needle, self.md)
+        source_lines = self.md.count(
+            "**来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 "
+        )
+        self.assertEqual(source_lines, 16)
+        for code in TYPE_CODES:
+            self.assertIn(
+                f"英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`{code}`。",
+                self.md,
+                code,
+            )
+
 
 class TestBuilder(unittest.TestCase):
     @classmethod
@@ -421,6 +460,27 @@ class TestDocsAndPackage(unittest.TestCase):
         for code in TYPE_CODES:
             self.assertIn(f"(type-prompts-zh.md#{code.lower()})", zh_md)
             self.assertIn(f"references/type-prompts-zh.md#{code.lower()}", self.skill)
+
+    def test_source_attribution_marked_across_docs(self):
+        self.assertIn("### 9.1 来源分层标注", self.skill)
+        for needle in ("**原文逐字节复用**", "**本仓库原创撰写**", "**多篇文献综合 + 原创改写**", "不是**论文原文，也不是 MiT 英文画像的翻译"):
+            self.assertIn(needle, self.skill)
+        skill_readme = (REPO_ROOT / "02_skill" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("## 4. 来源标注与内容依据", skill_readme)
+        for needle in ("**本仓库原创撰写**", "**原文逐字节复用**", "**多篇文献综合 + 原创改写**", "meta.attribution"):
+            self.assertIn(needle, skill_readme)
+        root_readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("### 第二部分来源标注（原创撰写 / 原文复用 / 文献综合）", root_readme)
+        for needle in ("**本仓库原创撰写**", "**原文逐字节复用**", "**多篇文献综合 + 原创改写**"):
+            self.assertIn(needle, root_readme)
+        notice = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        self.assertIn("### 1.1 第二部分提示词来源分层速览", notice)
+        self.assertIn("**原文逐字节复用**", notice)
+        self.assertIn("**本仓库原创撰写**", notice)
+        self.assertIn("来源标注约定", self.patterns_doc)
+        self.assertIn("来源分层提示", self.sources_doc)
+        for doc in (skill_readme, root_readme, notice, self.patterns_doc, self.sources_doc):
+            self.assertIn("type-prompts-zh.md", doc)
 
     def test_relative_links_and_anchors_resolve(self):
         self.assertGreaterEqual(len(self.md_files), 7)
