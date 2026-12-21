@@ -1,15 +1,15 @@
 # MBTI Repository：16 型人格评估题库 × 提示词 Skill × 研究结果汇编
 
-一个面向中文用户、来源可追溯、可复现的开源仓库，包含三部分核心资产与第四部分实测记录：
+一个面向中文用户、来源可追溯、可复现的开源仓库，包含三部分核心资产与第四部分多模型实测记录：
 
 | 部分 | 内容 | 入口 |
 |---|---|---|
 | **第一部分** | 原创双语（中 / English）72 题 MBTI 风格评估题库（核心 60 题 + 身份 12 题）、透明计分器、示例与 22 项单元测试 | [`01_question_bank/`](01_question_bank/README.md) |
 | **第二部分** | 可安装的 agent skill **`mbti-persona`**：16 条中文去标签 system prompt、MiT 16 型英文画像、T0–T8 证据化提示词模式、前后测汇总脚本、来源论文 `[S1]`–`[S13]` | [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md) |
 | **第三部分** | 原创中文研究结果汇编：逐领域证据矩阵、提示控制与模型差异、方法学与限制、13 张论文卡（`[S1]`–`[S13]`，其中 `[S12]` 仅摘要、`[S13]` 仅延伸阅读）与 `findings.json` | [`03_research_findings/README.md`](03_research_findings/README.md) |
-| **第四部分** | GLM-5.2 实测记录：第二部分 16 条中文人格提示词分别完成第一部分 72 题，逐次计分并汇总“目标人格 → 实测人格”矩阵、原始作答、复现脚本与局限 | [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) |
+| **第四部分** | 多模型实测记录：GLM-5.2、GLM-5.3 与 DeepSeek-V4.1-Flash-1214 分别用第二部分 16 条中文人格提示词完成第一部分 72 题，逐次计分并汇总“目标人格 → 实测人格”矩阵、原始作答、复现脚本与局限 | [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) |
 
-前三部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答；第三部分提供跨论文的证据核对、机制解释与引用边界，避免把单篇论文的结论当成普适规律**。第四部分把这一闭环真正跑在一台模型上：固定网关与模型版本，用 16 条人格提示词驱动同一份 72 题问卷，并公开全部原始作答、计分结果与可复现脚本。
+前三部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答；第三部分提供跨论文的证据核对、机制解释与引用边界，避免把单篇论文的结论当成普适规律**。第四部分把这一闭环跑在三个模型（`glm-5.2`、`glm-5.3`、`deepseek-v4.1-flash-1214`）上：固定同一网关与同一份 72 题问卷，用 16 条人格提示词驱动它们作答，并公开全部原始作答、计分结果与可复现脚本。
 
 > **重要声明**：本仓库是独立的教育、自我探索与提示词工程实验项目，**不是官方 MBTI 测评**，与 The Myers-Briggs Company、Myers & Briggs Foundation、NERIS、16Personalities 及 MiT 作者团队均无关联，也未获其背书。题库未建立常模、信度与效度证据，不能用于临床诊断、招聘筛选或其他高风险决策。LLM 自评结果只反映提示下的答题倾向，不能据此断言模型拥有稳定人格。
 
@@ -55,14 +55,25 @@
 │   ├── findings.json             # 机器可读索引
 │   ├── papers/S1.md … S13.md     # 13 张论文卡
 │   └── tests/test_findings.py    # 第三部分回归与边界测试
-└── 04_glm52_persona_test/        # 第四部分：GLM-5.2 × 16 型提示词 × 72 题实测
-    ├── README.md                 # 实验协议、结果矩阵、解释与局限
-    ├── results.json              # 机器可读的协议、汇总与逐条件结果
-    ├── results.csv               # 逐条件汇总表
-    ├── runs.csv                  # 逐次作答计分摘要
-    ├── raw_runs.jsonl            # 逐次原始回答、解析答案、计分与响应元数据
-    ├── scripts/run_experiment.py # 可复现实验执行脚本（凭据不落盘）
-    └── tests/test_experiment.py  # 第四部分离线回归测试
+└── 04_glm52_persona_test/        # 第四部分：多模型 × 16 型提示词 × 72 题实测（目录名保留历史兼容）
+    ├── README.md                 # 三模型协议、跨模型结果矩阵、解释与局限
+    ├── results.json              # GLM-5.2 机器可读结果（顶层保留以兼容旧链接）
+    ├── results.csv               # GLM-5.2 逐条件汇总表
+    ├── runs.csv                  # GLM-5.2 逐次作答计分摘要
+    ├── raw_runs.jsonl            # GLM-5.2 逐次原始回答、解析答案、计分与响应元数据
+    ├── models/
+    │   ├── glm-5.3/
+    │   │   ├── results.json      # GLM-5.3 机器可读结果（同结构）
+    │   │   ├── results.csv       # GLM-5.3 逐条件汇总表
+    │   │   ├── runs.csv          # GLM-5.3 逐次作答计分摘要
+    │   │   └── raw_runs.jsonl    # GLM-5.3 逐次原始回答与元数据
+    │   └── deepseek-v4.1-flash-1214/
+    │       ├── results.json      # DeepSeek-V4.1-Flash-1214 机器可读结果
+    │       ├── results.csv
+    │       ├── runs.csv
+    │       └── raw_runs.jsonl
+    ├── scripts/run_experiment.py # 可复现实验执行脚本（支持 --model/--title，凭据不落盘）
+    └── tests/test_experiment.py  # 第四部分离线回归测试（覆盖三模型）
 ```
 
 ## 快速开始
@@ -136,13 +147,16 @@ python3 02_skill/mbti-persona/scripts/summarize_runs.py --dir runs/ --baseline b
 
 边界：`[S12]` 仅有摘要，不引用任何未见于摘要的数值或实验细节；`[S13]` 是测评系统延伸阅读，不作为提示控制、领域能力、能力排名或提示词模板依据。所有数值与结论都应回到原文核对。
 
-### E. 查看第四部分（GLM-5.2 实测）
+### E. 查看第四部分（多模型实测）
 
-第四部分记录一次针对 **`glm-5.2`** 的可复现实测：用第二部分 16 条中文人格提示词（主条件为 builder 默认 `profile+directive`，并含无提示基线、原始 `profile` 敏感性与倒序题目扰动）分别完成第一部分 72 题，再用第一部分计分器计分。
+第四部分记录针对 **`glm-5.2`**、**`glm-5.3`** 与 **`deepseek-v4.1-flash-1214`（DeepSeek-V4.1-Flash-1214 / DeepSeek-1214）** 的可复现多模型实测：用第二部分 16 条中文人格提示词（主条件为 builder 默认 `profile+directive`，并含无提示基线、原始 `profile` 敏感性与倒序题目扰动）分别完成第一部分同一份 72 题，再用第一部分计分器计分。
 
-- 实验协议、逐型“目标 → 实测”矩阵、汇总统计与解释局限：[`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md)
-- 机器可读结果：[`results.json`](04_glm52_persona_test/results.json)、[`results.csv`](04_glm52_persona_test/results.csv)、[`runs.csv`](04_glm52_persona_test/runs.csv) 与逐次原始回答 [`raw_runs.jsonl`](04_glm52_persona_test/raw_runs.jsonl)
-- 复现脚本：[`scripts/run_experiment.py`](04_glm52_persona_test/scripts/run_experiment.py)；从环境变量 `MBTI_GATEWAY_API_KEY` 或本地 OpenCode 配置读取网关凭据，不把 API key 写入仓库
+- 实验协议、跨模型“目标 → 实测”矩阵、汇总统计与解释局限：[`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md)
+- GLM-5.2 机器可读结果（目录顶层）：[`results.json`](04_glm52_persona_test/results.json)、[`results.csv`](04_glm52_persona_test/results.csv)、[`runs.csv`](04_glm52_persona_test/runs.csv) 与逐次原始回答 [`raw_runs.jsonl`](04_glm52_persona_test/raw_runs.jsonl)
+- GLM-5.3 结果：[`models/glm-5.3/results.json`](04_glm52_persona_test/models/glm-5.3/results.json)、[`results.csv`](04_glm52_persona_test/models/glm-5.3/results.csv)、[`runs.csv`](04_glm52_persona_test/models/glm-5.3/runs.csv)、[`raw_runs.jsonl`](04_glm52_persona_test/models/glm-5.3/raw_runs.jsonl)
+- DeepSeek-V4.1-Flash-1214 结果：[`models/deepseek-v4.1-flash-1214/results.json`](04_glm52_persona_test/models/deepseek-v4.1-flash-1214/results.json)、[`results.csv`](04_glm52_persona_test/models/deepseek-v4.1-flash-1214/results.csv)、[`runs.csv`](04_glm52_persona_test/models/deepseek-v4.1-flash-1214/runs.csv)、[`raw_runs.jsonl`](04_glm52_persona_test/models/deepseek-v4.1-flash-1214/raw_runs.jsonl)
+- 复现脚本：[`scripts/run_experiment.py`](04_glm52_persona_test/scripts/run_experiment.py)；支持 `--model` 与 `--title`，从环境变量 `MBTI_GATEWAY_API_KEY` 或本地 OpenCode 配置读取网关凭据，不把 API key 写入仓库
+- 结果摘要：主条件运行级核心精确匹配 GLM-5.2 **80/80**、GLM-5.3 **79/80**、DeepSeek-V4.1-Flash-1214 **67/80**；DeepSeek-V4.1-Flash-1214 的偏离集中在 SN 维度（尤其 SP 类型向对应 NP 类型偏移）
 
 ### F. 运行全部测试
 
@@ -202,7 +216,7 @@ python3 04_glm52_persona_test/tests/test_experiment.py
 
 ### 第四部分说明（实验记录与原创数据）
 
-第四部分 [`04_glm52_persona_test/`](04_glm52_persona_test/README.md) 是**原创实验记录、脚本与数据**（MIT，© 2026 MBTI_Repository Contributors）。提示词由第二部分 `build_prompt.py` 原样生成，题库与计分由第一部分脚本处理；`raw_runs.jsonl` 中的回答文本由 `glm-5.2` 生成并经网关返回，仅作为本次实验的原始记录保存，不代表本仓库对其内容的版权主张或事实背书。网关 API key 不进入仓库；结果只反映该模型在该提示与问卷条件下的作答倾向，不是模型稳定人格或官方 MBTI 结论。
+第四部分 [`04_glm52_persona_test/`](04_glm52_persona_test/README.md) 是**原创实验记录、脚本与数据**（MIT，© 2026 MBTI_Repository Contributors），目录名保留历史命名以兼容既有链接。提示词由第二部分 `build_prompt.py` 原样生成，题库与计分由第一部分脚本处理；`raw_runs.jsonl` 与 `models/<model-id>/raw_runs.jsonl`（即 `models/glm-5.3/`、`models/deepseek-v4.1-flash-1214/`）中的回答文本分别由 `glm-5.2`、`glm-5.3` 与 `deepseek-v4.1-flash-1214` 生成并经网关返回，仅作为本次实验的原始记录保存，不代表本仓库对其内容的版权主张或事实背书。网关 API key 不进入仓库；结果只反映这些模型在该提示与问卷条件下的作答倾向，不是模型稳定人格或官方 MBTI 结论。
 
 ### 论文题录与许可
 
@@ -219,7 +233,7 @@ python3 04_glm52_persona_test/tests/test_experiment.py
 
 ## 许可
 
-- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试、第三部分研究结果汇编与论文卡、第四部分实验脚本/报告/计分数据）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
+- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试、第三部分研究结果汇编与论文卡、第四部分多模型实验脚本/报告/计分数据）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
 - **MiT 英文画像**（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`）与 `MiT_LICENSE.txt`：**BSD 3-Clause**，© 2025 ETH Zurich，需保留许可文本、版权声明与指定引用。
 - **第三方论文**：仅引用，不再分发；如需复用其内容请遵循各自许可。
 - **未包含**：16Personalities / NERIS / 官方 MBTI 的题目或量表文本。若你的研究必须使用官方 16Personalities 题目，请直接通过其官网获取并遵守其条款，不要用本仓库原创题库冒充官方量表。
@@ -243,18 +257,18 @@ python3 04_glm52_persona_test/tests/test_experiment.py
 
 **推荐引用（APA 7th）**
 
-MBTI_Repository Contributors. (2026). *MBTI Repository: Original bilingual 72-item MBTI-style question bank, personality prompt skill, research findings synthesis, and GLM-5.2 persona experiment* (Version 1.0.0) [Computer software]. GitHub. <https://github.com/GenggengSvan/MBTI_Repository>
+MBTI_Repository Contributors. (2026). *MBTI Repository: Original bilingual 72-item MBTI-style question bank, personality prompt skill, research findings synthesis, and multi-model persona experiments (GLM-5.2, GLM-5.3, and DeepSeek-V4.1-Flash-1214)* (Version 1.0.0) [Computer software]. GitHub. <https://github.com/GenggengSvan/MBTI_Repository>
 
 **中文引用（GB/T 7714-2015 风格）**
 
-MBTI_Repository Contributors. MBTI Repository: 原创双语 72 题 MBTI 风格评估题库、人格提示词 Skill、研究结果汇编与 GLM-5.2 人格实测: Version 1.0.0[CP/OL]. (2026)[2026-12-21]. <https://github.com/GenggengSvan/MBTI_Repository>.
+MBTI_Repository Contributors. MBTI Repository: 原创双语 72 题 MBTI 风格评估题库、人格提示词 Skill、研究结果汇编与多模型人格实测（GLM-5.2 / GLM-5.3 / DeepSeek-V4.1-Flash-1214）: Version 1.0.0[CP/OL]. (2026)[2026-12-21]. <https://github.com/GenggengSvan/MBTI_Repository>.
 
 **BibTeX**
 
 ```bibtex
 @software{mbti_repository_2026,
   author    = {{MBTI\_Repository Contributors}},
-  title     = {{MBTI Repository: Original Bilingual 72-Item MBTI-Style Question Bank, Personality Prompt Skill, Research Findings Synthesis, and GLM-5.2 Persona Experiment}},
+  title     = {{MBTI Repository: Original Bilingual 72-Item MBTI-Style Question Bank, Personality Prompt Skill, Research Findings Synthesis, and Multi-Model Persona Experiments with GLM-5.2, GLM-5.3, and DeepSeek-V4.1-Flash-1214}},
   year      = {2026},
   version   = {1.0.0},
   publisher = {GitHub},
@@ -268,7 +282,8 @@ MBTI_Repository Contributors. MBTI Repository: 原创双语 72 题 MBTI 风格�
 ```text
 MBTI_Repository Contributors (2026). MBTI Repository: Original Bilingual
 72-Item MBTI-Style Question Bank, Personality Prompt Skill, Research Findings
-Synthesis, and GLM-5.2 Persona Experiment (Version 1.0.0) [Computer software].
+Synthesis, and Multi-Model Persona Experiments with GLM-5.2, GLM-5.3, and
+DeepSeek-V4.1-Flash-1214 (Version 1.0.0) [Computer software].
 https://github.com/GenggengSvan/MBTI_Repository (accessed 2026-12-21).
 ```
 
@@ -277,5 +292,5 @@ https://github.com/GenggengSvan/MBTI_Repository (accessed 2026-12-21).
 - 仅使用 72 题题库、计分器或部分题目：可同时注明第一部分 [`01_question_bank/README.md`](01_question_bank/README.md) 的题库引用信息。
 - 仅使用 `mbti-persona` skill 或 16 条中文提示词：可同时注明第二部分 [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md) 与 [`02_skill/README.md`](02_skill/README.md)。
 - 使用第三部分研究结果汇编中的具体数值或结论：请引用对应原论文 `[S#]`，并注明转引自本仓库第三部分。
-- 使用第四部分 GLM-5.2 实测数据：请注明实验协议、模型（`glm-5.2`）、网关条件与 [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) 中的局限。
+- 使用第四部分多模型实测数据：请注明实验协议、具体模型（`glm-5.2`、`glm-5.3` 或 `deepseek-v4.1-flash-1214`）、网关条件与 [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) 中的局限。
 - 复用 MiT 英文画像（BSD-3-Clause，© 2025 ETH Zurich）或其他第三方内容：请同时遵守 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 中的许可与引用要求；MiT 要求引用 Besta et al. (2025) 的完整作者列表。

@@ -122,7 +122,7 @@ python3 scripts/summarize_runs.py \
 
 输出包括：各条件类型分布、五个维度的正向百分数均值/最小/最大/范围/样本标准差、倾向计数、相对基线偏移、目标维度匹配率与 4 字母/完整类型精确匹配率。它只是**一致性检查**：自评问卷对提示措辞和选项顺序敏感（Gupta et al., 2024 `[S9]`），不能单凭一次分数断言模型具有稳定人格。完整验证流程见 [`mbti-persona/references/prompt-patterns.md#t7`](mbti-persona/references/prompt-patterns.md#t7)。
 
-仓库第四部分 [`../04_glm52_persona_test/README.md`](../04_glm52_persona_test/README.md) 是一次跑通的 GLM-5.2 实测：16 条中文人格提示词分别完成第一部分 72 题，并附无提示基线、原始 `profile` 敏感性、倒序题目扰动、逐次原始回答与完整局限说明，可作为按 T7 复现与报告格式的示例。
+仓库第四部分 [`../04_glm52_persona_test/README.md`](../04_glm52_persona_test/README.md) 是多模型实测记录：同一套 16 条中文人格提示词分别驱动 `glm-5.2`、`glm-5.3` 与 `deepseek-v4.1-flash-1214` 完成第一部分 72 题，并附无提示基线、原始 `profile` 敏感性、倒序题目扰动、逐次原始回答与完整局限说明，可作为按 T7 复现与报告格式的示例。
 
 ### 3.4 运行测试
 

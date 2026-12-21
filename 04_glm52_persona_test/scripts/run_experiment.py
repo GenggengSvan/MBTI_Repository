@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the GLM-5.2 x mbti-persona x 72-item question-bank experiment.
+"""Run the Part 4 model x mbti-persona x 72-item question-bank experiment.
 
 This script is the reproducible runner for Part 4. It loads the 16 Chinese
 persona prompts from Part 2, builds the 72-item questionnaire from Part 1,
@@ -690,6 +690,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         help=f"OpenAI-compatible base URL (default: {DEFAULT_BASE_URL})")
     parser.add_argument("--gateway-config", help="local OpenCode JSONC config containing gateway provider")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="requested model id (default: glm-5.2)")
+    parser.add_argument("--title", help="results.json meta.title (default: known display title or derived from --model)")
     parser.add_argument("--main-pattern", default="profile+directive", help="main Part 2 prompt pattern")
     parser.add_argument("--main-repeats", type=int, default=5, help="repeats per main condition")
     parser.add_argument("--sensitivity-pattern", default="profile", help="secondary Part 2 prompt pattern (empty to skip)")
@@ -848,9 +849,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     }
     response_models = sorted({str(r.get("response_model")) for r in ok_records if r.get("response_model")})
     total_attempts = sum(int(r.get("attempts") or 0) for r in ok_records)
+    default_titles = {
+        "glm-5.2": "GLM-5.2 × mbti-persona 16 型人格提示词 × 72 题自评实验",
+        "glm-5.3": "GLM-5.3 × mbti-persona 16 型人格提示词 × 72 题自评实验",
+        "deepseek-v4.1-flash-1214": "DeepSeek-V4.1-Flash-1214 × mbti-persona 16 型人格提示词 × 72 题自评实验",
+    }
+    title = args.title or default_titles.get(
+        args.model, f"{args.model} × mbti-persona 16 型人格提示词 × 72 题自评实验"
+    )
     docs = {
         "meta": {
-            "title": "GLM-5.2 × mbti-persona 16 型人格提示词 × 72 题自评实验",
+            "title": title,
             "schema_version": "1.0.0",
             "license": "MIT",
             "generated_at": utc_now(),
