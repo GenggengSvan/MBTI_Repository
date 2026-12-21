@@ -366,10 +366,11 @@ mbti-persona/
 
 相关目录：
 
-- 仓库根 [`README.md`](../../README.md)：三部分总览与快速开始；
+- 仓库根 [`README.md`](../../README.md)：三部分核心资产与第四部分实测记录总览；
 - [`02_skill/README.md`](../README.md)：安装为 skill 的方法与目录说明；
 - [`01_question_bank/`](../../01_question_bank/)：第一部分原创题库、计分器与示例；
-- [`03_research_findings/`](../../03_research_findings/README.md)：第三部分研究结果汇编（领域矩阵、提示控制矩阵、方法学限制、13 张论文卡与 `findings.json`）。
+- [`03_research_findings/`](../../03_research_findings/README.md)：第三部分研究结果汇编（领域矩阵、提示控制矩阵、方法学限制、13 张论文卡与 `findings.json`）；
+- [`04_glm52_persona_test/`](../../04_glm52_persona_test/README.md)：第四部分 GLM-5.2 实测记录（使用本 skill 的 16 条中文提示词完成第一部分 72 题；它是实验记录，不改变本 skill 的提示词正文与来源边界）。
 
 ---
 

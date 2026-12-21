@@ -1,14 +1,15 @@
 # MBTI Repository：16 型人格评估题库 × 提示词 Skill × 研究结果汇编
 
-一个面向中文用户、来源可追溯、可复现的开源仓库，包含三部分：
+一个面向中文用户、来源可追溯、可复现的开源仓库，包含三部分核心资产与第四部分实测记录：
 
 | 部分 | 内容 | 入口 |
 |---|---|---|
 | **第一部分** | 原创双语（中 / English）72 题 MBTI 风格评估题库（核心 60 题 + 身份 12 题）、透明计分器、示例与 22 项单元测试 | [`01_question_bank/`](01_question_bank/README.md) |
 | **第二部分** | 可安装的 agent skill **`mbti-persona`**：16 条中文去标签 system prompt、MiT 16 型英文画像、T0–T8 证据化提示词模式、前后测汇总脚本、来源论文 `[S1]`–`[S13]` | [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md) |
 | **第三部分** | 原创中文研究结果汇编：逐领域证据矩阵、提示控制与模型差异、方法学与限制、13 张论文卡（`[S1]`–`[S13]`，其中 `[S12]` 仅摘要、`[S13]` 仅延伸阅读）与 `findings.json` | [`03_research_findings/README.md`](03_research_findings/README.md) |
+| **第四部分** | GLM-5.2 实测记录：第二部分 16 条中文人格提示词分别完成第一部分 72 题，逐次计分并汇总“目标人格 → 实测人格”矩阵、原始作答、复现脚本与局限 | [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) |
 
-三部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答；第三部分提供跨论文的证据核对、机制解释与引用边界，避免把单篇论文的结论当成普适规律**。
+前三部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答；第三部分提供跨论文的证据核对、机制解释与引用边界，避免把单篇论文的结论当成普适规律**。第四部分把这一闭环真正跑在一台模型上：固定网关与模型版本，用 16 条人格提示词驱动同一份 72 题问卷，并公开全部原始作答、计分结果与可复现脚本。
 
 > **重要声明**：本仓库是独立的教育、自我探索与提示词工程实验项目，**不是官方 MBTI 测评**，与 The Myers-Briggs Company、Myers & Briggs Foundation、NERIS、16Personalities 及 MiT 作者团队均无关联，也未获其背书。题库未建立常模、信度与效度证据，不能用于临床诊断、招聘筛选或其他高风险决策。LLM 自评结果只反映提示下的答题倾向，不能据此断言模型拥有稳定人格。
 
@@ -46,14 +47,22 @@
 │       │   ├── build_type_prompts.py  # 生成 16 条中文提示词
 │       │   └── summarize_runs.py      # 前后测多轮汇总（T7）
 │       └── tests/test_skill.py
-└── 03_research_findings/         # 第三部分：原创中文研究结果汇编
-    ├── README.md                 # 总览、证据分级、速查表与文档导航
-    ├── personality-by-domain.md  # 逐领域证据矩阵
-    ├── prompt-control-and-model-differences.md  # 提示控制与模型差异
-    ├── methodology-and-limitations.md           # 证据审计、指标解释与引用边界
-    ├── findings.json             # 机器可读索引
-    ├── papers/S1.md … S13.md     # 13 张论文卡
-    └── tests/test_findings.py    # 第三部分回归与边界测试
+├── 03_research_findings/         # 第三部分：原创中文研究结果汇编
+│   ├── README.md                 # 总览、证据分级、速查表与文档导航
+│   ├── personality-by-domain.md  # 逐领域证据矩阵
+│   ├── prompt-control-and-model-differences.md  # 提示控制与模型差异
+│   ├── methodology-and-limitations.md           # 证据审计、指标解释与引用边界
+│   ├── findings.json             # 机器可读索引
+│   ├── papers/S1.md … S13.md     # 13 张论文卡
+│   └── tests/test_findings.py    # 第三部分回归与边界测试
+└── 04_glm52_persona_test/        # 第四部分：GLM-5.2 × 16 型提示词 × 72 题实测
+    ├── README.md                 # 实验协议、结果矩阵、解释与局限
+    ├── results.json              # 机器可读的协议、汇总与逐条件结果
+    ├── results.csv               # 逐条件汇总表
+    ├── runs.csv                  # 逐次作答计分摘要
+    ├── raw_runs.jsonl            # 逐次原始回答、解析答案、计分与响应元数据
+    ├── scripts/run_experiment.py # 可复现实验执行脚本（凭据不落盘）
+    └── tests/test_experiment.py  # 第四部分离线回归测试
 ```
 
 ## 快速开始
@@ -127,12 +136,21 @@ python3 02_skill/mbti-persona/scripts/summarize_runs.py --dir runs/ --baseline b
 
 边界：`[S12]` 仅有摘要，不引用任何未见于摘要的数值或实验细节；`[S13]` 是测评系统延伸阅读，不作为提示控制、领域能力、能力排名或提示词模板依据。所有数值与结论都应回到原文核对。
 
-### E. 运行全部测试
+### E. 查看第四部分（GLM-5.2 实测）
+
+第四部分记录一次针对 **`glm-5.2`** 的可复现实测：用第二部分 16 条中文人格提示词（主条件为 builder 默认 `profile+directive`，并含无提示基线、原始 `profile` 敏感性与倒序题目扰动）分别完成第一部分 72 题，再用第一部分计分器计分。
+
+- 实验协议、逐型“目标 → 实测”矩阵、汇总统计与解释局限：[`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md)
+- 机器可读结果：[`results.json`](04_glm52_persona_test/results.json)、[`results.csv`](04_glm52_persona_test/results.csv)、[`runs.csv`](04_glm52_persona_test/runs.csv) 与逐次原始回答 [`raw_runs.jsonl`](04_glm52_persona_test/raw_runs.jsonl)
+- 复现脚本：[`scripts/run_experiment.py`](04_glm52_persona_test/scripts/run_experiment.py)；从环境变量 `MBTI_GATEWAY_API_KEY` 或本地 OpenCode 配置读取网关凭据，不把 API key 写入仓库
+
+### F. 运行全部测试
 
 ```bash
 python3 01_question_bank/tests/test_score.py
 python3 02_skill/mbti-persona/tests/test_skill.py
 python3 03_research_findings/tests/test_findings.py
+python3 04_glm52_persona_test/tests/test_experiment.py
 ```
 
 ## 16 型人格倾向指挥提示词：有哪些模式？
@@ -182,6 +200,10 @@ python3 03_research_findings/tests/test_findings.py
 
 逐篇边界见 [`03_research_findings/README.md`](03_research_findings/README.md) 第 1 节与 [`methodology-and-limitations.md`](03_research_findings/methodology-and-limitations.md)。
 
+### 第四部分说明（实验记录与原创数据）
+
+第四部分 [`04_glm52_persona_test/`](04_glm52_persona_test/README.md) 是**原创实验记录、脚本与数据**（MIT，© 2026 MBTI_Repository Contributors）。提示词由第二部分 `build_prompt.py` 原样生成，题库与计分由第一部分脚本处理；`raw_runs.jsonl` 中的回答文本由 `glm-5.2` 生成并经网关返回，仅作为本次实验的原始记录保存，不代表本仓库对其内容的版权主张或事实背书。网关 API key 不进入仓库；结果只反映该模型在该提示与问卷条件下的作答倾向，不是模型稳定人格或官方 MBTI 结论。
+
 ### 论文题录与许可
 
 完整题录、链接、核查记录与每条结论的适用边界见 [`02_skill/mbti-persona/references/sources.md`](02_skill/mbti-persona/references/sources.md)。核心来源包括：
@@ -197,7 +219,7 @@ python3 03_research_findings/tests/test_findings.py
 
 ## 许可
 
-- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试、第三部分研究结果汇编与论文卡）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
+- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试、第三部分研究结果汇编与论文卡、第四部分实验脚本/报告/计分数据）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
 - **MiT 英文画像**（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`）与 `MiT_LICENSE.txt`：**BSD 3-Clause**，© 2025 ETH Zurich，需保留许可文本、版权声明与指定引用。
 - **第三方论文**：仅引用，不再分发；如需复用其内容请遵循各自许可。
 - **未包含**：16Personalities / NERIS / 官方 MBTI 的题目或量表文本。若你的研究必须使用官方 16Personalities 题目，请直接通过其官网获取并遵守其条款，不要用本仓库原创题库冒充官方量表。
