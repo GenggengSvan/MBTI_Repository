@@ -224,14 +224,7 @@ python3 04_glm52_persona_test/tests/test_experiment.py
 - **第三方论文**：仅引用，不再分发；如需复用其内容请遵循各自许可。
 - **未包含**：16Personalities / NERIS / 官方 MBTI 的题目或量表文本。若你的研究必须使用官方 16Personalities 题目，请直接通过其官网获取并遵守其条款，不要用本仓库原创题库冒充官方量表。
 
-引用本仓库：
-
-```text
-MBTI_Repository Contributors (2026). MBTI_Repository: Original Bilingual
-72-Item MBTI-Style Question Bank, Personality Prompt Skill, and Research
-Findings Synthesis (Version 1.0.0) [Computer software].
-https://github.com/GenggengSvan/MBTI_Repository
-```
+引用本仓库的推荐格式（APA、GB/T 7714、BibTeX 与纯文本）见文末 [引用本项目（Citation）](#cite)。
 
 ## 使用边界
 
@@ -240,4 +233,49 @@ https://github.com/GenggengSvan/MBTI_Repository
 - 人格诱导只用于表达风格与角色模拟，**不得**用于绕过安全策略、规避审核、欺骗或操纵；T6 不是越狱工具。
 - 使用 T5 少样本示例时，确保语料来源合法且获得授权，不粘贴未经同意的私聊记录或敏感个人信息。
 
-欢迎通过 Issue / PR 报告问题、补充新的模型复现结果或改进题库与提示模式；提交前请运行上述三组测试。
+欢迎通过 Issue / PR 报告问题、补充新的模型复现结果或改进题库与提示模式；提交前请运行上述四组测试。
+
+<a id="cite"></a>
+
+## 引用本项目（Citation）
+
+如果本项目对你的研究、教学或工程项目有帮助，请引用仓库本身。本仓库目前没有独立 DOI；如需指向特定版本，请补充对应的 Git commit hash（或发布标签）与访问日期，以便他人准确复现。
+
+**推荐引用（APA 7th）**
+
+MBTI_Repository Contributors. (2026). *MBTI Repository: Original bilingual 72-item MBTI-style question bank, personality prompt skill, research findings synthesis, and GLM-5.2 persona experiment* (Version 1.0.0) [Computer software]. GitHub. <https://github.com/GenggengSvan/MBTI_Repository>
+
+**中文引用（GB/T 7714-2015 风格）**
+
+MBTI_Repository Contributors. MBTI Repository: 原创双语 72 题 MBTI 风格评估题库、人格提示词 Skill、研究结果汇编与 GLM-5.2 人格实测: Version 1.0.0[CP/OL]. (2026)[2026-12-21]. <https://github.com/GenggengSvan/MBTI_Repository>.
+
+**BibTeX**
+
+```bibtex
+@software{mbti_repository_2026,
+  author    = {{MBTI\_Repository Contributors}},
+  title     = {{MBTI Repository: Original Bilingual 72-Item MBTI-Style Question Bank, Personality Prompt Skill, Research Findings Synthesis, and GLM-5.2 Persona Experiment}},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {GitHub},
+  url       = {https://github.com/GenggengSvan/MBTI_Repository},
+  note      = {MIT License; includes BSD-3-Clause MiT profiles}
+}
+```
+
+**纯文本**
+
+```text
+MBTI_Repository Contributors (2026). MBTI Repository: Original Bilingual
+72-Item MBTI-Style Question Bank, Personality Prompt Skill, Research Findings
+Synthesis, and GLM-5.2 Persona Experiment (Version 1.0.0) [Computer software].
+https://github.com/GenggengSvan/MBTI_Repository (accessed 2026-12-21).
+```
+
+**按资产补充引用**
+
+- 仅使用 72 题题库、计分器或部分题目：可同时注明第一部分 [`01_question_bank/README.md`](01_question_bank/README.md) 的题库引用信息。
+- 仅使用 `mbti-persona` skill 或 16 条中文提示词：可同时注明第二部分 [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md) 与 [`02_skill/README.md`](02_skill/README.md)。
+- 使用第三部分研究结果汇编中的具体数值或结论：请引用对应原论文 `[S#]`，并注明转引自本仓库第三部分。
+- 使用第四部分 GLM-5.2 实测数据：请注明实验协议、模型（`glm-5.2`）、网关条件与 [`04_glm52_persona_test/README.md`](04_glm52_persona_test/README.md) 中的局限。
+- 复用 MiT 英文画像（BSD-3-Clause，© 2025 ETH Zurich）或其他第三方内容：请同时遵守 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 中的许可与引用要求；MiT 要求引用 Besta et al. (2025) 的完整作者列表。
