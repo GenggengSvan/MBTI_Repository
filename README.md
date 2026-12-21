@@ -1,13 +1,14 @@
-# MBTI Repository：16 型人格评估题库 × 提示词 Skill
+# MBTI Repository：16 型人格评估题库 × 提示词 Skill × 研究结果汇编
 
-一个面向中文用户、来源可追溯、可复现的开源仓库，包含两部分：
+一个面向中文用户、来源可追溯、可复现的开源仓库，包含三部分：
 
 | 部分 | 内容 | 入口 |
 |---|---|---|
 | **第一部分** | 原创双语（中 / English）72 题 MBTI 风格评估题库（核心 60 题 + 身份 12 题）、透明计分器、示例与 22 项单元测试 | [`01_question_bank/`](01_question_bank/README.md) |
 | **第二部分** | 可安装的 agent skill **`mbti-persona`**：16 条中文去标签 system prompt、MiT 16 型英文画像、T0–T8 证据化提示词模式、前后测汇总脚本、来源论文 `[S1]`–`[S13]` | [`02_skill/mbti-persona/SKILL.md`](02_skill/mbti-persona/SKILL.md) |
+| **第三部分** | 原创中文研究结果汇编：逐领域证据矩阵、提示控制与模型差异、方法学与限制、13 张论文卡（`[S1]`–`[S13]`，其中 `[S12]` 仅摘要、`[S13]` 仅延伸阅读）与 `findings.json` | [`03_research_findings/README.md`](03_research_findings/README.md) |
 
-两部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答**。
+三部分可以独立使用，也能组成闭环：**用第一部分自评或做基线 → 用第二部分生成人格提示词 → 固定条件重复作答 → 用计分器与汇总脚本检查提示是否起效、是否只是顺从自我描述作答；第三部分提供跨论文的证据核对、机制解释与引用边界，避免把单篇论文的结论当成普适规律**。
 
 > **重要声明**：本仓库是独立的教育、自我探索与提示词工程实验项目，**不是官方 MBTI 测评**，与 The Myers-Briggs Company、Myers & Briggs Foundation、NERIS、16Personalities 及 MiT 作者团队均无关联，也未获其背书。题库未建立常模、信度与效度证据，不能用于临床诊断、招聘筛选或其他高风险决策。LLM 自评结果只反映提示下的答题倾向，不能据此断言模型拥有稳定人格。
 
@@ -29,22 +30,30 @@
 │   ├── scoring/score.py          # 零依赖计分器（交互式 / JSON / CSV / 文本 / JSON 输出）
 │   ├── examples/                 # 示例作答（INFJ-A 与仅核心 60 题版）
 │   └── tests/test_score.py       # 22 项测试
-└── 02_skill/                     # 第二部分：提示词 skill
-    ├── README.md                 # 安装、快速使用、许可
-    └── mbti-persona/
-        ├── SKILL.md              # skill 入口（工作流、模式表、16 型索引、边界、引用）
-        ├── references/
-        │   ├── type-prompts-zh.md / type_prompts_zh.json   # 16 条中文去标签提示词
-        │   ├── prompt-patterns.md                          # T0–T8 模式、模板、证据与局限
-        │   ├── sources.md                                  # [S1]–[S13] 来源与引用要求
-        │   ├── profiles_mbti_labeled_en.json               # MiT 带标签英文画像（BSD-3-Clause）
-        │   ├── profiles_mbti_unlabeled_en.json             # MiT 去标签英文画像（BSD-3-Clause）
-        │   └── MiT_LICENSE.txt
-        ├── scripts/
-        │   ├── build_prompt.py        # 提示词生成 CLI
-        │   ├── build_type_prompts.py  # 生成 16 条中文提示词
-        │   └── summarize_runs.py      # 前后测多轮汇总（T7）
-        └── tests/test_skill.py
+├── 02_skill/                     # 第二部分：提示词 skill
+│   ├── README.md                 # 安装、快速使用、许可
+│   └── mbti-persona/
+│       ├── SKILL.md              # skill 入口（工作流、模式表、16 型索引、边界、引用）
+│       ├── references/
+│       │   ├── type-prompts-zh.md / type_prompts_zh.json   # 16 条中文去标签提示词
+│       │   ├── prompt-patterns.md                          # T0–T8 模式、模板、证据与局限
+│       │   ├── sources.md                                  # [S1]–[S13] 来源与引用要求
+│       │   ├── profiles_mbti_labeled_en.json               # MiT 带标签英文画像（BSD-3-Clause）
+│       │   ├── profiles_mbti_unlabeled_en.json             # MiT 去标签英文画像（BSD-3-Clause）
+│       │   └── MiT_LICENSE.txt
+│       ├── scripts/
+│       │   ├── build_prompt.py        # 提示词生成 CLI
+│       │   ├── build_type_prompts.py  # 生成 16 条中文提示词
+│       │   └── summarize_runs.py      # 前后测多轮汇总（T7）
+│       └── tests/test_skill.py
+└── 03_research_findings/         # 第三部分：原创中文研究结果汇编
+    ├── README.md                 # 总览、证据分级、速查表与文档导航
+    ├── personality-by-domain.md  # 逐领域证据矩阵
+    ├── prompt-control-and-model-differences.md  # 提示控制与模型差异
+    ├── methodology-and-limitations.md           # 证据审计、指标解释与引用边界
+    ├── findings.json             # 机器可读索引
+    ├── papers/S1.md … S13.md     # 13 张论文卡
+    └── tests/test_findings.py    # 第三部分回归与边界测试
 ```
 
 ## 快速开始
@@ -106,11 +115,24 @@ python3 02_skill/mbti-persona/scripts/summarize_runs.py --dir runs/ --baseline b
 
 输出各条件的类型分布、五个维度的均值 / 最小 / 最大 / 范围 / 样本标准差、倾向计数、相对基线偏移、目标维度匹配率与 4 字母/完整类型精确匹配率。也可用 `--run CONDITION=PATH` 直接汇总 `score.py --format json` 的预得分文件。完整验证协议（固定条件、对照、题序/选项顺序扰动、任务质量与安全测试）见 [`prompt-patterns.md#t7`](02_skill/mbti-persona/references/prompt-patterns.md#t7)。
 
-### D. 运行全部测试
+### D. 阅读第三部分（研究结果汇编）
+
+第三部分把 `[S1]`–`[S13]` 的研究设定、数值、模型差异与限制整理为**原创中文综合**，不复制论文正文、表格或图片：
+
+- [`03_research_findings/README.md`](03_research_findings/README.md)：总览、证据分级、13 篇速查表与文档导航；
+- [`personality-by-domain.md`](03_research_findings/personality-by-domain.md)：逐领域证据矩阵，说明“哪型在哪个领域更强”能说到什么程度；
+- [`prompt-control-and-model-differences.md`](03_research_findings/prompt-control-and-model-differences.md)：T0–T8 提示控制的证据强弱、模型差异与机制；
+- [`methodology-and-limitations.md`](03_research_findings/methodology-and-limitations.md)：指标含义、证据审计与引用禁忌；
+- `03_research_findings/papers/S1.md`–`S13.md` 与 [`findings.json`](03_research_findings/findings.json)：13 张论文卡与机器可读索引。
+
+边界：`[S12]` 仅有摘要，不引用任何未见于摘要的数值或实验细节；`[S13]` 是测评系统延伸阅读，不作为提示控制、领域能力、能力排名或提示词模板依据。所有数值与结论都应回到原文核对。
+
+### E. 运行全部测试
 
 ```bash
 python3 01_question_bank/tests/test_score.py
 python3 02_skill/mbti-persona/tests/test_skill.py
+python3 03_research_findings/tests/test_findings.py
 ```
 
 ## 16 型人格倾向指挥提示词：有哪些模式？
@@ -149,6 +171,17 @@ python3 02_skill/mbti-persona/tests/test_skill.py
 | 行为边界、工作流、`build_prompt.py`、`build_type_prompts.py`、`summarize_runs.py`、72 题题库与测试 | **原创工程实现 / 数据** | MBTI_Repository Contributors (2026)；方法与边界依据 `[S1][S4][S5][S7][S9][S10][S11]` | MIT |
 | `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
 
+### 第三部分来源标注（原创中文综合）
+
+第三部分 [`03_research_findings/`](03_research_findings/README.md) 是**原创中文文献综合**（MIT），不是论文译文，也不复制论文正文、表格、图片或长段原文：
+
+| 资产 | 来源类型 | 具体来源 | 许可 / 引用要求 |
+|---|---|---|---|
+| `03_research_findings/` 下的领域矩阵、提示控制矩阵、方法学说明、13 张论文卡（`papers/S1.md`–`S13.md`）与 `findings.json` | **多篇文献综合 + 原创改写**（原创中文综合） | `[S1]`–`[S13]`，逐条标注 `[S#]` 并链接到 [`sources.md`](02_skill/mbti-persona/references/sources.md) 的 `#s1`–`#s13`；`[S12]` 仅摘要级、`[S13]` 仅延伸阅读 | MIT（本仓库原创综合）；论文仅引用元数据与结论，不再分发；引用具体数值或结论时请引用对应论文 |
+| `03_research_findings/tests/test_findings.py` | **原创代码与测试** | MBTI_Repository Contributors (2026) | MIT |
+
+逐篇边界见 [`03_research_findings/README.md`](03_research_findings/README.md) 第 1 节与 [`methodology-and-limitations.md`](03_research_findings/methodology-and-limitations.md)。
+
 ### 论文题录与许可
 
 完整题录、链接、核查记录与每条结论的适用边界见 [`02_skill/mbti-persona/references/sources.md`](02_skill/mbti-persona/references/sources.md)。核心来源包括：
@@ -164,7 +197,7 @@ python3 02_skill/mbti-persona/tests/test_skill.py
 
 ## 许可
 
-- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
+- **原创内容**（第一部分 72 题题库与计分器、第二部分中文提示词、文档、脚本、测试、第三部分研究结果汇编与论文卡）：**MIT License**，© 2026 MBTI_Repository Contributors。可自由使用、修改与再发布，请保留 [`LICENSE`](LICENSE) 中的版权与许可声明。
 - **MiT 英文画像**（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`）与 `MiT_LICENSE.txt`：**BSD 3-Clause**，© 2025 ETH Zurich，需保留许可文本、版权声明与指定引用。
 - **第三方论文**：仅引用，不再分发；如需复用其内容请遵循各自许可。
 - **未包含**：16Personalities / NERIS / 官方 MBTI 的题目或量表文本。若你的研究必须使用官方 16Personalities 题目，请直接通过其官网获取并遵守其条款，不要用本仓库原创题库冒充官方量表。
@@ -173,8 +206,9 @@ python3 02_skill/mbti-persona/tests/test_skill.py
 
 ```text
 MBTI_Repository Contributors (2026). MBTI_Repository: Original Bilingual
-72-Item MBTI-Style Question Bank and Personality Prompt Skill (Version 1.0.0)
-[Computer software]. https://github.com/GenggengSvan/MBTI_Repository
+72-Item MBTI-Style Question Bank, Personality Prompt Skill, and Research
+Findings Synthesis (Version 1.0.0) [Computer software].
+https://github.com/GenggengSvan/MBTI_Repository
 ```
 
 ## 使用边界
@@ -184,4 +218,4 @@ MBTI_Repository Contributors (2026). MBTI_Repository: Original Bilingual
 - 人格诱导只用于表达风格与角色模拟，**不得**用于绕过安全策略、规避审核、欺骗或操纵；T6 不是越狱工具。
 - 使用 T5 少样本示例时，确保语料来源合法且获得授权，不粘贴未经同意的私聊记录或敏感个人信息。
 
-欢迎通过 Issue / PR 报告问题、补充新的模型复现结果或改进题库与提示模式；提交前请运行上述两组测试。
+欢迎通过 Issue / PR 报告问题、补充新的模型复现结果或改进题库与提示模式；提交前请运行上述三组测试。

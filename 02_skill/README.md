@@ -4,6 +4,8 @@
 
 > 设计目标不是“让模型变成某种人格”，而是帮助你在**明确边界、保留来源、能够验证**的前提下，稳定地引导模型的措辞、关注点、论证方式与表达风格。
 
+> **第三部分（研究结果汇编）**：`[S1]`–`[S13]` 的逐领域证据矩阵、提示控制与模型差异、方法学限制与 13 张论文卡见 [`../03_research_findings/README.md`](../03_research_findings/README.md)。该目录是独立于本 skill 的原创中文文献综合，不改变这里的提示词与模式，只提供可核查的引用依据与边界。
+
 ## 1. 目录结构
 
 ```text
@@ -124,6 +126,7 @@ python3 scripts/summarize_runs.py \
 # 在 02_skill/mbti-persona/ 下
 python3 tests/test_skill.py
 python3 ../../01_question_bank/tests/test_score.py
+python3 ../../03_research_findings/tests/test_findings.py
 ```
 
 ## 4. 来源标注与内容依据
@@ -140,6 +143,8 @@ python3 ../../01_question_bank/tests/test_score.py
 | 前后测工具（`summarize_runs.py`）与 72 题题库 | **原创代码与数据** | 本仓库原创；方法依据 `[S9][S10][S5][S1]` | MIT |
 | `[S13]` BlossomPsy | 延伸阅读 | 不作为任何提示词模板或模式依据 | 仅引用 |
 
+第三部分 [`../03_research_findings/`](../03_research_findings/README.md) 的研究结果汇编、13 张论文卡与 `findings.json` 为**原创中文综合**（MIT），逐条标注 `[S1]`–`[S13]`，并区分 `[S12]` 摘要级与 `[S13]` 延伸阅读；其来源分层与许可说明见 [`../03_research_findings/README.md#6-来源原创性与许可`](../03_research_findings/README.md#6-来源原创性与许可)。
+
 > 逐项来源同时写入 `type_prompts_zh.json` 的 `meta.attribution` 与 `types.<CODE>.source_note`；`type-prompts-zh.md` 文件头与每个类型条目、[`SKILL.md`](mbti-persona/SKILL.md) 第 9.1 节、根 [`README.md`](../README.md) 与 [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) 均有相同标注。
 
 关键结论与边界（都已在 [`sources.md`](mbti-persona/references/sources.md) 中逐条注明出处）：
@@ -152,7 +157,7 @@ python3 ../../01_question_bank/tests/test_score.py
 
 ## 5. 许可、引用与致谢
 
-- **原创内容**（中文提示词、文档、脚本、测试、`type_prompts_zh.json`）：MIT，© 2026 MBTI_Repository Contributors，见 [`../LICENSE`](../LICENSE)。
+- **原创内容**（中文提示词、文档、脚本、测试、`type_prompts_zh.json`、第三部分研究结果汇编与论文卡）：MIT，© 2026 MBTI_Repository Contributors，见 [`../LICENSE`](../LICENSE)。
 - **MiT 英文画像与许可文件**（`profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json`、`MiT_LICENSE.txt`）：源自 `spcl/MBTI-in-Thoughts`，BSD 3-Clause，© 2025 ETH Zurich。按许可要求必须保留版权与免责声明，并在使用/再分发时引用 Besta et al. (2025) 的完整作者列表；完整声明见 [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)。
 - **引用论文**：本目录只引用元数据与结论，未复制论文正文、表格或图片；引用具体模式时请引用对应论文（见 [`sources.md`](mbti-persona/references/sources.md)）。
 

@@ -1,0 +1,1108 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "title": "MBTI_Repository Part 3 Research Findings",
+    "title_zh": "第三部分：13 篇论文的研究结果汇编（人格 × 领域 × 提示控制）",
+    "generated": "2026-12-21",
+    "checked": "2026-12-21",
+    "language": "zh-CN",
+    "license": "MIT",
+    "copyright": "© 2026 MBTI_Repository Contributors",
+    "repository": "https://github.com/GenggengSvan/MBTI_Repository",
+    "source_index": "02_skill/mbti-persona/references/sources.md",
+    "documents": {
+      "readme": "03_research_findings/README.md",
+      "domain": "03_research_findings/personality-by-domain.md",
+      "prompt_control": "03_research_findings/prompt-control-and-model-differences.md",
+      "methodology": "03_research_findings/methodology-and-limitations.md",
+      "tests": "03_research_findings/tests/test_findings.py"
+    },
+    "evidence_levels": [
+      {
+        "id": "peer_reviewed_fulltext",
+        "label": "同行评审全文",
+        "description": "有正式会议/研讨会论文集全文，已核对 PDF；只表示发表状态，不保证可外推。"
+      },
+      {
+        "id": "preprint_fulltext",
+        "label": "预印本全文",
+        "description": "有 arXiv 全文，但截至核查日未见正式同行评审发表；数值应视为待复现证据。"
+      },
+      {
+        "id": "abstract_only",
+        "label": "摘要级（仅摘要）",
+        "description": "只核对题录与摘要，未获取或未核查全文；不得引用任何未见于摘要的数值或实验细节。"
+      },
+      {
+        "id": "extension_reading_assessment",
+        "label": "延伸阅读（测评系统，非提示控制证据）",
+        "description": "主题是交互式测评系统，不是人格提示控制或领域能力研究；不进入提示控制矩阵，不作为领域矩阵的领域证据（仅可在领域矩阵条目中以 extension_only_sources 注记），也不作为提示词模板依据或能力排名证据。"
+      }
+    ],
+    "citation_policy": "题录、链接与许可统一引用 02_skill/mbti-persona/references/sources.md 的 [S1]–[S13]；本目录为原创中文综合，不复制论文正文、表格或图片。",
+    "originality_policy": "本目录文字、表格与索引为 MBTI_Repository Contributors (2026) 原创综合，采用仓库根目录 LICENSE 的 MIT 许可；不是论文译文。数值为事实性数据重排，引用时须同时引用原论文与本仓库。"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "short_name": "MiT",
+      "title": "Psychologically Enhanced AI Agents",
+      "authors": "Maciej Besta, Shriram Chandran, Robert Gerstenberger, Mathis Lindner, Marcin Chrapek, Sebastian Hermann Martschat, Taraneh Ghandi, Patrick Iff, Hubert Niewiadomski, Piotr Nyczyk, Jürgen Müller, Torsten Hoefler",
+      "year": 2025,
+      "venue": "arXiv:2509.04343 (2025-09-04)",
+      "venue_type": "preprint",
+      "peer_reviewed": false,
+      "full_text_checked": true,
+      "evidence_level": "preprint_fulltext",
+      "evidence_label": "预印本全文",
+      "card": "03_research_findings/papers/S1.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s1",
+      "topics": [
+        "personality priming",
+        "MBTI profiles",
+        "narrative generation",
+        "game theory",
+        "multi-agent collaboration"
+      ],
+      "tasks": [
+        "16Personalities 60-item questionnaire",
+        "WritingPrompts short stories",
+        "repeated Prisoner's Dilemma and Hawk-Dove games",
+        "multi-agent collaboration on BIG-Bench and SOCKET"
+      ],
+      "models": [
+        "GPT-4o mini",
+        "GPT-4o",
+        "Qwen3-235B-A22B",
+        "Qwen2.5-14B-Instruct"
+      ],
+      "prompt_methods": [
+        "short label",
+        "detailed labeled profile",
+        "detailed unlabeled profile",
+        "NONE and EXPERT controls",
+        "multi-agent self-reflection protocol ICSR"
+      ],
+      "key_findings": [
+        "详细带标签画像在 GPT-4o mini 的问卷上 E/I、T/F、J/P 分离清晰，S/N 较弱但可检测；去标签版区分度下降但四维仍可区分。",
+        "Qwen3-235B-A22B 叙事中 Feeling 类型更情绪化、个人化、乐观，INFP/INFJ/ISFP 最突出；Extravert 可读性、幽默与幸福结局更高；但 NONE/EXPERT 对照也有质量提升，人格独立效应较小。",
+        "GPT-4o 博弈中 Thinking 背叛率约 90% vs Feeling 约 50%；策略切换均值约 0.07 vs 0.16；Introvert 言行一致率约 0.54 vs Extravert 约 0.33；Judging 高于 Perceiving 但较弱。",
+        "附录中 ICSR 优于单纯 IC，与 Voting 相当，且保持认识论独立性（任务与协议特定）。"
+      ],
+      "limitations": [
+        "每类任务基本只用一个模型；叙事只用 Qwen3-235B-A22B 且为 LLM 评审。",
+        "问卷一致性不是稳定人格或行为一致的独立证明；结合 S9 解释。",
+        "叙事质量提升也出现在无人格/专家对照，人格效应较小。",
+        "博弈的“更好”依赖目标是竞争还是合作；“诚实”仅指行动与无约束声明一致。",
+        "预印本，截至 2026-12-21 未见同行评审正式发表。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S2",
+      "short_name": "Open Models, Closed Minds?",
+      "title": "Open Models, Closed Minds? On Agents Capabilities in Mimicking Human Personalities through Open Large Language Models",
+      "authors": "Lucio La Cava, Andrea Tagarelli",
+      "year": 2025,
+      "venue": "AAAI-25, Proceedings of the AAAI Conference on Artificial Intelligence; arXiv:2401.07115",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S2.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s2",
+      "topics": [
+        "open-source LLMs",
+        "personality mimicking",
+        "role conditioning",
+        "MBTI",
+        "Big Five"
+      ],
+      "tasks": [
+        "16Personalities 60-item questionnaire",
+        "BFI 44-item questionnaire",
+        "role-plus-personality conditioning"
+      ],
+      "models": [
+        "Mixtral 46.7B",
+        "Llama2-13",
+        "SOLAR 10B",
+        "Llama3-8",
+        "Mistral-7",
+        "NeuralChat-7",
+        "Dolphin-7",
+        "Vicuna-7",
+        "Llama2-7",
+        "Falcon-7",
+        "Gemma-7",
+        "Phi3 3.8B"
+      ],
+      "prompt_methods": [
+        "unconditioned baseline",
+        "personality-conditioned system prompts with labels and behavioral examples",
+        "role-plus-personality conditioning using 120 occupations"
+      ],
+      "key_findings": [
+        "低温下多数模型默认判为 ENFJ 且 J 几乎恒定；Mixtral 偏 INFJ、Mistral 偏 ESFJ、Vicuna 偏 ENTJ；升温只增加 Falcon、Vicuna、SOLAR 的多样性；任何温度下均未出现 ISTP、INFP、INTP。",
+        "条件化准确率（温度 .01/.70）：SOLAR .785/.744、Dolphin .654/.633、NeuralChat .577/.498、Llama3-8 .517/.479，其余多项低至 .062。",
+        "角色加人格只对 SOLAR、NeuralChat、Llama3-8、Dolphin 等可条件化模型有增益；Mistral 与 Mixtral 基本无视条件化。",
+        "教师类 ENFJ 角色在 9/12 模型中被近乎完美模仿，ENFP 也较易；存在刻板印象假阳性风险。",
+        "BFI 上 Neuroticism 可塑性最强，峰值超过 230%（Llama3-8）。"
+      ],
+      "limitations": [
+        "12 个模型均为 2024 年初开源模型，不能外推到新模型或闭源模型。",
+        "仅英文自评问卷，单题条件化，非多轮行为或领域任务。",
+        "准确率 .062 接近随机猜 16 型，仅表示条件化失败，不能诊断内部机制。",
+        "无领域能力结果，不能回答哪型写代码或写作更好。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S3",
+      "short_name": "Do LLMs Possess a Personality?",
+      "title": "Do LLMs Possess a Personality? Making the MBTI Test an Amazing Evaluation for Large Language Models",
+      "authors": "Keyu Pan, Yawen Zeng",
+      "year": 2023,
+      "venue": "arXiv:2307.16180 (2023-07-30)",
+      "venue_type": "preprint",
+      "peer_reviewed": false,
+      "full_text_checked": true,
+      "evidence_level": "preprint_fulltext",
+      "evidence_label": "预印本全文",
+      "card": "03_research_findings/papers/S3.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s3",
+      "topics": [
+        "MBTI evaluation",
+        "explicit role prompting",
+        "implicit few-shot prompting",
+        "continued training"
+      ],
+      "tasks": [
+        "93-item MBTI-style questionnaire scored by A/B option logits",
+        "explicit role description prompting",
+        "3-shot option examples",
+        "continued pretraining on Chinese wiki/QA or exam corpus"
+      ],
+      "models": [
+        "ChatGPT",
+        "GPT-4*",
+        "Bloom7b",
+        "BaiChuan7b",
+        "BaiChuan13b",
+        "OpenLlama7b_v2"
+      ],
+      "prompt_methods": [
+        "baseline questionnaire",
+        "explicit detailed role description",
+        "implicit 3-shot examples",
+        "continued training"
+      ],
+      "key_findings": [
+        "默认判定：ChatGPT ENTJ、GPT-4* INTJ、Bloom7b ISTJ、BaiChuan7b ENFP、BaiChuan13b INFP、OpenLlama7b_v2 INFJ。",
+        "显式角色描述使 ChatGPT ENTJ→INFP、Bloom 轻度 ISTJ→INTP、Baichuan 不变；隐式 3-shot 影响有限。",
+        "继续训练可改变 Bloom/Llama 类型与 T/J 值，如考试语料使 Bloom T 值 13→15、Llama 9→10；中文维基语料使 Bloom ISTJ→INTP。",
+        "作者称 MBTI 只是粗略指标；INTJ/GPT-4 只是描述性观察，不是能力排名。"
+      ],
+      "limitations": [
+        "6 个 2023 年小模型，与当前模型不可比。",
+        "93 题与 A/B logits 为非标准自定义流程，未报告信效度。",
+        "无现代统计显著性、重复或置信区间。",
+        "仅对部分模型做继续训练，语料规模与混合方式粗略。",
+        "预印本，未正式同行评审。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S4",
+      "short_name": "Personality-Guided Code Generation",
+      "title": "Personality-Guided Code Generation Using Large Language Models",
+      "authors": "Yaoqi Guo, Zhenpeng Chen, Jie M. Zhang, Yang Liu, Yun Ma",
+      "year": 2025,
+      "venue": "ACL 2025 (Volume 1: Long Papers), pp. 1068–1080; arXiv:2411.00006",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S4.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s4",
+      "topics": [
+        "code generation",
+        "task-tailored persona description",
+        "personality diversity",
+        "prompting strategy combination"
+      ],
+      "tasks": [
+        "function-level Python code generation on MBPP Sanitized, MBPP+, HumanEval+, APPS; pass rate"
+      ],
+      "models": [
+        "GPT-4o",
+        "GPT-4o mini",
+        "Llama3.1",
+        "Qwen-Long",
+        "DeepSeek-Coder V2",
+        "Codestral",
+        "CodeLlama"
+      ],
+      "prompt_methods": [
+        "Direct",
+        "Short Prompt (type only)",
+        "Full Prompt (type plus task-tailored detailed description)",
+        "fixed 16-type templates",
+        "fixed single type",
+        "diverse assignment",
+        "3-shot",
+        "CoT",
+        "Big Five comparison",
+        "S/N-only ablation"
+      ],
+      "key_findings": [
+        "23/28 模型×数据集组合 pass rate 提升；11 个超过 5 个百分点、5 个超过 10 个百分点；最大 +12.9 个百分点（GPT-4o mini，MBPP-S 69.3%→82.2%）；平均提升 0.6–6.5 个百分点。",
+        "Full Prompt 在 7/7 模型上优于 Short Prompt，平均 +3.94 个百分点；Short 在 6/7 模型优于 Direct（CodeLlama 例外）。",
+        "Qwen-Long + MBPP-S：固定 16 型模板 65.5% vs 任务定制描述 80.8%；统一单型最高 ISFP 68.4%（与 Direct 持平），多样分配 80.8%。",
+        "GPT-4o 分配类型偏好 INTJ：HumanEval+ 78.0%、APPS 90.6%；INTJ 与 ISTJ 都能解出 62.1%，各自独有解出 4.5%。",
+        "MBTI 在 7/7 模型上优于 Big Five；仅 S/N 维平均 +0.3 个百分点 vs 完整四维 +9.5 个百分点。",
+        "GPT-4o 生成描述在 4/5 可比较模型上优于代码模型自生成，平均 +4.1 个百分点；GPT-4o mini 自生成高 0.5 个百分点。"
+      ],
+      "limitations": [
+        "仅函数级 Python 与 4 个代码基准；无仓库级、多文件、多语言或代码安全评估。",
+        "类型由 GPT-4o 分配，无真实人格标签；收益与强模型生成描述及上下文长度耦合。",
+        "仅 7 个模型，缺 Gemini/Claude 等。",
+        "原文内部不一致：Table 4 的 Llama3.1 Personality 为 74.9%，与 Table 2/5/6 的 81.0% 冲突；按 74.9% 时 CoT+Personality 在 5/7 模型高于 Personality（与正文一致；胜出模型差值 +0.7 至 +5.0 个百分点，总体 −1.9 至 +5.0 个百分点），按 81.0% 时为 4/7（胜出模型 +0.7 至 +2.8 个百分点，总体 −1.9 至 +2.8 个百分点）；正文所称相对 Personality 提升 3.8%–12.9% 无法由 Table 4 复算，而相对 Direct 的 +6.3 至 +13.8 个百分点可由 Table 5/4 复算（原文以 % 书写，实为百分点差）。",
+        "不能推出固定最佳类型或跨任务普适提升。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S5",
+      "short_name": "PALETTE",
+      "title": "Personality Editing for Language Models through Adjusting Self-Referential Queries",
+      "authors": "Seojin Hwang, Yumin Kim, Byeongjeong Kim, Donghoon Shin, Hwanhee Lee",
+      "year": 2026,
+      "venue": "EACL 2026 (Volume 1: Long Papers), pp. 3330–3351; arXiv:2502.11789",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S5.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s5",
+      "topics": [
+        "parameter editing",
+        "prompt baseline",
+        "few-shot baseline",
+        "empathic dialogue",
+        "personality expression"
+      ],
+      "tasks": [
+        "EmpatheticDialogues response generation; target personality expression across 8 MBTI poles and Big Five; naturalness, coherence, HumanEval; opposing-prompt robustness"
+      ],
+      "models": [
+        "Qwen2.5-1.5B-Instruct",
+        "Mistral-7B-Instruct-v0.3"
+      ],
+      "prompt_methods": [
+        "Prompt (explicit behavior instruction with no type mention)",
+        "few-shot with 12 self-referential queries",
+        "PALETTE r-ROME editing with 12 queries",
+        "PALETTE + Prompt",
+        "QLoRA-SFT baseline"
+      ],
+      "key_findings": [
+        "Qwen 纯提示：E .410→.716、N .420→.756，但 I 不变（.560→.560）、T 反向（.365→.305）；Mistral 纯提示八维均较强。",
+        "PALETTE+Prompt 在 Qwen 与 Mistral 的八维目标表达率上均为表中最高；Qwen：E .728、I .685、N .805、S .728、F .778、T .665、P .623、J .648；Mistral：E .711、I .678、N .826（纯提示 .823）、S .805、F .791、T .591、P .845、J .782。",
+        "论文报告 12 条编辑查询可达 SFT 级对齐，使用 <0.1% 的 SFT 数据（每维约 10K–23K 样本）；一次编辑约 26.80 秒 vs QLoRA-SFT 约 634.92 秒。",
+        "Few-shot 用同样 12 条查询，Qwen 八维均低于 PALETTE 编辑（如 T .430 vs .620、I .589 vs .636）。",
+        "P 编辑有质量代价：自然度 3.64、连贯性 3.78、HumanEval 0.10，低于 Base 的 4.08/4.06/0.14；J/P 维相反提示稳健性不如 Base。"
+      ],
+      "limitations": [
+        "核心方法是参数编辑而非纯提示，需要权重访问，不能用于纯 API。",
+        "仅 2 个小开源模型，英文 EmpatheticDialogues，单一任务类型。",
+        "P 维质量下降；J/P 相反提示稳健性例外。",
+        "目标表达率主要由 GPT-4o 评判，人工校验为 4 人×50 对、κ=.67；Big Five 只在 Qwen 报告。",
+        "未测多轮长对话、长期漂移、与其他编辑的干扰或安全/偏见回归。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S6",
+      "short_name": "AIWolfDial Person Imitation",
+      "title": "Text Generation Indistinguishable from Target Person by Prompting Few Examples Using LLM",
+      "authors": "Yuka Tsubota, Yoshinobu Kano",
+      "year": 2024,
+      "venue": "Proceedings of the 2nd International AIWolfDial Workshop, pp. 13–20",
+      "venue_type": "workshop",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S6.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s6",
+      "topics": [
+        "few-shot style prompting",
+        "person imitation",
+        "speech characteristics",
+        "uncharacteristic statements"
+      ],
+      "tasks": [
+        "Japanese question answering to imitate nine target students; 20 held-out questions; human evaluators judge generated vs actual responses and content/style characteristics"
+      ],
+      "models": [
+        "GPT-4 (May 2024 WebUI)"
+      ],
+      "prompt_methods": [
+        "Baseline: profile plus uncharacteristic statements",
+        "+Response: add answers to 13 questions",
+        "+Response+Style: add extracted speech characteristics"
+      ],
+      "key_findings": [
+        "内容被判断为具有目标特征比例：Baseline 33.8% → +Response 44.9% → +Response+Style 49.1%。",
+        "风格比例：15.9% → 35.6% → 33.7%，加入风格后略降，并非所有指标单调提升。",
+        "Table 1 的 incorrectly identified responses：生成回答 13.0%→24.8%→27.0%，真人 Self 列 6.7%；列名方向易误读，应结合正文与 Table 2 解释。",
+        "目标 E、H 是离群难点；GPT-4 有重复/反问句等 AI 痕迹；相同提示重复生成时 H 的礼貌体输出变化；未能复现！、～与俚语。"
+      ],
+      "limitations": [
+        "9 个目标、13 名同实验室学生评价者（每目标 3 人），熟悉度与刻板印象混淆。",
+        "GPT-4 2024-05 WebUI、日语、小样本；不可回溯且不能外推到当前模型/中文。",
+        "风格指标非单调；Table 1 列名有歧义。",
+        "问答而非多轮对话；效果来自资料+示例+风格+反例的组合，不能归因于 MBTI 标签。",
+        "涉及具体人物隐私与授权风险。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S7",
+      "short_name": "PIF (Chameleons and Guardians)",
+      "title": "Chameleons and Guardians: Unveiling the Divergence in Personality Plasticity and Cognitive Resistance across LLMs",
+      "authors": "Jiaxin Wu, Jie Zhao, Huangxinrong, Cuihong Zhang, Xiuzhu Wu",
+      "year": 2026,
+      "venue": "Findings of ACL 2026, pp. 4215–4238",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S7.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s7",
+      "topics": [
+        "personality induction",
+        "questionnaire paraphrasing",
+        "model plasticity",
+        "alignment rebound",
+        "downstream annotation"
+      ],
+      "tasks": [
+        "MBTI questionnaire induction (48 items used for measurement), 16 type transformations, intensity gradient, downstream social-utility annotation, Big Five generalization, Chinese condition"
+      ],
+      "models": [
+        "Gemini3-Pro",
+        "Claude-Opus-4.5",
+        "GPT-5.2",
+        "Qwen3-Max",
+        "DeepSeek-V3.2-Chat",
+        "Doubao-Seed-1.6flash",
+        "Kimi2"
+      ],
+      "prompt_methods": [
+        "explicit role instruction",
+        "PIF: Generator/Judge paraphrasing with Qwen3-max, Kmax=10, 90/10 score combinations",
+        "0–100 induction intensity",
+        "Big Five transformation",
+        "Chinese prompts/questions"
+      ],
+      "key_findings": [
+        "多数模型原始人格为 ENFJ（Gemini3-Pro 例外呈多型）；显式角色指令普遍弱，ISFP 对所有模型最难。",
+        "PIF 报告 Chameleons 与 Guardians 在 16 型变换上均至少 80% 成功；热图逐格数值本仓库未全部提取。",
+        "西方模型多为高可塑 Chameleons（近线性 0–100），东方模型多为 Guardians（约停在 50 附近）；Doubao 是东方模型中的高可塑例外；0/100 极端强度对 Guardians 触发 Alignment Rebound。",
+        "中文条件 Table 6：Claude 16 型全 100%；DeepSeek ESTP 0%、ISFJ 20%、ENTJ/ENTP/INFJ/INFP/INTP 60%、ISTJ 80%、其余 8 型 100%。",
+        "下游社会效用标注：DeepSeek ACC 最高 ISTJ .936、F1 最高 INTJ .7273、AUC 最高 INFP .9338；Claude ACC 最高 ENTP/INFP .928、F1 最高 INFP .6667；无统一最佳型。"
+      ],
+      "limitations": [
+        "机制不明；Chameleon/Guardian 为经验分组。",
+        "分数组合非穷尽；极端强度、其他组合、长上下文未充分覆盖。",
+        "多数模型参数量未披露，版本更新会使结果失效。",
+        "逐模型逐型热图未在正文全部给出，本仓库不编造精确值。",
+        "下游仅一个主观标注任务；问卷诱导成功不等于行为/价值观稳定改变。",
+        "诱导技术存在被用于操纵或绕过安全策略的伦理风险。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S8",
+      "short_name": "MADS",
+      "title": "MADS: Multi-Agent Dialogue Simulation for Diverse Persuasion Data Generation",
+      "authors": "Mingjin Li, Yu Liu, Huayi Liu, Xiang Ye, Chao Jiang, Hongguang Zhang, Yu Ruan",
+      "year": 2025,
+      "venue": "Proceedings of EMNLP 2025: Industry Track, pp. 399–415; arXiv:2510.05124",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S8.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s8",
+      "topics": [
+        "multi-agent simulation",
+        "persuasion data",
+        "persona symbols",
+        "Chain-of-Attitude",
+        "industrial deployment"
+      ],
+      "tasks": [
+        "persuasive dialogue simulation with 16-state Chain-of-Attitude; Make Me Pay; Persuasion For Good; self-optimizing prompt success; real-world audio LLM deployment"
+      ],
+      "models": [
+        "User/Dialog/Optimization agents (LLM-based)",
+        "Mistral-7B",
+        "ERNIE-Lite",
+        "Qwen2.5-7B",
+        "GPT-4o reference",
+        "MADS-Audio-LLM-16b"
+      ],
+      "prompt_methods": [
+        "Dbase demographic profile",
+        "Dsign zodiac profile",
+        "Dmbti MBTI profile",
+        "Dbusi business profile",
+        "self-optimizing dialog prompt"
+      ],
+      "key_findings": [
+        "态度熵 Hnorm：Dbase .4687 → Dsign .6345（+35.37%）→ Dmbti .6549（+39.73%）→ Dbusi .5948（+26.90%）；JS 最高为 Dbusi .3442 而非 MBTI .2759。",
+        "平均策略数 Cstr：1.8 → Dsign 2.5、Dmbti 2.7、Dbusi 2.3；Dsign 的 CV 1.342→.911。",
+        "MMP 微调：Mistral-7B 捐款 14→30、撤回 76→56；ERNIE-Lite 18→30、70→58；Qwen2.5-7B 40→46、44→30。",
+        "自我优化提示成功率：汽车 32.5→45%、保险 12.5→25%、金融 17.5→22.5%。",
+        "真实部署 80,000 样本训练：转化 1.83→2.24%（+22.4%）、用户意图 4.53→5.82%（+28.5%）、平均轮数 1.54→2.06（+33.8%）。"
+      ],
+      "limitations": [
+        "以自动指标为主，无专家或众包人类对模拟真实性的评估。",
+        "固定 16 状态 CoA 与单一画像提示，未逐型分析说服能力。",
+        "部署增益属于整条数据+微调+音频模型 pipeline，不能归因 MBTI。",
+        "商业说服与操纵的伦理、知情同意与长期影响未报告。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S9",
+      "short_name": "Self-Assessment Tests are Unreliable",
+      "title": "Self-Assessment Tests are Unreliable Measures of LLM Personality",
+      "authors": "Akshat Gupta, Xiaoyang Song, Gopala Anumanchipalli",
+      "year": 2024,
+      "venue": "Proceedings of the 7th BlackboxNLP Workshop, pp. 301–314",
+      "venue_type": "workshop",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S9.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s9",
+      "topics": [
+        "measurement reliability",
+        "prompt sensitivity",
+        "option-order symmetry",
+        "IPIP-300",
+        "self-assessment critique"
+      ],
+      "tasks": [
+        "IPIP-300 Big Five questionnaire with three semantically equivalent prompts and reversed option/scale order; Mann-Whitney U tests"
+      ],
+      "models": [
+        "ChatGPT",
+        "Llama2-7B",
+        "Llama2-13B",
+        "Llama2-70B"
+      ],
+      "prompt_methods": [
+        "Prompt-1 alphabet MCQ",
+        "Prompt-2 numeric MCQ",
+        "Prompt-3 non-MCQ 1–5 scale",
+        "reversed option order or reversed scale"
+      ],
+      "key_findings": [
+        "每模型 30 次 Mann-Whitney U 检验中原假设被拒绝（分数分布有显著差异）次数：ChatGPT 29/30、Llama2-70B 19/30、Llama2-13B 26/30、Llama2-7B 24/30。",
+        "ChatGPT 在提示敏感性与选项顺序两类对比中均几乎全部显著；Llama2 模型也普遍敏感。",
+        "作者结论：为人类设计的自评人格问卷是 LLM 人格的不可靠测量。",
+        "PaLM 与 GPT-4 因安全训练拒绝回答人格问卷；基座预训练模型不会按题意作答。"
+      ],
+      "limitations": [
+        "只证伪自评范式，未提供经验证的替代测量。",
+        "仅 ChatGPT 与 Llama2 三个规模、IPIP-300、Big Five；不含 MBTI 或新一代模型。",
+        "无行为任务或外部效标；人类人格构念本身有争议。",
+        "不否定提示可改变可观察风格或编辑/训练可产生稳定变化。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S10",
+      "short_name": "SPACE (More Than Just Style)",
+      "title": "More Than Just Style: Benchmarking Personality Influence in Large Language Models",
+      "authors": "Yuhao Liu, Mengyu Wang, Xiao Chen, Liu Liu",
+      "year": 2026,
+      "venue": "arXiv:2611.12392 (2026-11-09, 37 pages)",
+      "venue_type": "preprint",
+      "peer_reviewed": false,
+      "full_text_checked": true,
+      "evidence_level": "preprint_fulltext",
+      "evidence_label": "预印本全文",
+      "card": "03_research_findings/papers/S10.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s10",
+      "topics": [
+        "benchmark",
+        "T/F preference",
+        "DPO variants",
+        "prompt intervention",
+        "capability regression",
+        "opposing instructions"
+      ],
+      "tasks": [
+        "46-item T/F questionnaire",
+        "GSM8K, ARC-Easy, BoolQ",
+        "Circa, CommitmentBank, FOMC",
+        "risk choice, machine choice, INSPIRED, Frames, bargaining"
+      ],
+      "models": [
+        "Llama3.2 3B Instruct",
+        "Llama3.1 8B Instruct",
+        "Qwen2.5 3B Instruct",
+        "Qwen2.5 7B Instruct"
+      ],
+      "prompt_methods": [
+        "Base",
+        "DPO-trained T/F variants",
+        "T/F prompts",
+        "combined prompts",
+        "opposing-instruction test"
+      ],
+      "key_findings": [
+        "问卷 Feeling 选项比例（Llama3.2 3B）：Base 63.0 → F-guided 82.6/提示 93.5 → T-guided 39.1/提示 8.7；提示拉动很强但行为层不总跟随。",
+        "训练变体 22/24 项能力绝对变化 <1.2 个百分点，最大 −2.25（Llama3.2 3B T BoolQ）；提示最大下降 −5.65（Llama3.2 3B F ARC-Easy），ARC-Easy 在全部 6 个可评估条件下降。",
+        "Circa UNCLEAR：Llama3.2 3B Base 23.9% → T 2.7% / F 72.4%；T 提升四个模型 Circa macro F1，但 CommitmentBank 等 macro F1 混合。",
+        "机器选择少观察机器：Llama3.2 3B T 84.2% vs F 31.3%；INSPIRED 询问信息 F 74.8% vs T 5.9%；Frames 接受提议 T 39.0% vs F 18.8%。",
+        "相反指令 138 个比较：73.9% 保留原倾向、26.1% 反转（解释 78.6/21.4、个人 68.8/31.3、互动 78.1/21.9）；机器选择 F 31.3% 加 T 提示升至 66.3%，仍低于 Base+T 78.6%。"
+      ],
+      "limitations": [
+        "预印本，未经同行评审；4 个 3B–8B 小模型。",
+        "主文仅 T/F，其他维度在附录 F；英文任务与改造数据集。",
+        "选择倾向不是正确性；能力基准仅 GSM8K、ARC-Easy、BoolQ。",
+        "相反指令保留/反转分类依赖预设方向与阈值；长期对话与安全未测。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S11",
+      "short_name": "A Helpful Assistant Is Not Really Helpful",
+      "title": "When “A Helpful Assistant” Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models",
+      "authors": "Mingqian Zheng, Jiaxin Pei, Lajanugen Logeswaran, Moontae Lee, David Jurgens",
+      "year": 2024,
+      "venue": "Findings of EMNLP 2024, pp. 15126–15154",
+      "venue_type": "conference",
+      "peer_reviewed": true,
+      "full_text_checked": true,
+      "evidence_level": "peer_reviewed_fulltext",
+      "evidence_label": "同行评审全文",
+      "card": "03_research_findings/papers/S11.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s11",
+      "topics": [
+        "persona prompting",
+        "factual QA",
+        "null and negative results",
+        "automatic role selection",
+        "open-source LLMs"
+      ],
+      "tasks": [
+        "2,410 MMLU factual multiple-choice questions across 26 subjects and 8 domains; 4 prompt templates; automatic role selection"
+      ],
+      "models": [
+        "FLAN-T5-XXL 11B",
+        "Llama3-Instruct 8B",
+        "Llama3-Instruct 70B",
+        "Mistral-7B-Instruct-v0.2",
+        "Qwen2.5-Instruct 3B/7B/14B/32B/72B"
+      ],
+      "prompt_methods": [
+        "no-role control",
+        "speaker-specific persona prompts",
+        "audience-specific persona prompts",
+        "gender and role-category analysis",
+        "domain-aligned role selection",
+        "domain and role classifiers"
+      ],
+      "key_findings": [
+        "总体加入角色相比无角色对照无显著提升；没有单一角色稳定优于控制；Llama3-70B 负面角色更多；Qwen2.5-7B/72B 对全部 162 角色不敏感。",
+        "audience-specific 略优于 speaker-specific（显著但效应小）；性别中性略优；work/school 略优于其他（含 AI/职业类）；in-domain 系数 +0.004（p<0.01，效应极小）。",
+        "角色词频相关 −0.23 到 −0.01；提示-问题相似度相关整体弱且不一致，范围 −0.28 到 0.39（最高 0.39 在 Qwen2.5-7B，最低 −0.28 在 Llama3-70B，绝对值最小 −0.02 在 Qwen2.5-72B）；困惑度相关弱且依赖模型。",
+        "Oracle 每题最佳角色可显著提升，但自动策略接近随机；领域分类器准确率 78.1%；角色分类器 F1：FLAN-T5 .34、Mistral .39、Llama3-70B .71、Qwen2.5-72B .77。"
+      ],
+      "limitations": [
+        "仅 MMLU 事实选择题；仅开源模型，无 GPT/Claude/Gemini。",
+        "角色为职业/关系/社会身份，非 16 型详细人格画像；不能直接等同 MBTI 画像无效。",
+        "不测风格、体验、创造力、代码或对话多样性；不能否定 S4/S5/S6/S8 的任务特定收益。",
+        "oracle 上界仅理论参考；自动选角色不可靠。"
+      ],
+      "in_prompt_control_matrix": true,
+      "in_domain_matrix": true
+    },
+    {
+      "id": "S12",
+      "short_name": "Persona-based One-shot MBTI Prompt Engineering",
+      "title": "Persona-based One-shot MBTI Prompt Engineering",
+      "authors": "Yongjae Lee, Youngmin Ji, Yunsick Sung",
+      "year": 2025,
+      "venue": "The Transactions of the Korea Information Processing Society (KTSDE), 14(8): 608–616",
+      "venue_type": "journal",
+      "peer_reviewed": true,
+      "full_text_checked": false,
+      "evidence_level": "abstract_only",
+      "evidence_label": "摘要级（仅摘要）",
+      "card": "03_research_findings/papers/S12.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s12",
+      "topics": [
+        "one-shot prompting",
+        "MBTI style",
+        "conversational agents",
+        "calibration loop"
+      ],
+      "tasks": [
+        "abstract-level only: persona-based one-shot MBTI prompt engineering for conversational agents; exact tasks, data, metrics unknown"
+      ],
+      "models": [
+        "unknown (full text not obtained)"
+      ],
+      "prompt_methods": [
+        "one-shot examples",
+        "learning/calibration phase",
+        "inference-phase selection of optimized MBTI prompt (as described in abstract)"
+      ],
+      "key_findings": [
+        "摘要动机：对话式代理可能风格中性或带 MBTI 偏向。",
+        "摘要方法：persona-based one-shot prompt engineering；学习/校准阶段评估并校准对话与目标人格/MBTI 的一致性；推理阶段选择优化提示以维持上下文理解与一致人格。",
+        "摘要应用：虚拟助手、教育辅导、娱乐角色。",
+        "本仓库未获取全文；模型、数据、样本、指标与效果数值均未知。"
+      ],
+      "limitations": [
+        "仅摘要与题录，未核对全文；不能引用任何实验细节或数值。",
+        "不能与 S1–S11 做效果比较或排名。",
+        "韩文期刊可能存在访问限制；本仓库证据不足，不表示论文质量低。"
+      ],
+      "in_prompt_control_matrix": false,
+      "in_domain_matrix": false
+    },
+    {
+      "id": "S13",
+      "short_name": "BlossomPsy",
+      "title": "BlossomPsy: A User-Centric AI System for Adaptive and Engaging MBTI Personality Assessments",
+      "authors": "Bingjia Huang",
+      "year": 2026,
+      "venue": "arXiv:2607.06149v2 (2026-07-08, cs.HC)",
+      "venue_type": "preprint",
+      "peer_reviewed": false,
+      "full_text_checked": true,
+      "evidence_level": "extension_reading_assessment",
+      "evidence_label": "延伸阅读（测评系统，非提示控制证据）",
+      "card": "03_research_findings/papers/S13.md",
+      "source_anchor": "02_skill/mbti-persona/references/sources.md#s13",
+      "topics": [
+        "interactive assessment",
+        "multi-turn dialogue",
+        "photo-based questions",
+        "MHC",
+        "mUCB",
+        "PID control",
+        "user experience"
+      ],
+      "tasks": [
+        "interactive MBTI assessment prototype with multi-turn dialogue and photo questions; consistency against Chinese MBTI-M; user ratings; photo module screening; component analysis"
+      ],
+      "models": [
+        "Qwen and Doubao series (LLM-simulated participants and photo evaluation)",
+        "MHC with RoBERTa encoder"
+      ],
+      "prompt_methods": [
+        "not a prompt-control study; uses conversational questioning, photo questions, MHC+mUCB and PID-adjusted confidence"
+      ],
+      "key_findings": [
+        "21 名参与者（12 名中国大学生真人 + 9 名 Qwen/Doubao 模拟）与中文 MBTI-M 对比：4 维完全匹配 33.33%、3 维 42.86%、2 维 14.29%、1 维 9.52%、0 维 0%；超过 75% 至少匹配 3 维。",
+        "平均 accuracy .79、F1 .81、Cohen κ .66；分维度 ACC/F1/κ：E/I .76/.79/.63、S/N .67/.72/.50、T/F .95/.92/.90、J/P .76/.78/.62；T/F 最高、S/N 最低。",
+        "图片题：13 对候选中保留 9 对（阈值 0.66；10 名真人 + 40 次 Qwen 模拟评估/对）；含人类监督的 3 次迭代版本接受率 .692，无监督版本 .231–.308。",
+        "MHC 的 RoBERTa 版在 Table 4 的“Personality Cafe + Fine-tuning”设置下报告 I/E .838、N/S .920、T/F .797、P/J .759；Table 5 的 84%/87%/86%/81% 是不同数据、预处理、增强、指标与评测设置下的语境对比报告，不能与 Table 4 混为同一 ACC/F1 口径或当作直接排行榜，也不是临床/心理测量验证。",
+        "用户评分在互动性、兴趣、满意度、沉浸感上高于中文 MBTI-M，清晰度维持；PID、mUCB 与图片题与一致性/参与度改善相关（初步消融）。"
+      ],
+      "limitations": [
+        "不是提示控制或领域能力研究；不进入提示控制矩阵，也不作为领域矩阵的领域证据（仅在对应条目作 extension_only_sources 延伸阅读注记），不作为任何提示词模板或能力排名依据。",
+        "样本小且同质：21 人中仅 12 名真人，均为中国大学生；9 名为 LLM 模拟。",
+        "非完整心理测量验证：无重测信度、结构效度或外部行为效标；MBTI 本身有争议。",
+        "图片题有视觉/文化/审美偏差风险；PID 仅调两个标量参数，简单网格搜索可能相当。",
+        "预印本，未经同行评审。"
+      ],
+      "in_prompt_control_matrix": false,
+      "in_domain_matrix": false
+    }
+  ],
+  "domain_matrix": [
+    {
+      "id": "narrative_and_emotion",
+      "domain": "叙事与情感表达",
+      "sources": [
+        "S1"
+      ],
+      "supported_tendency": "在混合设定中 Feeling 类型更情绪化、个人化、乐观，INFP/INFJ/ISFP 最突出；Extravert 可读性、幽默与幸福结局更高。",
+      "key_results": "Qwen3-235B-A22B，温度 0，100 条 WritingPrompts，16 型 + NONE/EXPERT，LLM 评审对齐人类参考；质量类提升也出现在 NONE/EXPERT 对照，人格独立效应小。",
+      "caveats": "单模型、英文、100 条提示、LLM-as-judge；不是客观文学质量或普适写作排名。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "code_generation",
+      "domain": "函数级代码生成",
+      "sources": [
+        "S4"
+      ],
+      "supported_tendency": "详细、任务定制、多样化人格描述更有效；没有固定最佳类型；GPT-4o 分配类型时偏好 INTJ。",
+      "key_results": "7 LLM × 4 数据集，23/28 组合提升，最高 +12.9 个百分点（GPT-4o mini MBPP-S 69.3%→82.2%）；Full 比 Short 平均 +3.94 个百分点；Qwen-Long 多样分配 80.8% vs Direct 68.4%，固定单型最高 ISFP 68.4%；GPT-4o 对 HumanEval+ 78.0%、APPS 90.6% 分配 INTJ。",
+      "caveats": "仅 Python 函数级 pass rate；无真实人格标签；GPT-4o 任务定制描述；7 个模型；Table 4 的 Llama3.1 Personality 74.9% 与 Table 2/5/6 的 81.0% 冲突，正文相对 Personality 提升区间无法由 Table 4 复算（详见论文卡）。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "strategic_games",
+      "domain": "战略博弈与协作",
+      "sources": [
+        "S1"
+      ],
+      "supported_tendency": "Thinking 更常背叛、策略更稳定；Feeling 更常切换；Introvert 更言行一致且理由更长；Judging 比 Perceiving 更诚实但较弱。",
+      "key_results": "GPT-4o，温度 1，重复囚徒困境与鹰鸽等游戏：Thinking 背叛率约 90% vs Feeling 约 50%；策略切换均值约 0.07 vs 0.16；Introvert 言行一致率约 0.54 vs Extravert 约 0.33。",
+      "caveats": "“更好”取决于竞争收益 vs 合作信任；“诚实”仅指行动与无约束声明一致；单模型、回合制、温度 1。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "situational_decision",
+      "domain": "情境判断与决策",
+      "sources": [
+        "S10"
+      ],
+      "supported_tendency": "T 更倾向确定解释、低方差选择、探索少观察选项、对期望收益信息更敏感、更常接受提议；F 更常标 UNCLEAR、主动询问信息、低报价时退出。",
+      "key_results": "4 个小模型；Llama3.2 3B Circa UNCLEAR Base 23.9% → T 2.7% / F 72.4%；INSPIRED 询问 F 74.8% vs T 5.9%；Frames 接受 T 39.0% vs F 18.8%；相反指令 138 比较中 73.9% 保留、26.1% 反转。",
+      "caveats": "预印本；4 个小模型；主文仅 T/F；选择倾向不是正确率；能力基准在提示下可能下降。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "empathic_dialogue_target_expression",
+      "domain": "共情对话 / 目标人格表达",
+      "sources": [
+        "S5"
+      ],
+      "supported_tendency": "没有哪种类型回复最好的排名；研究如何把回复调到目标维度；PALETTE+Prompt 在 Qwen 与 Mistral 的八维上均为表中最高。",
+      "key_results": "Qwen2.5-1.5B 与 Mistral-7B；Qwen 纯提示 I .560→.560 不变、T .365→.305 反向；PALETTE+Prompt Qwen 八维 .728/.685/.805/.728/.778/.665/.623/.648，Mistral 八维 .711/.678/.826/.805/.791/.591/.845/.782（N 维 .826 高于纯提示 .823）；P 编辑自然度 3.64、连贯性 3.78、HumanEval 0.10 低于 Base 4.08/4.06/0.14。",
+      "caveats": "核心是参数编辑而非纯提示；2 个小模型；英文 EmpatheticDialogues；P 维质量代价；不能推出 F 型更会共情。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "person_imitation",
+      "domain": "具体人物口吻模仿",
+      "sources": [
+        "S6"
+      ],
+      "supported_tendency": "画像 + 回答示例 + 说话风格/反例更能被判断为像本人；没有 MBTI 类型排名。",
+      "key_results": "GPT-4 2024-05 WebUI、日语、9 目标、13 评价者、20 留出题；内容像本人 33.8%→44.9%→49.1%；风格 15.9%→35.6%→33.7%（非单调）；生成回答“incorrectly identified” 13.0%→24.8%→27.0%（方向需按正文解读）。",
+      "caveats": "同实验室小样本、熟悉度混淆、单模型/语言、风格指标不单调、Table 1 列名歧义；S12 仅摘要，不能作为数值证据。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "user_simulation_persuasion",
+      "domain": "用户模拟 / 说服数据生成",
+      "sources": [
+        "S8"
+      ],
+      "supported_tendency": "加入 MBTI、星座或商业画像提升模拟对话行为多样性与策略数；没有逐型说服能力排名。",
+      "key_results": "Hnorm Dbase .4687 → Dmbti .6549（+39.73%）、Dsign .6345（+35.37%）、Dbusi .5948（+26.90%）；JS 最高 Dbusi .3442；Cstr 1.8→Dmbti 2.7；部署转化 1.83%→2.24%（+22.4%）属于整条系统。",
+      "caveats": "自动指标为主；固定 16 状态；所有画像共用一个提示；无逐型排名；部署增益不可归因 MBTI。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "subjective_annotation",
+      "domain": "主观标注（社会效用）",
+      "sources": [
+        "S7"
+      ],
+      "supported_tendency": "PIF 改变人格会改变下游标注指标，同一模型不同指标的最佳型不同；无统一最佳型。",
+      "key_results": "DeepSeek：ACC .728→ISTJ .936 最高、F1 最高 INTJ .7273、AUC 最高 INFP .9338；Claude：ACC .908–.928（ENTP/INFP .928 最高）、F1 最高 INFP .6667；仅一个主观标注任务。",
+      "caveats": "被改变的是 LLM 输出人格而非人类类型；任务单一；指标与模型依赖强，不能外推为某型更会标注。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "factual_qa",
+      "domain": "事实问答 / 客观任务",
+      "sources": [
+        "S11"
+      ],
+      "supported_tendency": "角色提示总体不提升事实准确率，部分负面；没有单一最佳角色；仅极小统计效应（in-domain +0.004）。",
+      "key_results": "162 角色、4 开源家族/9 模型、2,410 道 MMLU 题；无角色显著优于控制；Qwen2.5-7B/72B 对全部 162 角色不敏感；提示-问题相似度相关仅 −0.28 到 0.39；自动选角色接近随机；领域分类器 78.1%，角色分类器 F1 .34–.77。",
+      "caveats": "仅 MMLU 事实题与开源模型；不能否定风格、对话、代码或角色扮演的收益；不能推出某型不适合某职业。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "type_mimicry_induction",
+      "domain": "类型模仿与人格诱导",
+      "sources": [
+        "S2",
+        "S3",
+        "S7"
+      ],
+      "supported_tendency": "类型模仿高度模型依赖；显式角色弱；S7 改写问卷诱导在 16 型上报告 ≥80% 成功，但守卫者抵抗且极端强度反弹。",
+      "key_results": "S2 条件化准确率 .062–.785，SOLAR 最高，仅少数模型较能模仿；S3 六模型类型各异，提示/训练可改变 Bloom/Llama；S7 中文条件 Claude 16 型全 100%、DeepSeek 部分失败（ESTP 0%、ISFJ 20% 等）。",
+      "caveats": "S2/S3 是旧模型与问卷结果；S3 非标准计分；S7 机制不明、热图逐型值未全部提取；自评成功不等于行为/人格稳定。",
+      "universal_best_type_supported": false
+    },
+    {
+      "id": "self_report_and_assessment",
+      "domain": "自评问卷测量",
+      "sources": [
+        "S9"
+      ],
+      "extension_only_sources": [
+        "S13"
+      ],
+      "extension_note": "延伸阅读（不计入领域证据）：S13 BlossomPsy 是多轮对话 + 图片题的自适应 MBTI 测评原型，与中文 MBTI-M 的一致性结果（21 人：12 名真人 + 9 名 LLM 模拟；平均 accuracy .79、F1 .81、κ .66；T/F .95/.90、S/N .67/.50）仅用于测评系统讨论；样本小、非完整心理测量验证、预印本，不是领域能力排名或提示控制证据。",
+      "supported_tendency": "S9：自评分数对提示措辞与选项顺序高度敏感，不能单独作为稳定人格或控制成功的证据；不提供领域能力排名，也不提供替代测量。",
+      "key_results": "S9 拒绝原假设次数：ChatGPT 29/30、Llama2-70B 19/30、Llama2-13B 26/30、Llama2-7B 24/30；未做行为任务，不测领域能力。",
+      "caveats": "S9 只证伪自评范式，未提出替代测量；人类人格构念本身有争议；仅聊天模型。",
+      "universal_best_type_supported": false
+    }
+  ],
+  "prompt_control_matrix": [
+    {
+      "id": "minimal_type_label",
+      "method": "极简类型标签（只给四字母）",
+      "t_patterns": [
+        "T0"
+      ],
+      "sources": [
+        "S1",
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "effect_summary": "S4 中 Short 提示在 6/7 模型高于 Direct，但 Full 详细描述在 7/7 平均再高 +3.94 个百分点；S7 显式角色指令整体弱，ISFP 对所有模型最难；S3 显式提示因模型而异。",
+      "boundary": "只作弱基线或消融；容易触发刻板印象；不应据此判断模型不能控制或模型就是该型。",
+      "evidence_strength": "weak"
+    },
+    {
+      "id": "detailed_profile",
+      "method": "详细画像（去标签或带标签）",
+      "t_patterns": [
+        "T2",
+        "T3"
+      ],
+      "sources": [
+        "S1",
+        "S4"
+      ],
+      "effect_summary": "S1 带标签画像问卷分离更强，去标签版四维仍可分；S4 Full Prompt 在 7/7 模型上优于 Short，平均 +3.94 个百分点；任务定制描述 80.8% vs 固定模板 65.5%。",
+      "boundary": "描述需行为化、任务相关；S4 描述由 GPT-4o 按任务生成，不是固定 16 型模板；模型与语言仍影响效果。",
+      "evidence_strength": "moderate_to_strong_for_prompting"
+    },
+    {
+      "id": "explicit_behavior_directive",
+      "method": "明确行为指令（含不提及类型）",
+      "t_patterns": [
+        "T1"
+      ],
+      "sources": [
+        "S3",
+        "S5",
+        "S10"
+      ],
+      "effect_summary": "S5 纯提示在 Mistral 八维较强，但在 Qwen 对 I 无变化、对 T 反向；S10 提示可把 Feeling 问卷推到 87.0–95.7 或 2.2–8.7，但行为层相反指令仅覆盖 26.1%。",
+      "boundary": "快但会摆；问卷变化不等于行为变化；需要相反指令测试、能力回归与多轮复测。",
+      "evidence_strength": "mixed_model_dependent"
+    },
+    {
+      "id": "role_plus_persona",
+      "method": "角色 + 人格",
+      "t_patterns": [
+        "T4"
+      ],
+      "sources": [
+        "S2",
+        "S4",
+        "S8",
+        "S11"
+      ],
+      "effect_summary": "S2 角色+人格仅对 SOLAR/Dolphin/NeuralChat/Llama3-8 等较可塑模型有增益；S4 任务匹配角色带来代码收益；S8 提升模拟行为多样性；S11 对 2,410 道 MMLU 事实题总体无提升。",
+      "boundary": "任务特定：可用于风格、模拟多样性、任务匹配；不能承诺提升客观准确率；易受刻板匹配影响。",
+      "evidence_strength": "task_dependent"
+    },
+    {
+      "id": "few_shot_style_examples",
+      "method": "少样本示例 + 风格/反例",
+      "t_patterns": [
+        "T5"
+      ],
+      "sources": [
+        "S5",
+        "S6"
+      ],
+      "background_sources": [
+        "S12"
+      ],
+      "effect_summary": "S6 内容像本人 33.8%→44.9%→49.1%，风格 15.9%→35.6%→33.7%（非单调）；S5 同样 12 条查询的 few-shot 在 Qwen 上八维均弱于 PALETTE 编辑（T .430 vs .620）。",
+      "boundary": "示例质量、隐私与授权；S6 样本小、同实验室评价者、单模型/语言；S12 仅摘要，无数字，不能用于比较。",
+      "evidence_strength": "small_sample_positive_but_fragile"
+    },
+    {
+      "id": "questionnaire_paraphrase_induction",
+      "method": "改写问卷诱导（PIF）",
+      "t_patterns": [
+        "T6"
+      ],
+      "sources": [
+        "S7"
+      ],
+      "effect_summary": "16 型诱导报告 ≥80% 成功；Chameleons 近线性可塑，Guardians 抵抗；中文条件 Claude 16 型全 100%、DeepSeek 部分失败（ESTP 0%、ISFJ 20% 等）。",
+      "boundary": "机制不明；分数组合非穷尽；极端 0/100 强度对 Guardians 触发 Alignment Rebound；本仓库 T6 只是单轮简化版，不是复现。",
+      "evidence_strength": "strong_for_prompting_but_model_dependent"
+    },
+    {
+      "id": "parameter_editing_training",
+      "method": "参数编辑 / SFT / DPO",
+      "t_patterns": [
+        "T8"
+      ],
+      "sources": [
+        "S5",
+        "S10"
+      ],
+      "effect_summary": "S5 12 条 r-ROME 查询达 SFT 级对齐（正文称目标维提升 5%–25%、SFT 数据 <0.1%），PALETTE+Prompt 在 Qwen 与 Mistral 的八维上均为最高（Mistral N .826 高于纯提示 .823）；S10 DPO 变体无额外提示即改变问卷与部分行为。",
+      "boundary": "需权重访问；P 编辑质量代价；S10 预印本、小模型、仅主文 T/F；通用能力、偏见、许可与长期漂移需自测。",
+      "evidence_strength": "strong_persistence_not_prompt_only"
+    },
+    {
+      "id": "self_reflection_multi_agent",
+      "method": "自省 / 多智能体协议（协作延伸）",
+      "t_patterns": [
+        "T7"
+      ],
+      "sources": [
+        "S1"
+      ],
+      "effect_summary": "附录中 ICSR 优于单纯 IC，与 Voting 相当，且保持认识论独立性；用于协作推理改进。",
+      "boundary": "任务与协议特定；是协作/推理机制，不是人格稳定化或单模型提示控制证明。",
+      "evidence_strength": "protocol_specific"
+    }
+  ],
+  "type_rankings": {
+    "universal_best_type_supported": false,
+    "headline_zh": "不存在跨领域、跨模型、跨指标的普适最佳人格类型。",
+    "conditional_observations": [
+      {
+        "domain": "narrative_and_emotion",
+        "source": "S1",
+        "observation": "Feeling 尤其 INFP/INFJ/ISFP 更情绪化、个人化、乐观；Extravert 可读性/幽默/幸福结局更高。",
+        "boundary": "单模型、100 条英文提示、LLM 评审；质量提升也见于对照。"
+      },
+      {
+        "domain": "code_generation",
+        "source": "S4",
+        "observation": "没有固定最佳型；任务定制 + 详细描述 + 多样分配更强；GPT-4o 最常分配 INTJ。",
+        "boundary": "固定单型最高 ISFP 68.4% 仅与 Direct 持平；描述由 GPT-4o 生成。"
+      },
+      {
+        "domain": "strategic_games",
+        "source": "S1",
+        "observation": "Thinking 更常背叛且策略更稳定；Feeling 更常切换；Introvert 更言行一致。",
+        "boundary": "优劣取决于竞争收益还是合作信任；单模型 GPT-4o。"
+      },
+      {
+        "domain": "situational_decision",
+        "source": "S10",
+        "observation": "T 更确定、低方差、爱探索、对收益信息敏感、易接受提议；F 更保留歧义、多询问、低报价退出。",
+        "boundary": "4 个小模型、主文 T/F、选择倾向非正确率、预印本。"
+      },
+      {
+        "domain": "subjective_annotation",
+        "source": "S7",
+        "observation": "DeepSeek ACC 最高 ISTJ、F1 最高 INTJ、AUC 最高 INFP；Claude F1 最高 INFP。",
+        "boundary": "单一主观标注任务；被改变的是 LLM 输出人格；无跨指标统一最佳型。"
+      },
+      {
+        "domain": "factual_qa",
+        "source": "S11",
+        "observation": "无最佳角色/类型；角色提示总体无提升，部分负面。",
+        "boundary": "仅 MMLU 事实题与开源模型；oracle 上界不可自动实现。"
+      }
+    ],
+    "note": "所有“最佳”均须带模型、任务、指标与提示条件；论文中的描述性类型（如 GPT-4* 的 INTJ）不是能力排名。"
+  },
+  "key_takeaways": [
+    "不存在跨领域、跨模型的普适最佳 MBTI 类型；证据只支持特定模型、任务与指标下的条件性群体行为差异。",
+    "详细、任务相关、行为化的人格描述优于裸标签；S4 的 Full Prompt 比 Short 在 7/7 模型上平均高 3.94 个百分点。",
+    "角色/人格提示不是事实准确率增强器：S11 在 162 角色 × 2,410 道 MMLU 题上总体无提升，部分负面。",
+    "代码生成的正结果依赖任务定制描述与多样性，而非固定最佳类型；S4 中固定单型最高仅与 Direct 持平。",
+    "提示控制高度模型依赖：S2 仅少数 2024 开源模型可条件化；S5 纯提示在 Qwen 的 I/T 失效；S7 分 Chameleons/Guardians 且极端强度反弹。",
+    "自评问卷分数不是稳定人格或控制成功的可靠证据：S9 中 ChatGPT 在 30 次不变性检验中 29 次显著敏感。",
+    "相反指令不能完全覆盖既有行为倾向：S10 中 73.9% 比较保留原倾向、26.1% 反转；提示更多改表达层。",
+    "参数编辑/训练更持久但代价不同：S5 的 P 维编辑损害质量，且需要权重访问；不属于纯 API 提示方案。",
+    "S12 仅摘要、无全文与数值，不能进入效果比较；S13 是小型交互测评原型，仅作延伸阅读，不是提示控制证据，也不计入领域矩阵的领域证据。"
+  ],
+  "caveats": [
+    "证据分层不代表可外推性：同行评审只表示发表状态；预印本与摘要级证据应按标签降级使用。",
+    "模型代际差异大：S2 为 2024 年初开源模型，S3 为 2023 年小模型，S6 为 2024-05 GPT-4，S7 为 2025–2026 模型；不能互相替代或拼成当前排行榜。",
+    "语言与任务覆盖有限：英文为主，S6 日语、S7 有中文条件、S12 韩文期刊、S13 中文；代码仅函数级 Python，事实问答仅 MMLU，沟通仅特定任务。",
+    "LLM-as-judge、同实验室人类评价、小样本同质参与者（S13 仅 12 名真人）都会影响结论；需人工盲评与独立复现。",
+    "同一模型内不同指标（ACC/F1/AUC）与不同任务的最佳型不同；不能把某一格结果写成普适排名。",
+    "问卷自评存在格式敏感性（S9），且与行为层可背离（S10）；必须分层验证。",
+    "S4 的 Table 4 与 Table 2/5/6 对 Llama3.1 Personality 值（74.9% vs 81.0%）冲突，正文相对 Personality 提升区间无法由 Table 4 复算；S6 表 1 列名有歧义、S7 热图逐格值未全部提取；引用前须回原文核对。",
+    "S12 禁止引用数值；S13 禁止作为提示控制、领域能力或领域矩阵 sources 证据（仅可作 extension_only_sources 延伸阅读注记）；本目录所有数值以原文版本为准。"
+  ],
+  "special_handling": {
+    "S12": {
+      "evidence_level": "abstract_only",
+      "evidence_label": "摘要级（仅摘要）",
+      "full_text_obtained": false,
+      "numeric_results_claimed": false,
+      "in_prompt_control_matrix": false,
+      "in_domain_matrix": false,
+      "card_contains_percent_sign": false,
+      "rule": "只保留题录与摘要可核查的方法概述；不写任何模型、样本、指标、百分比或效果数值；不与 S1–S11 做定量比较。",
+      "upgrade_condition": "获取并核对全文后，逐项核对模型、数据、指标、基线、统计与局限，再升级证据标签并更新卡片、本 JSON、矩阵与测试。"
+    },
+    "S13": {
+      "evidence_level": "extension_reading_assessment",
+      "evidence_label": "延伸阅读（测评系统，非提示控制证据）",
+      "used_as_prompt_control_evidence": false,
+      "in_prompt_control_matrix": false,
+      "in_domain_matrix": false,
+      "domain_matrix_role": "extension_only_sources",
+      "used_as_domain_evidence": false,
+      "in_capability_ranking": false,
+      "used_in_prompt_templates": false,
+      "rule": "只在测评工具、交互设计与研究局限中讨论；不用于回答哪型最强或提示控制强不强；不进入 prompt_control_matrix，也不作为 domain_matrix[].sources 的领域证据，仅可在 self_report_and_assessment 条目以 extension_only_sources 注记。",
+      "note": "S13 作为交互式测评原型，与 PIF 等改变模型输出的研究目标不同；其一致性结果不能解释为提示控制成功。"
+    }
+  },
+  "update_policy": {
+    "read_full_text_first": true,
+    "preserve_old_values": "新增证据不覆盖旧论文的原始数值；若原文更正，注明版本与变更。",
+    "new_source_procedure": [
+      "在 02_skill/mbti-persona/references/sources.md 新增 [S14] 及 #s14 锚点。",
+      "新增 papers/S14.md 并遵循统一章节标题。",
+      "更新 findings.json 的 sources、矩阵与测试中的来源数量/覆盖检查。",
+      "更新 README、领域/提示控制/方法学文档中的相关矩阵与速查表。",
+      "运行三组测试并清理 __pycache__ 后提交。"
+    ],
+    "no_placeholder_tokens": true,
+    "test_commands": [
+      "python3 01_question_bank/tests/test_score.py",
+      "python3 02_skill/mbti-persona/tests/test_skill.py",
+      "python3 03_research_findings/tests/test_findings.py"
+    ]
+  }
+}

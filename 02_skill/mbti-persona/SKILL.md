@@ -281,6 +281,9 @@ python3 tests/test_skill.py
 
 # 第一部分题库与计分测试（22 项）
 python3 ../../01_question_bank/tests/test_score.py
+
+# 第三部分研究结果汇编测试（13 张论文卡、证据边界、链接与 JSON 一致性）
+python3 ../../03_research_findings/tests/test_findings.py
 ```
 
 `tests/test_skill.py` 会检查：16 条中文提示词均不含自身四字母代码与 “MBTI”、长度在 650–700 字符左右、与生成器输出一致；6 种 builder 模式 × 16 型 × 中英文可生成且行为边界只出现一次并位于末尾；`--label`、`--no-guardrails`、`--role/--task`、`fewshot`/`induction` 行为正确；`prompt-patterns.md` 的 `#t0`–`#t8` 与 `sources.md` 的 `#s1`–`#s13` 锚点存在；Markdown 相对链接可解析。
@@ -328,6 +331,8 @@ python3 tests/test_skill.py
 | [S12](references/sources.md#s12) | Lee, Ji & Sung, *Persona-based One-shot MBTI Prompt Engineering* | KTSDE 2025 | 少样本示例的评估—校准闭环（摘要级） |
 | [S13](references/sources.md#s13) | Huang, *BlossomPsy* | arXiv:2607.06149，2026 | 仅作延伸阅读；**不作为提示词模板依据** |
 
+> **第三部分（研究结果汇编）**：`[S1]`–`[S13]` 的逐领域证据矩阵、提示控制与模型差异、方法学限制与 13 张论文卡见 [`../../03_research_findings/README.md`](../../03_research_findings/README.md)。它是独立于本 skill 的**原创中文文献综合**（MIT），不改变上述 16 条中文提示词与 MiT 画像的来源与许可，也不作为提示词模板依据。`[S12]` 仅摘要级、`[S13]` 仅延伸阅读。
+
 **引用本 skill 时的最小要求**
 
 - 使用了英文画像 JSON 或其衍生内容：保留 BSD-3-Clause 许可文本并引用 MiT 完整作者列表（见 [`references/MiT_LICENSE.txt`](references/MiT_LICENSE.txt) 与仓库根目录 [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)）。
@@ -361,9 +366,10 @@ mbti-persona/
 
 相关目录：
 
-- 仓库根 [`README.md`](../../README.md)：两部分总览与快速开始；
+- 仓库根 [`README.md`](../../README.md)：三部分总览与快速开始；
 - [`02_skill/README.md`](../README.md)：安装为 skill 的方法与目录说明；
-- [`01_question_bank/`](../../01_question_bank/)：第一部分原创题库、计分器与示例。
+- [`01_question_bank/`](../../01_question_bank/)：第一部分原创题库、计分器与示例；
+- [`03_research_findings/`](../../03_research_findings/README.md)：第三部分研究结果汇编（领域矩阵、提示控制矩阵、方法学限制、13 张论文卡与 `findings.json`）。
 
 ---
 
