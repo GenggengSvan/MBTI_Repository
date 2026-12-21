@@ -1,5 +1,7 @@
 # 来源文章与引用说明
 
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。
+
 本文件列出 `mbti-persona` skill 中提示词模式、模板与注意事项所依据的论文、代码仓库与许可信息。每条来源标注了它在 [`prompt-patterns.md`](prompt-patterns.md) 中支撑的内容，以及使用时需要注意的边界。
 
 > **来源分层提示**：本 skill 中唯一直接复用外部原文的是 MiT 的 16 型英文画像与 `MiT_LICENSE.txt`（`[S1]`，BSD-3-Clause，与上游逐字节一致）；`type-prompts-zh.md` 的 16 条中文提示词为本仓库**原创撰写**（MIT；设计依据 `[S1][S4][S5][S7]`，不是论文原文或 MiT 翻译）；`prompt-patterns.md` 的 T0–T8 为**多篇文献综合 + 原创改写**。完整分层表见 [`../SKILL.md`](../SKILL.md#9-来源论文与引用) 第 9.1 节；逐项标注见 [`type-prompts-zh.md`](type-prompts-zh.md) 与 [`type_prompts_zh.json`](type_prompts_zh.json) 的 `meta.attribution`。`[S13]` 仅作延伸阅读，不作为任何提示词模板依据。
@@ -256,3 +258,7 @@ arXiv:2509.04343
 1. **MiT 画像文件**：任何使用或再分发 `profiles_mbti_labeled_en.json`、`profiles_mbti_unlabeled_en.json` 或其衍生内容（包括 `type-prompts-zh.md` 中的参考要点）的工作，应保留 BSD 3-Clause 许可文本并引用 [S1] 的完整作者列表（见 [`MiT_LICENSE.txt`](MiT_LICENSE.txt)）。
 2. **学术论文**：引用具体模式时请引用对应论文；论文文本本身未复制到本仓库。若复制论文中的表格、图片或大段原文，请另查其许可（ACL Anthology 自 2016 年起多数论文为 CC BY 4.0，但作者与第三方内容可能例外）。
 3. **原创题库**：第一部分题库为本仓库原创，采用 MIT 许可；不要误称为官方 MBTI 或 16Personalities 量表。
+
+---
+
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。

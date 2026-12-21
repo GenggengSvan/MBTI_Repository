@@ -1,5 +1,7 @@
 # 第二部分：16 型人格倾向提示词 skill（`mbti-persona`）
 
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。
+
 本目录提供一个可直接安装、可复用、可验证的 agent skill：**`mbti-persona`**。它把“16 型人格 / MBTI 风格”的提示词经验整理为 9 种证据化模式（T0–T8），内置 16 条中文去标签 system prompt 与 MiT 的 16 型英文画像，并用第一部分原创题库搭建了前后测闭环。每条模式与模板都在 [`mbti-persona/references/sources.md`](mbti-persona/references/sources.md) 中标注来源论文 `[S1]`–`[S13]`。
 
 > 设计目标不是“让模型变成某种人格”，而是帮助你在**明确边界、保留来源、能够验证**的前提下，稳定地引导模型的措辞、关注点、论证方式与表达风格。
@@ -186,3 +188,7 @@ arXiv:2509.04343
 - 本 skill 不是官方 MBTI 产品，也不属于 The Myers-Briggs Company、Myers & Briggs Foundation、NERIS 或 16Personalities；与这些机构无关联、未获其背书。
 - 不要将人格提示词用于临床诊断、招聘筛选、欺骗伪装、绕过安全策略或情感操纵；面向用户的系统应披露 AI 身份。
 - 任何“人格更稳定/更像某型/任务表现提升”的声明都应在你的模型、任务和语言上按 T7 复现并报告；论文结论不能直接外推。
+
+---
+
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。

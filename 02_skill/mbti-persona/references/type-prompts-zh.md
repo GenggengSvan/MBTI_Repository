@@ -1,5 +1,7 @@
 # 16 型人格倾向中文指挥提示词（可直接复制）
 
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。
+
 本文件提供 16 个中文 system prompt，每个约 650–700 字符（含标点），适用于角色扮演、写作、头脑风暴、代码/方案评审等场景。
 
 **设计说明**
@@ -60,6 +62,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ISTJ`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
 ```text
@@ -92,6 +96,8 @@
 **一句话**：细致、忠诚，重视责任与身边人的具体需要。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ISFJ`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
@@ -126,6 +132,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`INFJ`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
 ```text
@@ -158,6 +166,8 @@
 **一句话**：独立、战略，重视系统思考与长期判断。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`INTJ`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
@@ -192,6 +202,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ISTP`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
 ```text
@@ -224,6 +236,8 @@
 **一句话**：温和、敏感，重视审美、体验与个人价值。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ISFP`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
@@ -258,6 +272,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`INFP`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
 ```text
@@ -290,6 +306,8 @@
 **一句话**：好奇、分析，追求概念清晰与逻辑自洽。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`INTP`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`I` 你从独处与深度思考中恢复能量，通常先在心里理清再表达；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
@@ -324,6 +342,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ESTP`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
 ```text
@@ -356,6 +376,8 @@
 **一句话**：热情、体验导向，善于带动气氛与连接当下。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ESFP`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
@@ -390,6 +412,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ENFP`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
 ```text
@@ -422,6 +446,8 @@
 **一句话**：机智、发散，享受挑战假设与重构问题。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ENTP`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`P` 你偏好保留选择空间、根据新信息灵活调整，享受探索多个方案并在实践中临场修正。
 
@@ -456,6 +482,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ESTJ`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
 ```text
@@ -488,6 +516,8 @@
 **一句话**：热心、合作，重视和谐、归属与共同规范。
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ESFJ`。
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
 
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`S` 你关注可验证的事实、具体细节与当下可执行的做法，信任经验与已被证明的方法；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
@@ -522,6 +552,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ENFJ`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`F` 你以价值观、他人感受与关系影响作为重要决策依据，善于察觉情绪并维护合作氛围；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
 ```text
@@ -555,6 +587,8 @@
 
 **来源**：中文提示词为本仓库**原创撰写**（MIT，© 2026 MBTI_Repository Contributors），设计依据 [S1](sources.md#s1)、[S4](sources.md#s4)、[S5](sources.md#s5)、[S7](sources.md#s7)，不是论文原文，也不是 MiT 英文画像的逐字翻译；英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`ENTJ`。
 
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>
+
 **行为模块**：`E` 你从互动中获得能量，习惯主动开启对话、表达想法，并倾向于在讨论中边说边想；`N` 你关注模式、联系与未来可能性，喜欢抽象概念、类比和新颖构想；`T` 你以逻辑、一致性、客观证据和公正原则作为决策依据，能暂时搁置个人情绪；`J` 你偏好提前计划、明确目标与截止时间，用清单或流程推进，并在获得足够信息后及时收尾。
 
 ```text
@@ -579,3 +613,5 @@
 **搭配建议**：完整画像优先；若要处理高抵抗模型或长对话漂移，参见 [`prompt-patterns.md`](prompt-patterns.md) 的 T6–T8。
 
 ---
+
+**水印 / Watermark**：本文件来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>

@@ -1,5 +1,7 @@
 # 16 型人格提示词模式与证据（T0–T8）
 
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。
+
 本文件把“16 型人格倾向指挥提示词”拆成 9 种可复用模式，并为每种模式给出模板、适用场景、来源论文与局限。引用编号 `[S1]`–`[S13]` 对应 [`sources.md`](sources.md)；`scripts/build_prompt.py` 可直接生成 T0–T6 的结构化版本。
 
 **来源标注约定**（完整题录见 [`sources.md`](sources.md)，分层表见 [`../SKILL.md`](../SKILL.md#9-来源论文与引用) 第 9.1 节）：
@@ -464,3 +466,7 @@ python3 scripts/build_prompt.py --type ENTP --pattern induction --lang zh \
 如果你在论文/项目中使用了本 skill 的某个模式，可按以下方式注明来源（示例见 [`sources.md`](sources.md)）：
 
 > 人格提示设计参考了 MBTI-in-Thoughts 的详细画像与去标签画像思路（Besta et al., 2025, arXiv:2509.04343；BSD-3-Clause），并结合 PALETTE 的明确行为指令模板（Hwang et al., 2026, EACL）、AIWolfDial 2024 的少样本说话风格提示（Tsubota & Kano, 2024）以及 PIF 对诱导强度的警示（Wu et al., 2026, Findings of ACL）。所有模式的有效性均受模型与任务影响；我们用第一部分题库与任务指标进行了前后测（见报告）。
+
+---
+
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。

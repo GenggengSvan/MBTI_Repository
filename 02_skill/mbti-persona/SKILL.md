@@ -6,6 +6,8 @@ license: MIT (original content); bundled MiT profiles are BSD-3-Clause
 
 # mbti-persona：16 型人格倾向提示词 skill
 
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。
+
 把“16 型人格 / MBTI 风格”转成**可复用、可验证、带来源**的提示词工程资产。本 skill 做三件事：
 
 1. **选模式**：按 T0–T8 的 9 种证据化模式，决定当前场景该用裸标签、详细画像、明确行为指令、角色叠加、少样本风格、改写问卷诱导，还是先做验证与持久化。
@@ -393,3 +395,7 @@ mbti-persona/
 
 **Q：这个 skill 会联网或调用第三方 API 吗？**
 不会。生成、计分、测试与汇总全部本地运行，只用 Python 标准库；没有网络依赖。
+
+---
+
+> **水印 / Watermark**：本文件属于 `mbti-persona` skill，来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。

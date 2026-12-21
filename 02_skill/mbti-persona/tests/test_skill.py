@@ -482,6 +482,39 @@ class TestDocsAndPackage(unittest.TestCase):
         for doc in (skill_readme, root_readme, notice, self.patterns_doc, self.sources_doc):
             self.assertIn("type-prompts-zh.md", doc)
 
+    def test_watermark_present_across_skill_docs(self):
+        skill_readme = (REPO_ROOT / "02_skill" / "README.md").read_text(encoding="utf-8")
+        zh_md = (REF_DIR / "type-prompts-zh.md").read_text(encoding="utf-8")
+        docs = {
+            "02_skill/mbti-persona/SKILL.md": self.skill,
+            "02_skill/README.md": skill_readme,
+            "02_skill/mbti-persona/references/prompt-patterns.md": self.patterns_doc,
+            "02_skill/mbti-persona/references/sources.md": self.sources_doc,
+            "02_skill/mbti-persona/references/type-prompts-zh.md": zh_md,
+        }
+        core = (
+            "来源于 **GenggengSvan** 的 **MBTI_Repository**："
+            "<https://github.com/GenggengSvan/MBTI_Repository>"
+        )
+        for rel, text in docs.items():
+            visible = strip_fences(text)
+            self.assertGreaterEqual(visible.count("**水印 / Watermark**"), 2, rel)
+            self.assertIn(core, visible, rel)
+            first = visible.find("**水印 / Watermark**")
+            last = visible.rfind("**水印 / Watermark**")
+            self.assertLess(first, visible.find("## "), rel)
+            self.assertGreater(last, first, rel)
+        # 1 file header + 16 per-type entries + 1 file footer.
+        self.assertEqual(zh_md.count("**水印 / Watermark**"), 18)
+        # Watermarks must stay outside the copyable prompt blocks; prompt text is unchanged.
+        prompt_blocks = re.findall(r"```text\n(.*?)\n```", zh_md, re.S)
+        self.assertEqual(len(prompt_blocks), len(TYPE_CODES))
+        types = json.loads((REF_DIR / "type_prompts_zh.json").read_text(encoding="utf-8"))["types"]
+        for code, block in zip(TYPE_CODES, prompt_blocks):
+            self.assertEqual(block, types[code]["prompt"], code)
+            self.assertNotIn("水印 / Watermark", block, code)
+            self.assertNotIn("GenggengSvan", block, code)
+
     def test_relative_links_and_anchors_resolve(self):
         self.assertGreaterEqual(len(self.md_files), 7)
         for md in self.md_files:

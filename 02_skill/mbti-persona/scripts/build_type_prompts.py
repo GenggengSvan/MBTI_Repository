@@ -148,6 +148,8 @@ GUARDRAILS = [
 # Provenance metadata is written into type_prompts_zh.json and the Markdown header so
 # readers can tell what is original composition, what is a literature synthesis, and
 # what is reused verbatim from MiT.
+WATERMARK = "来源于 **GenggengSvan** 的 **MBTI_Repository**：<https://github.com/GenggengSvan/MBTI_Repository>"
+
 ATTRIBUTION = {
     "prompt_text": "Original Chinese composition by MBTI_Repository Contributors (2026), licensed MIT. Not verbatim text from any paper, and not a translation of the MiT English profiles.",
     "design_basis": [
@@ -273,6 +275,9 @@ def main() -> None:
     md = []
     md.append("# 16 型人格倾向中文指挥提示词（可直接复制）\n")
     md.append(
+        f"> **水印 / Watermark**：本文件属于 `mbti-persona` skill，{WATERMARK}。使用、复制、修改或再发布时请保留本水印、来源标注与仓库链接。\n"
+    )
+    md.append(
         "本文件提供 16 个中文 system prompt，每个约 650–700 字符（含标点），适用于角色扮演、写作、头脑风暴、代码/方案评审等场景。\n"
     )
     md.append("**设计说明**\n")
@@ -326,12 +331,14 @@ def main() -> None:
             "不是论文原文，也不是 MiT 英文画像的逐字翻译；"
             f"英文原版画像（MiT，[S1](sources.md#s1)，BSD-3-Clause）键名：`{code}`。\n"
         )
+        md.append(f"**水印 / Watermark**：本文件{WATERMARK}\n")
         md.append(f"**行为模块**：`{code[0]}` {DIM_SENTENCES['EI'][code[0]].split('；')[0]}；`{code[1]}` {DIM_SENTENCES['SN'][code[1]].split('；')[0]}；`{code[2]}` {DIM_SENTENCES['TF'][code[2]].split('；')[0]}；`{code[3]}` {DIM_SENTENCES['JP'][code[3]].split('；')[0]}。\n")
         md.append("```text")
         md.append(build_prompt(code))
         md.append("```\n")
         md.append("**搭配建议**：完整画像优先；若要处理高抵抗模型或长对话漂移，参见 [`prompt-patterns.md`](prompt-patterns.md) 的 T6–T8。\n")
         md.append("---\n")
+    md.append(f"**水印 / Watermark**：本文件{WATERMARK}\n")
     (REF / "type-prompts-zh.md").write_text("\n".join(md).rstrip() + "\n", encoding="utf-8")
     print(f"Wrote {len(ORDER)} prompts to {REF / 'type-prompts-zh.md'} and {REF / 'type_prompts_zh.json'}")
 
